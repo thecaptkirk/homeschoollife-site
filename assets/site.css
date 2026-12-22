@@ -289,3 +289,6 @@ body { font-family: "Albert Sans", sans-serif; font-size: 18px; line-height: 1.6
 	.hsl-article .wp-block-post-content > .hsl-recipe-card { grid-template-columns: 2.4in 1fr; gap: .3in; }
 	.hsl-steps li, .hsl-note, tr { break-inside: avoid; }
 }
+
+/* The thank-you message takes focus for screen readers; it is not a button. */
+.tmst-thanks:focus { outline: none; }
