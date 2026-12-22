@@ -1,0 +1,95 @@
+<?php
+/**
+ * Our header and footer on every page, whatever theme is active, plus a "Full
+ * page" template with no theme title for pages made of our sections.
+ *
+ * @package TM_Client_Site
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Show patterns/header.php or patterns/footer.php in place of the theme's.
+ *
+ * @param string|null $html  Ready-made output, or null.
+ * @param array       $block The block about to render.
+ * @return string|null
+ */
+function tmc_swap_part( $html, $block ) {
+	if ( 'core/template-part' !== ( $block['blockName'] ?? '' ) ) {
+		return $html;
+	}
+	$slug = $block['attrs']['slug'] ?? '';
+	if ( ! in_array( $slug, array( 'header', 'footer' ), true ) ) {
+		return $html;
+	}
+	ob_start();
+	include TMC_PATH . 'patterns/' . $slug . '.php';
+	return sprintf( '<%1$s class="hsl-%1$s"><div class="hsl-bar">%2$s</div></%1$s>', $slug, do_blocks( (string) ob_get_clean() ) );
+}
+add_filter( 'pre_render_block', 'tmc_swap_part', 10, 2 );
+
+/**
+ * Our page layouts: ours win over the theme's, so a new post or recipe looks
+ * right without any setup.
+ *
+ * @return array<string, array{0:string, 1:string}> Title and block markup by slug.
+ */
+function tmc_templates() {
+	return array(
+		'full-page' => array( 'Full page', '<!-- wp:template-part {"slug":"header","tagName":"header"} /--><!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} --><main class="wp-block-group"><!-- wp:post-content {"align":"full","layout":{"type":"constrained"}} /--></main><!-- /wp:group --><!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->' ),
+		'hsl-post' => array( 'Blog post', '<!-- wp:template-part {"slug":"header","tagName":"header"} /--><!-- wp:group {"tagName":"main","className":"hsl-article","layout":{"type":"constrained"}} --><main class="wp-block-group hsl-article"><!-- wp:group {"align":"full","className":"tmc-section hsl-post-head","layout":{"type":"default"}} --><div class="wp-block-group alignfull tmc-section hsl-post-head"><!-- wp:group {"align":"full","className":"hsl-post-words","layout":{"type":"default"}} --><div class="wp-block-group alignfull hsl-post-words"><!-- wp:post-terms {"term":"category","className":"hsl-topic"} /--><!-- wp:post-title {"level":1} /--><!-- wp:post-excerpt {"excerptLength":60,"className":"tmc-lead"} /--></div><!-- /wp:group --><!-- wp:post-featured-image /--></div><!-- /wp:group --><!-- wp:post-content {"align":"full","layout":{"type":"constrained","contentSize":"720px"}} /--><!-- wp:group {"align":"full","className":"tmc-section hsl-more","layout":{"type":"default"}} --><div class="wp-block-group alignfull tmc-section hsl-more"><!-- wp:heading --><h2 class="wp-block-heading">More to teach</h2><!-- /wp:heading --><!-- wp:query {"query":{"perPage":4,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false},"className":"hsl-cards hsl-skip-current"} --><div class="wp-block-query hsl-cards hsl-skip-current"><!-- wp:post-template --><!-- wp:post-featured-image {"isLink":true} /--><!-- wp:post-terms {"term":"category","className":"hsl-topic"} /--><!-- wp:post-title {"level":3,"isLink":true} /--><!-- wp:post-excerpt {"excerptLength":40} /--><!-- /wp:post-template --></div><!-- /wp:query --></div><!-- /wp:group --></main><!-- /wp:group --><!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->' ),
+		'hsl-recipe' => array( 'Recipe', '<!-- wp:template-part {"slug":"header","tagName":"header"} /--><!-- wp:group {"tagName":"main","className":"hsl-article is-recipe","layout":{"type":"constrained"}} --><main class="wp-block-group hsl-article is-recipe"><!-- wp:group {"align":"full","className":"tmc-section hsl-hero hsl-recipe-head","layout":{"type":"default"}} --><div class="wp-block-group alignfull tmc-section hsl-hero hsl-recipe-head"><!-- wp:group {"align":"full","className":"hsl-hero-copy","layout":{"type":"default"}} --><div class="wp-block-group alignfull hsl-hero-copy"><!-- wp:post-terms {"term":"category","className":"hsl-topic"} /--><!-- wp:post-title {"level":1} /--><!-- wp:post-excerpt {"excerptLength":60,"className":"tmc-lead"} /--><!-- wp:html --><button type="button" class="hsl-print-btn">Print this recipe</button><!-- /wp:html --></div><!-- /wp:group --><!-- wp:post-featured-image {"className":"hsl-recipe-photo"} /--></div><!-- /wp:group --><!-- wp:post-content {"align":"full","layout":{"type":"constrained","contentSize":"720px"}} /--><!-- wp:group {"align":"full","className":"tmc-section hsl-more","layout":{"type":"default"}} --><div class="wp-block-group alignfull tmc-section hsl-more"><!-- wp:heading --><h2 class="wp-block-heading">More to teach</h2><!-- /wp:heading --><!-- wp:query {"query":{"perPage":4,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false},"className":"hsl-cards hsl-skip-current"} --><div class="wp-block-query hsl-cards hsl-skip-current"><!-- wp:post-template --><!-- wp:post-featured-image {"isLink":true} /--><!-- wp:post-terms {"term":"category","className":"hsl-topic"} /--><!-- wp:post-title {"level":3,"isLink":true} /--><!-- wp:post-excerpt {"excerptLength":40} /--><!-- /wp:post-template --></div><!-- /wp:query --></div><!-- /wp:group --></main><!-- /wp:group --><!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->' ),
+		'hsl-list' => array( 'Blog list', '<!-- wp:template-part {"slug":"header","tagName":"header"} /--><!-- wp:group {"tagName":"main","className":"hsl-list","layout":{"type":"constrained"}} --><main class="wp-block-group hsl-list"><!-- wp:group {"align":"full","className":"tmc-section","layout":{"type":"default"}} --><div class="wp-block-group alignfull tmc-section"><!-- wp:query-title {"type":"archive","showPrefix":false} /--><!-- wp:term-description {"className":"tmc-lead"} /--><!-- wp:query {"query":{"perPage":12,"inherit":true},"className":"hsl-cards"} --><div class="wp-block-query hsl-cards"><!-- wp:post-template --><!-- wp:post-featured-image {"isLink":true} /--><!-- wp:post-terms {"term":"category","className":"hsl-topic"} /--><!-- wp:post-title {"level":3,"isLink":true} /--><!-- wp:post-excerpt {"excerptLength":40} /--><!-- /wp:post-template --><!-- wp:query-pagination --><!-- wp:query-pagination-previous /--><!-- wp:query-pagination-next /--><!-- /wp:query-pagination --><!-- wp:query-no-results --><!-- wp:paragraph --><p>Nothing here yet. Check back soon.</p><!-- /wp:paragraph --><!-- /wp:query-no-results --></div><!-- /wp:query --></div><!-- /wp:group --></main><!-- /wp:group --><!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->' ),
+		'hsl-blog' => array( 'Blog page', '<!-- wp:template-part {"slug":"header","tagName":"header"} /--><!-- wp:group {"tagName":"main","className":"hsl-list","layout":{"type":"constrained"}} --><main class="wp-block-group hsl-list"><!-- wp:group {"align":"full","className":"tmc-section","layout":{"type":"default"}} --><div class="wp-block-group alignfull tmc-section"><!-- wp:heading {"level":1} --><h1 class="wp-block-heading">The blog</h1><!-- /wp:heading --><!-- wp:paragraph {"className":"tmc-lead"} --><p class="tmc-lead">Recipes, how-tos, and weekend projects that get kids ready for real life.</p><!-- /wp:paragraph --><!-- wp:query {"query":{"perPage":12,"inherit":true},"className":"hsl-cards"} --><div class="wp-block-query hsl-cards"><!-- wp:post-template --><!-- wp:post-featured-image {"isLink":true} /--><!-- wp:post-terms {"term":"category","className":"hsl-topic"} /--><!-- wp:post-title {"level":3,"isLink":true} /--><!-- wp:post-excerpt {"excerptLength":40} /--><!-- /wp:post-template --><!-- wp:query-pagination --><!-- wp:query-pagination-previous /--><!-- wp:query-pagination-next /--><!-- /wp:query-pagination --><!-- wp:query-no-results --><!-- wp:paragraph --><p>Nothing here yet. Check back soon.</p><!-- /wp:paragraph --><!-- /wp:query-no-results --></div><!-- /wp:query --></div><!-- /wp:group --></main><!-- /wp:group --><!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->' ),
+	);
+}
+
+/**
+ * Register them.
+ */
+function tmc_register_templates() {
+	if ( ! function_exists( 'register_block_template' ) ) {
+		return;
+	}
+	foreach ( tmc_templates() as $slug => $t ) {
+		$args = array( 'title' => $t[0], 'content' => $t[1] );
+		if ( 'full-page' === $slug ) {
+			$args['post_types'] = array( 'page' );
+		}
+		register_block_template( TMC_SLUG . '//' . $slug, $args );
+	}
+}
+add_action( 'init', 'tmc_register_templates' );
+
+/**
+ * Put our layout first in line for posts, recipes, the blog, and categories.
+ */
+add_filter( 'single_template_hierarchy', function ( $t ) {
+	if ( is_singular( 'post' ) ) {
+		array_unshift( $t, has_category( 'recipes' ) ? 'hsl-recipe' : 'hsl-post' );
+	}
+	return $t;
+} );
+add_filter( 'home_template_hierarchy', function ( $t ) {
+	return array_merge( array( 'hsl-blog' ), $t );
+} );
+foreach ( array( 'category', 'tag', 'date', 'archive' ) as $tmc_type ) {
+	add_filter( $tmc_type . '_template_hierarchy', function ( $t ) {
+		return array_merge( array( 'hsl-list' ), $t );
+	} );
+}
+unset( $tmc_type );
+
+/**
+ * "More to teach" never lists the post being read, and shows three.
+ */
+add_filter( 'query_loop_block_query_vars', function ( $q ) {
+	if ( is_singular( 'post' ) ) {
+		$q['post__not_in']   = array( get_queried_object_id() );
+		$q['posts_per_page'] = 3;
+	}
+	return $q;
+} );

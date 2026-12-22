@@ -1,0 +1,5 @@
+# Left out of the copy WordPress installs.
+/preview export-ignore
+/printables-source export-ignore
+/content export-ignore
+/.gitattributes export-ignore

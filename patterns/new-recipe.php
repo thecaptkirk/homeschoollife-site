@@ -1,0 +1,73 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
+<!-- wp:group {"className":"hsl-recipe-card","layout":{"type":"default"}} -->
+<div class="wp-block-group hsl-recipe-card"><!-- wp:group {"className":"hsl-ingredients","layout":{"type":"default"}} -->
+<div class="wp-block-group hsl-ingredients"><!-- wp:heading -->
+<h2 class="wp-block-heading">What you need</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"hsl-day-time"} -->
+<p class="hsl-day-time">Makes about</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Amount and ingredient</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Amount and ingredient</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Amount and ingredient</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hsl-method","layout":{"type":"default"}} -->
+<div class="wp-block-group hsl-method"><!-- wp:heading -->
+<h2 class="wp-block-heading">What to do</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"ordered":true,"className":"hsl-steps"} -->
+<ol class="wp-block-list hsl-steps"><!-- wp:list-item -->
+<li><strong>First step.</strong> What to do, in one or two sentences.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Next step.</strong> What it should look like when it is done.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Last step.</strong> Clean up together.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A job for every age</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Ages 4 to 6:</strong> a job they can do next to you.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Ages 7 to 9:</strong> a job they can do while you watch.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Ages 10 and up:</strong> a job they can do on their own.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What it teaches</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The math, science, or life skill hiding in this recipe.</p>
+<!-- /wp:paragraph -->
+
