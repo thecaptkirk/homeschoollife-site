@@ -18,7 +18,7 @@
 <h3 class="wp-block-heading">Add everyone</h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>First names are all we need. Adults can have their own code, and kids only see their own side. A parent gives permission before any kid is added.</p>
+<p>First names are all we need. Adults can have their own code, and kids only see their own side.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

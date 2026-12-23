@@ -290,7 +290,7 @@ body { font-family: "Albert Sans", sans-serif; font-size: 18px; line-height: 1.6
 .hsl-nav .hsl-signin a:hover { background: var(--tmc-brand); color: #fff; }
 .hsl-screen, .hsl-phone { margin: 0; }
 .hsl-screen img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px var(--tmc-line), 0 24px 60px rgb(18 65 95 / .18); }
-.hsl-plan-home { background: #e6f1f2; padding-block: clamp(52px, 6vw, 84px) 0; padding-inline: 0; display: grid; grid-template-columns: minmax(24px, 1fr) minmax(0, 440px) minmax(0, 720px) minmax(24px, 1fr); align-items: center; overflow: hidden; }
+.hsl-plan-home { background: var(--hsl-paper); padding-block: clamp(52px, 6vw, 84px) 0; padding-inline: 0; display: grid; grid-template-columns: minmax(24px, 1fr) minmax(0, 440px) minmax(0, 720px) minmax(24px, 1fr); align-items: center; overflow: hidden; }
 .hsl-plan-home > * { margin: 0 !important; }
 .hsl-plan-home .hsl-plan-copy { grid-column: 2; padding: 0 48px clamp(52px, 6vw, 84px) 0; }
 .hsl-plan-home .hsl-screen { grid-column: 3; align-self: end; height: 460px; transition: transform var(--hsl-ease); transform: translateY(10px); }
