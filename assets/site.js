@@ -6,6 +6,81 @@
 		el.insertAdjacentHTML( 'beforeend', `<svg class="hsl-roof" viewBox="-40 -50 680 660" aria-hidden="true"><path class="band" pathLength="1" d="${ d }"/><path class="line" pathLength="1" d="${ d }"/></svg>` );
 	} );
 
+	// Recipes: the plus and minus rework every amount on the page.
+	document.querySelectorAll( '.hsl-recipe' ).forEach( ( recipe ) => {
+		const control = recipe.querySelector( '.hsl-serves' );
+		if ( ! control ) return;
+		const base = +control.dataset.base, step = +control.dataset.step, out = control.querySelector( 'output' );
+		const least = base % step || step, most = Math.max( base * 6, 24 );
+		const [ less, more ] = control.querySelectorAll( 'button' );
+		const FR = [ [ 0, '' ], [ 1 / 8, '⅛' ], [ 1 / 4, '¼' ], [ 1 / 3, '⅓' ], [ 3 / 8, '⅜' ], [ 1 / 2, '½' ], [ 5 / 8, '⅝' ], [ 2 / 3, '⅔' ], [ 3 / 4, '¾' ], [ 7 / 8, '⅞' ], [ 1, '' ] ];
+		const near = ( q ) => {
+			const f = q - Math.floor( q + 1e-6 );
+			return FR.reduce( ( a, b ) => ( Math.abs( b[ 0 ] - f ) < Math.abs( a[ 0 ] - f ) ? b : a ) );
+		};
+		const say = ( q ) => {
+			const [ f, mark ] = near( q ), whole = Math.floor( q + 1e-6 ) + ( f === 1 ? 1 : 0 );
+			return ( whole || '' ) + mark || '⅛';
+		};
+		// Amounts people can measure: ⅝ cup is ½ cup + 2 tablespoons.
+		const SPOONS = { teaspoon: 1, tsp: 1, tablespoon: 3, tbsp: 3, cup: 48 };
+		const word = ( q, one, short ) => say( q ) + ' ' + ( short ? { teaspoon: 'tsp', tablespoon: 'tbsp' }[ one ] || one : one ) + ( q > 1.01 && ! ( short && one !== 'cup' ) ? 's' : '' );
+		const measure = ( tsp, unit ) => {
+			const short = unit === 'tsp' || unit === 'tbsp', parts = [];
+			const cups = tsp / 48, whole = Math.floor( cups + .003 );
+			const part = [ 0, 1 / 4, 1 / 3, 1 / 2, 2 / 3, 3 / 4 ].filter( ( f ) => whole + f <= cups + .003 ).pop();
+			if ( unit === 'cup' ? cups >= .247 : cups >= .747 || ( part && Math.abs( whole + part - cups ) < .003 ) ) {
+				parts.push( word( whole + part, 'cup', short ) );
+				tsp -= ( whole + part ) * 48;
+			}
+			if ( ! parts.length && tsp >= 2.87 && tsp < 3 ) tsp = 3;
+			if ( tsp >= 2.99 ) {
+				const half = Math.round( tsp / 1.5 ) / 2;
+				const spoons = parts.length || Math.abs( half * 3 - tsp ) < .1 ? half : Math.floor( tsp / 3 + .003 );
+				parts.push( word( spoons, 'tablespoon', short ) );
+				tsp = parts.length > 1 ? 0 : tsp - spoons * 3;
+			}
+			const size = tsp < 1 ? 8 : 4;
+			tsp = Math.round( tsp * size ) / size;
+			if ( tsp > 0 || ! parts.length ) parts.push( word( tsp || 1 / 8, 'teaspoon', short ) );
+			return parts.join( ' + ' );
+		};
+		const lines = [ ...recipe.querySelectorAll( '.hsl-check li[data-q]' ) ].map( ( li ) => ( { li, b: li.querySelector( 'b' ), name: li.querySelector( 'b + span' ), was: [ li.querySelector( 'b' ).textContent, li.querySelector( 'b + span' ).textContent ], ...li.dataset } ) );
+		let now = base;
+		const draw = () => {
+			const by = now / base;
+			out.textContent = now;
+			less.disabled = now <= least;
+			more.disabled = now >= most;
+			recipe.querySelectorAll( '.hsl-makes' ).forEach( ( m ) => { m.textContent = Math.max( 1, Math.round( m.dataset.base * by ) ); } );
+			lines.forEach( ( l ) => {
+				let amount = l.was[ 0 ], name = l.was[ 1 ];
+				if ( now !== base ) {
+					const q = l.q * by, top = l.q2 ? l.q2 * by : q;
+					amount = SPOONS[ l.unit ] && ! l.q2 && ! l.note ? measure( q * SPOONS[ l.unit ], l.unit )
+						: say( q ) + ( l.q2 ? ' to ' + say( top ) : '' ) + ( l.note ? ' ' + l.note : '' ) + ( l.unit ? ' ' + ( top > 1.01 ? l.units : l.unit ) : '' );
+					if ( l.one ) name = top > 1.01 ? l.many : l.one;
+				}
+				if ( l.b.textContent !== amount ) {
+					l.b.textContent = amount;
+					l.li.classList.remove( 'is-new' );
+					l.li.offsetWidth;
+					l.li.classList.add( 'is-new' );
+				}
+				l.name.textContent = name;
+			} );
+		};
+		[ less, more ].forEach( ( b ) => {
+			b.hidden = false;
+			b.addEventListener( 'click', () => {
+				now = Math.min( most, Math.max( least, now + step * b.dataset.by ) );
+				draw();
+			} );
+		} );
+		control.querySelector( '.hsl-stepper' ).classList.add( 'is-on' );
+		draw();
+	} );
+
 	document.querySelectorAll( '.hsl-print-btn' ).forEach( ( b ) => b.addEventListener( 'click', () => window.print() ) );
 
 	document.querySelectorAll( '.hsl-day-set' ).forEach( ( set, n ) => {

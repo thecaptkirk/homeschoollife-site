@@ -108,7 +108,7 @@ body { font-family: "Albert Sans", sans-serif; font-size: 18px; line-height: 1.6
 /* Post tiles: the homepage list, "More to teach", the blog, and categories */
 .wp-block-post-template { list-style: none; padding: 0; margin: 40px 0 0; }
 .wp-block-post-template .wp-block-post { margin: 0; }
-.wp-block-post > *, .hsl-post-words > *, .hsl-recipe-head .hsl-hero-copy > * { margin: 0; }
+.wp-block-post > *, .hsl-post-words > * { margin: 0; }
 .wp-block-post .wp-block-post-featured-image { overflow: hidden; border-radius: var(--tmc-radius); }
 .wp-block-post .wp-block-post-featured-image img { display: block; width: 100%; object-fit: cover; transition: transform 600ms cubic-bezier(.3, .7, .3, 1); }
 .wp-block-post:hover .wp-block-post-featured-image img { transform: scale(1.04); }
@@ -147,12 +147,6 @@ body { font-family: "Albert Sans", sans-serif; font-size: 18px; line-height: 1.6
 .hsl-post-words h1 { font-size: clamp(36px, 5vw, 64px); margin: 6px 0 16px; }
 .hsl-post-head > .wp-block-post-featured-image { margin: 36px 0 0; }
 .hsl-post-head > .wp-block-post-featured-image img { display: block; width: 100%; height: clamp(240px, 42vw, 540px); object-fit: cover; object-position: 50% 40%; border-radius: var(--tmc-radius); }
-.hsl-recipe-head h1 { font-size: clamp(38px, 4.8vw, 66px); margin: 6px 0 0; }
-.hsl-recipe-head .tmc-lead { margin: 20px 0 28px; }
-.hsl-recipe-head .tmc-lead p { margin: 0; }
-.hsl-recipe-photo { margin: 0; }
-@media (max-width: 900px) { .hsl-recipe-head .hsl-recipe-photo { margin-top: 32px !important; } }
-.hsl-recipe-photo img { display: block; width: 100%; height: clamp(260px, 36vw, 460px); object-fit: cover; border-radius: var(--tmc-radius); }
 .hsl-print-btn { font: 600 18px/1 "Albert Sans", sans-serif; padding: 16px 24px; border: 2px solid var(--tmc-brand); border-radius: 8px; background: transparent; color: var(--tmc-brand); cursor: pointer; transition: background var(--hsl-ease), color var(--hsl-ease); }
 .hsl-print-btn:hover { background: var(--tmc-brand); color: #fff; }
 
@@ -178,13 +172,70 @@ body { font-family: "Albert Sans", sans-serif; font-size: 18px; line-height: 1.6
 .hsl-article .wp-block-table th { text-align: left; color: var(--tmc-brand); background: #e6f1f2; }
 .hsl-article .wp-block-table :is(th, td) { border: 0; border-bottom: 1px solid var(--hsl-rule); padding: 12px 14px; }
 
-.hsl-article .wp-block-post-content > .hsl-recipe-card { max-width: 1160px; display: grid; grid-template-columns: 380px 1fr; gap: 56px; align-items: start; margin-bottom: 56px; }
 .hsl-recipe-card > * { margin: 0; }
 .hsl-recipe-card h2 { font-size: 32px; margin: 0; }
 .hsl-recipe-card .hsl-ingredients { background: var(--hsl-paper); border-radius: var(--tmc-radius); padding: 30px 32px; }
 .hsl-recipe-card .hsl-ingredients ul { columns: 1; padding: 0; background: none; }
 .hsl-recipe-card .hsl-ingredients li { padding: 11px 0; margin: 0; border-top: 1px solid #e3d5b4; line-height: 1.4; }
 .hsl-recipe-card .hsl-day-time { font-size: 20px; margin: 6px 0 16px; }
+
+/* A recipe: what you need, jobs for the kids, then the steps */
+.hsl-recipe-head { padding: clamp(28px, 3.6vw, 52px) max(24px, 50% + var(--wp--style--root--padding-left, 0px) - 580px) 0; }
+.hsl-recipe-head h1 { font-size: clamp(36px, 4.8vw, 62px); max-width: 16em; }
+.hsl-article.is-recipe .wp-block-post-content { margin-block-start: 0; padding-top: 14px; }
+.hsl-article .wp-block-post-content > .hsl-recipe { max-width: 1160px; margin-bottom: 0; }
+.hsl-recipe > *, .hsl-need > *, .hsl-jobs p { margin: 0; }
+.hsl-recipe-meta { display: flex; flex-wrap: wrap; gap: 2px 22px; color: #4c606d; }
+.hsl-recipe-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; margin-top: 26px !important; }
+.hsl-recipe-top.no-photo { grid-template-columns: minmax(0, 720px); }
+.hsl-need { background: var(--hsl-paper); border-radius: var(--tmc-radius); padding: 28px 32px 32px; }
+.hsl-need-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.hsl-article .hsl-recipe h2 { font-size: clamp(28px, 2.8vw, 34px); margin: 0; }
+.hsl-need h3 { margin: 22px 0 0; font-size: 21px !important; }
+.hsl-serves { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+.hsl-stepper { display: inline-flex; align-items: center; }
+.hsl-stepper.is-on { border: 2px solid var(--tmc-brand); border-radius: 8px; background: #fff; overflow: hidden; }
+.hsl-stepper button { width: 46px; height: 44px; border: 0; padding: 0; background: none; color: var(--tmc-brand); font: 600 24px/1 "Albert Sans", sans-serif; cursor: pointer; transition: background var(--hsl-ease), opacity var(--hsl-ease); }
+.hsl-stepper button:hover { background: #e6f1f2; }
+.hsl-stepper button:disabled { opacity: .35; cursor: default; }
+.hsl-stepper.is-on output { min-width: 38px; text-align: center; font-size: 20px; font-variant-numeric: tabular-nums; }
+.hsl-stepper button:focus-visible, .hsl-check input:focus-visible, .hsl-print-btn:focus-visible, .hsl-lesson summary:focus-visible { outline: 3px solid var(--hsl-pencil); outline-offset: 2px; }
+.hsl-stepper button:focus-visible { outline-offset: -3px; }
+.hsl-article .hsl-recipe .hsl-need ul.hsl-check { list-style: none; margin: 12px 0 0; padding: 0; }
+.hsl-article .hsl-check li { margin: 0; border-top: 1px solid #e3d5b4; }
+.hsl-article .hsl-check li:first-child { border: 0; }
+.hsl-check label { display: flex; gap: 14px; align-items: flex-start; padding: 11px 0; line-height: 1.45; cursor: pointer; }
+.hsl-check input { flex: none; width: 22px; height: 22px; margin: 3px 0 0; accent-color: var(--tmc-brand); cursor: pointer; }
+.hsl-check label > span { transition: color var(--hsl-ease); }
+.hsl-check :checked + span { color: #66736f; text-decoration: line-through; }
+.hsl-check li.is-new b { animation: hsl-in var(--hsl-ease); display: inline-block; }
+.hsl-need .hsl-print-btn { margin-top: 20px; }
+.hsl-recipe-photo { margin: 0; }
+.hsl-recipe-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--tmc-radius); }
+@media (min-width: 901px) {
+	.hsl-recipe-top .hsl-recipe-photo { position: relative; min-height: 380px; max-height: 640px; }
+	.hsl-recipe-top .hsl-recipe-photo img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+}
+.hsl-article .wp-block-post-content > .hsl-recipe-photo { max-width: 1160px; margin-block: 14px 36px; }
+.hsl-jobs { margin-top: 44px !important; background: #e6f1f2; border-radius: var(--tmc-radius); padding: 28px 32px 32px; }
+.hsl-jobs > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 24px 28px; margin-top: 18px; }
+.hsl-article .hsl-jobs h3 { font-size: 20px; margin: 0 0 4px; }
+.hsl-jobs p { line-height: 1.45; }
+.hsl-jobs small { display: block; margin-top: 4px; font-size: 16px; color: #4c606d; }
+.hsl-recipe .hsl-method { max-width: 760px; margin-top: 56px; }
+.hsl-recipe .hsl-method > * { margin-block: 0; }
+.hsl-article .hsl-recipe .hsl-steps { margin-top: 12px; padding: 0; font-size: 19px; }
+.hsl-recipe .hsl-steps li:first-child { border: 0; }
+/* Anything else in the post lines up under the recipe. */
+.is-recipe .wp-block-post-content > :not(.hsl-recipe, .hsl-lesson, .hsl-recipe-photo) { max-width: 720px; margin-left: max(0px, (100% - 1160px) / 2) !important; }
+.is-recipe .hsl-recipe + :not(.hsl-lesson) { margin-top: 48px !important; }
+.hsl-article .wp-block-post-content > .hsl-lesson { max-width: 1160px; margin-block: 40px 0; }
+.hsl-lesson { box-sizing: border-box; border: 0; background: var(--hsl-paper); border-radius: var(--tmc-radius); padding: 0 32px; interpolate-size: allow-keywords; }
+.hsl-lesson summary { padding: 22px 0; font-weight: 600; font-size: 20px; color: var(--tmc-brand); cursor: pointer; }
+.hsl-lesson > :not(summary) { max-width: 700px; margin-block: 0 18px; }
+.hsl-lesson .wp-block-table th { background: none; }
+.hsl-lesson::details-content { height: 0; overflow: clip; transition: height var(--hsl-ease), content-visibility var(--hsl-ease) allow-discrete; }
+.hsl-lesson[open]::details-content { height: auto; }
 
 /* Printables: the real pages, a little crooked like the fridge door */
 .hsl-prints { background: var(--hsl-paper); }
@@ -247,7 +298,9 @@ body { font-family: "Albert Sans", sans-serif; font-size: 18px; line-height: 1.6
 	.hsl-latest .wp-block-post:first-child { grid-row: auto; }
 	.hsl-latest .wp-block-post:first-child img { height: 280px; }
 	.hsl-cards .wp-block-post-template { grid-template-columns: 1fr 1fr; }
-	.hsl-article .wp-block-post-content > .hsl-recipe-card { grid-template-columns: 1fr; gap: 40px; }
+	.hsl-recipe-top { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+	.hsl-recipe-top .hsl-recipe-photo img { aspect-ratio: 16 / 9; }
+	.hsl-jobs { margin-top: 28px !important; }
 	.hsl-ask-form { margin-top: 32px !important; }
 	.hsl-signup { grid-template-columns: minmax(0, 1fr); padding-inline: 24px; }
 	.hsl-signup-copy { grid-column: 1; padding: 56px 0 40px; }
@@ -273,6 +326,12 @@ body { font-family: "Albert Sans", sans-serif; font-size: 18px; line-height: 1.6
 	.hsl-cards .wp-block-post-template { grid-template-columns: 1fr; }
 	.hsl-article .wp-block-table :is(th, td) { padding: 10px 8px; font-size: 16px; }
 	.hsl-article .hsl-note { padding: 22px 20px; }
+	.hsl-need, .hsl-jobs { padding: 22px 20px 24px; }
+	.hsl-lesson { padding-inline: 20px; }
+	.hsl-article .hsl-lesson .wp-block-table :is(th, td) { padding: 9px 4px; font-size: 15px; }
+	.hsl-need .hsl-print-btn { width: 100%; }
+	.hsl-recipe .hsl-method { margin-top: 44px; }
+	.hsl-steps li { padding-left: 46px; }
 	.hsl-article .wp-block-table table { table-layout: auto; }
 	.hsl-print-grid { grid-template-columns: 1fr; gap: 48px; }
 	.hsl-print-grid { max-width: 320px; }
@@ -284,9 +343,16 @@ body { font-family: "Albert Sans", sans-serif; font-size: 18px; line-height: 1.6
 
 @media print {
 	.hsl-header, .hsl-footer, .hsl-more, .hsl-print-btn, .hsl-recipe-photo, .hsl-post-head > .wp-block-post-featured-image, #wpadminbar { display: none !important; }
-	.hsl-hero { display: block; background: none; padding: 0; }
+	.hsl-recipe-head { padding: 0; }
+	.hsl-recipe-top { display: block; }
+	.hsl-need, .hsl-jobs { background: none; padding: 0; }
+	.hsl-stepper.is-on { border: 0; }
+	.hsl-stepper button, .hsl-lesson:not([open]) { display: none; }
+	.hsl-check label { padding: 3px 0; }
+	.hsl-check input { width: 14px; height: 14px; }
+	.hsl-jobs > div { grid-template-columns: repeat(3, 1fr); gap: .25in; margin-top: 8px; }
+	.hsl-recipe .hsl-method, .hsl-jobs { margin-top: .25in !important; }
 	.hsl-article .wp-block-post-content { padding: 16px 0 0; font-size: 12pt; }
-	.hsl-article .wp-block-post-content > .hsl-recipe-card { grid-template-columns: 2.4in 1fr; gap: .3in; }
 	.hsl-steps li, .hsl-note, tr { break-inside: avoid; }
 }
 

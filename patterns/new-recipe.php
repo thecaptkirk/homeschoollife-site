@@ -6,27 +6,27 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"hsl-day-time"} -->
-<p class="hsl-day-time">Makes about</p>
+<p class="hsl-day-time">Serves 4. Takes 30 minutes.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:list -->
 <ul class="wp-block-list"><!-- wp:list-item -->
-<li>Amount and ingredient</li>
+<li>2 cups flour</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Amount and ingredient</li>
+<li>½ teaspoon salt</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Amount and ingredient</li>
+<li>1 egg</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"hsl-method","layout":{"type":"default"}} -->
 <div class="wp-block-group hsl-method"><!-- wp:heading -->
-<h2 class="wp-block-heading">What to do</h2>
+<h2 class="wp-block-heading">How to make it</h2>
 <!-- /wp:heading -->
 
 <!-- wp:list {"ordered":true,"className":"hsl-steps"} -->
@@ -46,28 +46,25 @@
 <!-- /wp:group -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">A job for every age</h2>
+<h2 class="wp-block-heading">Jobs for the kids</h2>
 <!-- /wp:heading -->
 
 <!-- wp:list -->
 <ul class="wp-block-list"><!-- wp:list-item -->
-<li><strong>Ages 4 to 6:</strong> a job they can do next to you.</li>
+<li><strong>Ages 4 to 7:</strong> Count the scoops. Practices counting.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>Ages 7 to 9:</strong> a job they can do while you watch.</li>
+<li><strong>Ages 8 to 11:</strong> Double the recipe on paper. Practices multiplying.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>Ages 10 and up:</strong> a job they can do on their own.</li>
+<li><strong>Ages 12 and up:</strong> Work out what one plate costs. Practices unit prices.</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 
-<!-- wp:heading -->
-<h2 class="wp-block-heading">What it teaches</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
+<!-- wp:details {"className":"hsl-lesson"} -->
+<details class="wp-block-details hsl-lesson"><summary>More to teach</summary><!-- wp:paragraph -->
 <p>The math, science, or life skill hiding in this recipe.</p>
-<!-- /wp:paragraph -->
-
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
