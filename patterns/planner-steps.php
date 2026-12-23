@@ -42,7 +42,7 @@
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 <!-- wp:paragraph {"className":"hsl-private"} -->
-<p class="hsl-private">What you put in is private to your family. We don’t sell it, show ads, or share it for ads.</p>
+<p class="hsl-private">What you put in is private to your family. We don’t sell it, show ads, or share it for ads. <a href="/privacy-policy/">Read our privacy policy</a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

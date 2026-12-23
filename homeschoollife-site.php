@@ -56,6 +56,7 @@ foreach ( array(
 	'layout',
 	'recipe',
 	'freshness',
+	'privacy',
 ) as $tmc_file ) {
 	require_once TMC_PATH . 'includes/' . $tmc_file . '.php';
 }
