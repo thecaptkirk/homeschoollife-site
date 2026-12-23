@@ -30,7 +30,8 @@ $make = function ( $title, $keys ) {
 	}
 	return $id;
 };
-update_option( 'page_on_front', $make( 'Home', array( 'hero', 'skills', 'recipe', 'by-age', 'blog', 'printables', 'signup', 'support', 'ask' ) ) );
+update_option( 'page_on_front', $make( 'Home', array( 'hero', 'skills', 'recipe', 'planner', 'by-age', 'blog', 'printables', 'signup', 'ask' ) ) );
+$make( 'Family planner', array( 'planner-hero', 'planner-tour', 'planner-steps', 'planner-opening', 'support', 'feedback' ) );
 update_option( 'page_for_posts', $make( 'Blog', array() ) );
 update_option( 'show_on_front', 'page' );
 $pid = $make( 'Printables', array( 'printables', 'ask' ) );

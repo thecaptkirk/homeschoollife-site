@@ -84,6 +84,13 @@ foreach ( array( 'category', 'tag', 'date', 'archive' ) as $tmc_type ) {
 unset( $tmc_type );
 
 /**
+ * [tm_form ask="..."] puts our own question over the message box.
+ */
+add_filter( 'do_shortcode_tag', function ( $html, $tag, $atts ) {
+	return 'tm_form' === $tag && ! empty( $atts['ask'] ) ? str_replace( '>How can we help?<', '>' . esc_html( $atts['ask'] ) . '<', $html ) : $html;
+}, 10, 3 );
+
+/**
  * "More to teach" never lists the post being read, and shows three.
  */
 add_filter( 'query_loop_block_query_vars', function ( $q ) {

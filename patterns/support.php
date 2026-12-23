@@ -5,7 +5,7 @@
 <h2 class="wp-block-heading">Help us finish the family planner</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"tmc-lead"} -->
-<p class="tmc-lead">We are building one place for your family's calendar, meals, groceries, and kids' jobs. If Homeschool Life has helped you, chip in any amount to help us get it done.</p>
+<p class="tmc-lead">If Homeschool Life has helped your family, chip in any amount and help us get the planner done.</p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
@@ -28,7 +28,13 @@
 <li>Meals and groceries</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li>Kids' jobs and points</li>
+<li>Kids’ jobs and points</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>A profile for everyone</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Bills, budget, and debts</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 <!-- wp:paragraph -->
@@ -36,7 +42,7 @@
 <!-- /wp:paragraph -->
 <!-- wp:list {"className":"hsl-next"} -->
 <ul class="wp-block-list hsl-next"><!-- wp:list-item -->
-<li>A profile for everyone in the family</li>
+<li>An app for your phone</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
 <li>Your own family recipes</li>
