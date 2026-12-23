@@ -8,7 +8,7 @@ file_put_contents( WPMU_PLUGIN_DIR . '/preview-photos.php', '<?php add_filter( "
 update_option( 'blogname', 'Homeschool Life' );
 update_option( 'blogdescription', 'Education Begins At Home' );
 global $wp_rewrite;
-$wp_rewrite->set_permalink_structure( '/%postname%/' );
+$wp_rewrite->set_permalink_structure( '/%category%/%postname%/' );
 foreach ( get_posts( array( 'numberposts' => -1 ) ) as $old ) {
 	wp_delete_post( $old->ID, true );
 }

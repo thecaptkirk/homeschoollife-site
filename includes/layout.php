@@ -93,3 +93,34 @@ add_filter( 'query_loop_block_query_vars', function ( $q ) {
 	}
 	return $q;
 } );
+
+/**
+ * Topic lists show 24 at a time: rows of three always fill, and a visitor sees
+ * most of a topic without turning a page.
+ */
+add_action( 'pre_get_posts', function ( $q ) {
+	if ( ! is_admin() && $q->is_main_query() && ! $q->is_feed() && ( $q->is_home() || $q->is_archive() ) ) {
+		$q->set( 'posts_per_page', 24 );
+	}
+} );
+
+/**
+ * Post addresses start with their topic (/recipes/pancakes/), so WordPress
+ * reads /recipes/page/2/ as a post named "page". Send it to page 2 of the
+ * topic, and /recipes/feed/ to the topic's feed.
+ */
+add_filter( 'request', function ( $q ) {
+	if ( empty( $q['category_name'] ) || empty( $q['name'] ) ) {
+		return $q;
+	}
+	$n = (int) trim( $q['page'] ?? '', '/' );
+	if ( 'page' === $q['name'] && $n ) {
+		$q['paged'] = $n;
+	} elseif ( 'feed' === $q['name'] && ! $n ) {
+		$q['feed'] = 'feed';
+	} else {
+		return $q;
+	}
+	unset( $q['name'], $q['page'] );
+	return $q;
+} );
