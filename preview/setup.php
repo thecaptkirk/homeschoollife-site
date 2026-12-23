@@ -30,7 +30,7 @@ $make = function ( $title, $keys ) {
 	}
 	return $id;
 };
-update_option( 'page_on_front', $make( 'Home', array( 'hero', 'skills', 'recipe', 'by-age', 'blog', 'printables', 'signup', 'ask' ) ) );
+update_option( 'page_on_front', $make( 'Home', array( 'hero', 'skills', 'recipe', 'by-age', 'blog', 'printables', 'signup', 'support', 'ask' ) ) );
 update_option( 'page_for_posts', $make( 'Blog', array() ) );
 update_option( 'show_on_front', 'page' );
 $pid = $make( 'Printables', array( 'printables', 'ask' ) );

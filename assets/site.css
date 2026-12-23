@@ -269,6 +269,22 @@ body { font-family: "Albert Sans", sans-serif; font-size: 18px; line-height: 1.6
 .hsl-signup-paper img { display: block; width: 100%; height: 400px; object-fit: cover; object-position: 50% 0; border-radius: 4px 4px 0 0; box-shadow: 0 18px 40px rgb(0 0 0 / .3); }
 .hsl-signup:hover .hsl-signup-paper { transform: rotate(1.5deg) translateY(18px); }
 
+/* Support: how far along the planner is, on the same paper as the printables */
+.hsl-support { background: var(--hsl-paper); padding-inline: 0; display: grid; grid-template-columns: minmax(24px, 1fr) minmax(0, 740px) 420px minmax(24px, 1fr); align-items: center; }
+.hsl-support > * { margin: 0 !important; }
+.hsl-support-copy { grid-column: 2; padding-right: 72px; }
+.hsl-support-copy .tmc-lead { margin: 18px 0 28px; }
+.hsl-support-copy .hsl-fine { margin-top: 18px; max-width: 34em; }
+.hsl-support-list { grid-column: 3; background: #fff; border-radius: 4px; padding: 34px 36px 30px; box-shadow: 0 12px 30px rgb(18 65 95 / .13); transform: rotate(1.2deg); transition: transform var(--hsl-ease); }
+.hsl-support-list:hover { transform: none; }
+.hsl-support-list h3 { font-size: 26px; margin: 0 0 14px; }
+.hsl-support-list ul { list-style: none; margin: 0; padding: 0; }
+.hsl-support-list li { display: grid; grid-template-columns: 24px 1fr; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--hsl-rule); font-weight: 600; }
+.hsl-support-list li::before { content: ""; width: 24px; height: 24px; box-sizing: border-box; border: 2px solid var(--tmc-brand); border-radius: 5px; }
+.hsl-support-list .hsl-done li::before { border-color: var(--hsl-teal); background: var(--hsl-teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.6 3.6 7.4-8'/%3E%3C/svg%3E") center / 20px no-repeat; }
+.hsl-support-list p { margin: 8px 0 0; font-size: 16px; color: #4c606d; }
+.hsl-support-list p + ul { margin-top: 14px; }
+
 /* Ask */
 .hsl-ask { display: grid; grid-template-columns: minmax(24px, 1fr) minmax(0, 480px) minmax(0, 620px) minmax(24px, 1fr); column-gap: 60px; padding-inline: 0; }
 .hsl-ask > * { margin: 0 !important; max-width: none !important; }
@@ -302,6 +318,9 @@ body { font-family: "Albert Sans", sans-serif; font-size: 18px; line-height: 1.6
 	.hsl-recipe-top .hsl-recipe-photo img { aspect-ratio: 16 / 9; }
 	.hsl-jobs { margin-top: 28px !important; }
 	.hsl-ask-form { margin-top: 32px !important; }
+	.hsl-support { grid-template-columns: minmax(0, 1fr); padding-inline: 24px; gap: 40px; }
+	.hsl-support-copy, .hsl-support-list { grid-column: 1; padding-right: 0; }
+	.hsl-support-list { padding: 28px 26px 26px; transform: rotate(.6deg); }
 	.hsl-signup { grid-template-columns: minmax(0, 1fr); padding-inline: 24px; }
 	.hsl-signup-copy { grid-column: 1; padding: 56px 0 40px; }
 	.hsl-signup-paper { grid-column: 1; justify-self: center; width: min(300px, 80%); }

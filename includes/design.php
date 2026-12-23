@@ -48,6 +48,7 @@ function tmc_patterns() {
 		'blog'        => array( 'title' => 'From the blog' ),
 		'printables'  => array( 'title' => 'Printables' ),
 		'signup'      => array( 'title' => 'Email sign-up' ),
+		'support'     => array( 'title' => 'Support button' ),
 		'ask'         => array( 'title' => 'Share an idea' ),
 		// Offered when starting a new post.
 		'new-recipe'  => array( 'title' => 'A recipe', 'blockTypes' => array( 'core/post-content' ), 'postTypes' => array( 'post' ) ),
