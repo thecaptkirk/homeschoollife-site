@@ -34,7 +34,7 @@ function tmc_recipe_move( $post ) {
 	if ( ! $old ) {
 		return false; // Not one we can read. It keeps showing as it is.
 	}
-	$more = ( require TMC_PATH . 'content/recipe-extras.php' )[ $post->post_name ] ?? array();
+	$more = ( require TMC_PATH . 'includes/recipe-extras.php' )[ $post->post_name ] ?? array();
 	$ings = array_map( function ( $i ) use ( $more ) {
 		$level = 0;
 		foreach ( $more['levels'] ?? array() as $word => $n ) {
@@ -105,7 +105,11 @@ function tmc_recipe_unmove( $id ) {
  * If the page dies, the next visits carry on, three tries at most.
  */
 function tmc_recipes_move_all() {
-	$did = (array) get_option( 'tmc_recipes_move', array() ) + array( 'done' => 0, 'tries' => 0, 'at' => '', 'bad' => array() );
+	$did = (array) get_option( 'tmc_recipes_move', array() );
+	if ( ! empty( $did['bad'] ) && TMC_VERSION !== ( $did['ver'] ?? '' ) ) {
+		$did = array(); // An update may have fixed what stopped them.
+	}
+	$did += array( 'done' => 0, 'tries' => 0, 'at' => '', 'bad' => array(), 'ver' => TMC_VERSION );
 	if ( $did['done'] || $did['tries'] > 2 || wp_doing_ajax() || ! current_user_can( 'edit_others_posts' ) ) {
 		return;
 	}
