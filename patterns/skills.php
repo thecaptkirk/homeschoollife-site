@@ -6,7 +6,7 @@
 <!-- wp:group {"className":"hsl-rows","layout":{"type":"default"}} -->
 <div class="wp-block-group hsl-rows"><!-- wp:group {"className":"hsl-row","layout":{"type":"default"}} -->
 <div class="wp-block-group hsl-row"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><a href="/category/recipes/">Cook something</a></h3>
+<h3 class="wp-block-heading"><a href="/recipes/">Cook something</a></h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
 <p>Simple recipes with a job for every age, and the math and science hiding inside.</p>

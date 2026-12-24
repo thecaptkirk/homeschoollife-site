@@ -12,6 +12,15 @@
 .hsl-draft { background: #fbe6bd; color: #6d4207; border-radius: 10px; padding: 1px 9px; }
 .hsl-needs { color: #8a4b05; }
 
+.hsl-show { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 12px 0 0; font-size: 15px; }
+.hsl-show [aria-current] { font-weight: 700; color: #1c3140; text-decoration: none; }
+.hsl-show span { color: #4c5f6b; }
+#hsl-brought { font-weight: 600; margin: 10px 0 0; }
+#hsl-brought:empty { display: none; }
+.hsl-bring { cursor: pointer; }
+.hsl-bring input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.hsl-bring:focus-within { outline: 3px solid #efb23e; outline-offset: 2px; }
+
 #hsl-recipe-form { max-width: 1500px; font-size: 16px; color: #1c3140; padding-bottom: 90px; }
 #hsl-recipe-form *, #hsl-recipe-form { box-sizing: border-box; min-width: 0; }
 #hsl-recipe-form [hidden] { display: none !important; }

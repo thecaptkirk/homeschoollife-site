@@ -96,13 +96,18 @@ function tmc_draw_recipe( $content ) {
 		'Serves'   => $r['serves'] ? (string) $r['serves'] : '',
 		'Makes'    => $makes,
 	) );
-	$h = '<div class="hsl-recipe hsl-rp is-' . tmc_recipe_look() . '"><div class="rp-hero' . ( $photo ? '' : ' no-photo' ) . '">'
+	$path = implode( ' <span aria-hidden="true">/</span> ', array_map( fn( $p ) => '<a href="' . esc_url( $p[1] ) . '">' . esc_html( $p[0] ) . '</a>', tmc_recipe_path( $post->ID ) ) );
+	$h    = '<div class="hsl-recipe hsl-rp is-' . tmc_recipe_look() . '"><div class="rp-hero' . ( $photo ? '' : ' no-photo' ) . '">'
 		. ( $photo ? '<figure>' . $photo . '</figure>' : '' )
-		. '<div><h1>' . esc_html( get_the_title( $post ) ) . '</h1>' . ( $sum ? '<p class="rp-sum">' . esc_html( $sum ) . '</p>' : '' ) . '<dl class="rp-facts">';
+		. '<div><nav class="rp-path" aria-label="Where this is">' . $path . '</nav><h1>' . esc_html( get_the_title( $post ) ) . '</h1>' . ( $sum ? '<p class="rp-sum">' . esc_html( $sum ) . '</p>' : '' ) . '<dl class="rp-facts">';
+	$stars = apply_filters( 'tmc_recipe_stars', null, $post->ID ); // Average and how many, from the family planner. Real ones only.
+	if ( $stars ) {
+		$h = str_replace( '<dl class="rp-facts">', '<p class="rp-stars"><b aria-hidden="true">★</b> ' . number_format_i18n( $stars[0], 1 ) . ' out of 5 <small>' . sprintf( '%s %s', number_format_i18n( $stars[1] ), 1 === $stars[1] ? 'rating' : 'ratings' ) . '</small></p><dl class="rp-facts">', $h );
+	}
 	foreach ( $facts as $name => $say ) {
 		$h .= "<div><dt>$name</dt><dd>$say</dd></div>";
 	}
-	$h .= '</dl><div class="rp-acts"><button type="button" class="hsl-print-btn">Print</button></div></div></div>';
+	$h .= '</dl><div class="rp-acts"><button type="button" class="hsl-print-btn">Print</button><button type="button" class="hsl-print-btn rp-share" hidden>Share</button><button type="button" class="hsl-print-btn rp-awake" aria-pressed="false" hidden>Keep screen on</button><span class="rp-said" role="status"></span></div><div class="rp-plan" data-recipe="' . $post->ID . '" data-meal="' . esc_attr( TMC_MEALS[ $r['meal'] ] ?? '' ) . '" hidden></div></div></div>';
 
 	$base = $r['serves'] ? $r['serves'] : $r['makes'];
 	$h   .= '<div class="rp-cook"><section class="rp-need"><div class="hsl-need-top"><h2>What you need</h2>' . ( $base ? sprintf(
@@ -179,6 +184,10 @@ function tmc_recipe_schema_more( $data, $r, $post ) {
 	}
 	if ( $r['serves'] && $r['makes'] ) {
 		$data['recipeYield'] = array( (string) $r['serves'], $r['makes'] . ' ' . $r['makes_what'] );
+	}
+	$stars = apply_filters( 'tmc_recipe_stars', null, $post->ID );
+	if ( $stars ) {
+		$data['aggregateRating'] = array( '@type' => 'AggregateRating', 'ratingValue' => $stars[0], 'ratingCount' => $stars[1] );
 	}
 	if ( $r['meal'] ) {
 		$data['recipeCategory'] = TMC_MEALS[ $r['meal'] ];

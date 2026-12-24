@@ -22,6 +22,16 @@
 .rp-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .rp-acts .hsl-print-btn { min-height: 46px; padding: 0 18px; font-size: 17px; }
 
+.rp-acts { align-items: center; }
+.rp-acts [hidden] { display: none; }
+.rp-acts .rp-awake[aria-pressed="true"] { background: var(--hsl-teal); border-color: var(--hsl-teal); color: #fff; }
+.rp-stars { margin: 10px 0 0; font-weight: 600; }
+.rp-stars b { color: #c98500; }
+.rp-stars small { color: #4c5f6b; font-weight: 400; }
+.rp-path { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.hsl-article .hsl-rp .rp-path a { color: var(--hsl-teal); text-decoration: none; }
+.hsl-article .hsl-rp .rp-path a:hover { text-decoration: underline; }
+
 /* What you need, beside the steps */
 .hsl-article .hsl-rp .rp-need .hsl-need-top h2 { font-size: 28px; }
 .rp-need .hsl-need-top { gap: 8px 14px; }
@@ -124,7 +134,7 @@ body.hsl-recipe-soft { background: #dcebe6; }
 	.rp-facts div { padding-right: 16px; }
 	.rp-facts div:last-child:nth-child(5) { padding-top: 0; }
 	.rp-need, .rp-kids, .rp-fact { padding: 18px 16px; }
-	.rp-acts .hsl-print-btn { flex: 1; }
+	.rp-acts .hsl-print-btn { flex: 1 1 auto; padding: 0 12px; white-space: nowrap; }
 	.hsl-article .hsl-rp .rp-steps { font-size: 17px; }
 	.rp-steps label { padding-left: 44px; }
 	.is-soft .rp-hero, .is-soft .rp-cook > section:last-child { padding: 14px 16px 18px; }
@@ -135,7 +145,7 @@ body.hsl-recipe-soft { background: #dcebe6; }
 }
 @media print {
 	body.hsl-recipe-soft { background: none; }
-	.rp-hero figure, .rp-acts, .rp-kids, .rp-fact, .hsl-lesson { display: none !important; }
+	.rp-hero figure, .rp-acts, .rp-path, .rp-kids, .rp-fact, .hsl-lesson { display: none !important; }
 	.rp-hero { display: block; }
 	.hsl-article .hsl-rp h1 { font-size: 26pt; }
 	.hsl-article .hsl-rp h2 { font-size: 16pt; }

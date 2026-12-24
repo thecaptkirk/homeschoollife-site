@@ -47,6 +47,7 @@
 		$$( '[data-meal]' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', r().meal === b.dataset.meal ) );
 		$$( '[data-group]' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', f.groups.includes( b.dataset.group ) ) );
 		$$( '[data-tool]' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', r().tools.some( ( t ) => t.id === +b.dataset.tool ) ) );
+		$$( '[data-tag]' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', r().tags.includes( +b.dataset.tag ) ) );
 		$$( '[data-skill]' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', r().skills.includes( +b.dataset.skill ) ) );
 	};
 	const live = () => [ 'publish', 'future', 'private' ].includes( f.status );
@@ -64,6 +65,8 @@
 			${ field( 'summary', 'Say it in one line <small>Google shows this too</small>', 'maxlength="160" placeholder="Soft, sweet, and a good use for brown bananas."', 'f' ) }
 			<span class="lab">Which meal?</span>${ chips( 'meal', T.meals, ( k ) => r().meal === k ) }
 			<span class="lab">Show it under <small>pick as many as fit</small></span>${ chips( 'group', T.groups, ( k ) => f.groups.includes( k ) ) }
+			${ field( 'kind', 'Most like <small>used for “More like this”</small>', 'list="kinds" maxlength="40" placeholder="Tacos"' ) }<datalist id="kinds">${ T.kinds.map( ( k ) => `<option value="${ esc( k ) }">` ).join( '' ) }</datalist>
+			<span class="lab">Good for</span>${ chips( 'tag', T.tags, ( k ) => r().tags.includes( +k ) ) }
 			<div class="grid">${ count( 'serves', 'Serves', 100 ) }${ count( 'makes', 'Makes', 500 ) }${ field( 'makes_what', 'Makes what?', 'placeholder="pancakes"' ) }</div>
 			<div class="grid">${ count( 'hands', 'Hands-on minutes', 2880 ) }${ count( 'cook', 'Cooking minutes', 2880 ) }${ count( 'wait', 'Waiting minutes', 2880 ) }</div>
 		</section>
@@ -139,6 +142,7 @@
 		const d = b.dataset;
 		if ( d.meal ) { r().meal = d.meal; press(); }
 		else if ( d.group ) { toggle( f.groups, d.group ); press(); }
+		else if ( d.tag ) { toggle( r().tags, +d.tag ); press(); }
 		else if ( d.skill ) { toggle( r().skills, +d.skill ); press(); }
 		else if ( d.tool ) { const n = r().tools.findIndex( ( t ) => t.id === +d.tool ); if ( n < 0 ) { r().tools.push( { id: +d.tool, level: 0, or: '' } ); rows( 'tools' ); press(); } else remove( 'tools', n ); }
 		else if ( d.level ) { const [ k, n, l ] = d.level.split( ':' ); r()[ k ][ n ].level = +l; $$( 'button', b.parentElement ).forEach( ( x ) => x.setAttribute( 'aria-pressed', x === b ) ); }

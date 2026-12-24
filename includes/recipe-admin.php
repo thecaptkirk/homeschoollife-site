@@ -52,6 +52,10 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 	}
 	wp_enqueue_style( 'tmc-recipe-admin', TMC_URL . 'assets/recipe-admin.css', array(), TMC_VERSION );
 	$id = tmc_recipe_asked();
+	if ( null === $id && current_user_can( 'edit_others_posts' ) ) {
+		wp_enqueue_script( 'tmc-recipe-bring', TMC_URL . 'assets/recipe-bring.js', array(), TMC_VERSION, array( 'in_footer' => true ) );
+		wp_add_inline_script( 'tmc-recipe-bring', 'window.TMC_BRING=' . wp_json_encode( array( 'ajax' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'tmc_recipe_bring' ), 'drafts' => admin_url( 'admin.php?page=' . TMC_RECIPE_PAGE . '&show=drafts' ) ) ) . ';', 'before' );
+	}
 	if ( null === $id || ( $id && ( ! current_user_can( 'edit_post', $id ) || ! tmc_recipe_saved( $id ) ) ) ) {
 		return;
 	}
@@ -68,10 +72,18 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 		'ages'    => TMC_AGES,
 		'tools'   => TMC_TOOLS,
 		'skills'  => TMC_SKILLS,
+		'tags'    => TMC_TAGS,
+		'kinds'   => tmc_recipe_kinds(),
 		'foods'   => function_exists( 'hslf_catalog' ) ? array_values( array_map( fn( $f ) => $f[0], hslf_catalog()['items'] ?? array() ) ) : array(),
 		'recipe'  => tmc_recipe_for_form( $id ),
 	), JSON_HEX_TAG | JSON_UNESCAPED_UNICODE ) . ';', 'before' );
 } );
+
+/** Every "most like" in use, drafts too. */
+function tmc_recipe_kinds() {
+	$k = array_filter( get_terms( array( 'taxonomy' => TMC_FIND, 'hide_empty' => false ) ), fn( $t ) => str_starts_with( $t->slug, 'k-' ) );
+	return array_values( array_map( fn( $t ) => html_entity_decode( $t->name, ENT_QUOTES, 'UTF-8' ), $k ) );
+}
 
 /** The list, or the form. */
 function tmc_recipes_screen() {
@@ -84,18 +96,22 @@ function tmc_recipes_screen() {
 		echo '<div class="wrap"><div id="hsl-recipe-form"><noscript>This screen needs JavaScript.</noscript></div></div>';
 		return;
 	}
-	$q = new WP_Query( array(
+	$drafts = array( 'draft', 'pending', 'future', 'private' );
+	$show   = isset( $_GET['show'] ) && in_array( $_GET['show'], array( 'public', 'drafts' ), true ) ? $_GET['show'] : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	$q      = new WP_Query( array(
 		'post_type'      => 'post',
 		'category_name'  => 'recipes',
-		'post_status'    => array( 'publish', 'draft', 'pending', 'future', 'private' ),
+		'post_status'    => 'public' === $show ? 'publish' : ( $show ? $drafts : array_merge( array( 'publish' ), $drafts ) ),
 		'orderby'        => 'title',
 		'order'          => 'ASC',
 		'posts_per_page' => 50,
 		'paged'          => max( 1, absint( $_GET['paged'] ?? 1 ) ), // phpcs:ignore WordPress.Security.NonceVerification
 		's'              => isset( $_GET['s'] ) && is_string( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification
 	) );
-	echo '<div class="wrap hsl-recipes"><h1 class="wp-heading-inline">Recipes</h1> <a class="page-title-action" href="' . esc_url( tmc_recipe_edit_url() ) . '">Add a recipe</a><hr class="wp-header-end">';
-	echo '<form class="hsl-find"><input type="hidden" name="page" value="' . esc_attr( TMC_RECIPE_PAGE ) . '"><input type="search" name="s" aria-label="Find a recipe" placeholder="Find a recipe" value="' . esc_attr( $q->get( 's' ) ) . '"> <button class="button">Find</button></form><ul class="hsl-all">';
+	echo '<div class="wrap hsl-recipes"><h1 class="wp-heading-inline">Recipes</h1> <a class="page-title-action" href="' . esc_url( tmc_recipe_edit_url() ) . '">Add a recipe</a>' . ( current_user_can( 'edit_others_posts' ) ? ' <label class="page-title-action hsl-bring">Bring in drafts<input type="file" accept=".json,application/json"></label>' : '' ) . '<hr class="wp-header-end"><p id="hsl-brought" role="status"></p>';
+	$tab = fn( $k, $name ) => '<a href="' . esc_url( admin_url( 'admin.php?page=' . TMC_RECIPE_PAGE . ( $k ? '&show=' . $k : '' ) ) ) . '"' . ( $k === $show ? ' aria-current="page"' : '' ) . '>' . $name . '</a>';
+	echo '<nav class="hsl-show">' . $tab( '', 'All' ) . $tab( 'public', 'On the site' ) . $tab( 'drafts', 'Drafts' ) . '<span>' . (int) $q->found_posts . ( 1 === (int) $q->found_posts ? ' recipe' : ' recipes' ) . '</span></nav>';
+	echo '<form class="hsl-find"><input type="hidden" name="page" value="' . esc_attr( TMC_RECIPE_PAGE ) . '"><input type="hidden" name="show" value="' . esc_attr( $show ) . '"><input type="search" name="s" aria-label="Find a recipe" placeholder="Find a recipe" value="' . esc_attr( $q->get( 's' ) ) . '"> <button class="button">Find</button></form><ul class="hsl-all">';
 	foreach ( $q->posts as $p ) {
 		$saved = tmc_recipe_saved( $p->ID );
 		$may   = current_user_can( 'edit_post', $p->ID );
@@ -175,6 +191,43 @@ add_action( 'wp_ajax_tmc_recipe_save', function () {
 		wp_send_json_error( 'It did not save. Try again.', 500 );
 	}
 	wp_send_json_success( tmc_recipe_for_form( $id ) );
+} );
+
+/**
+ * Bring in recipes written somewhere else, a few at a time. They are always
+ * drafts, and one that is already here is never changed.
+ */
+add_action( 'wp_ajax_tmc_recipe_bring', function () {
+	check_ajax_referer( 'tmc_recipe_bring', 'nonce' );
+	$list = json_decode( wp_unslash( $_POST['recipes'] ?? '' ), true ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- every part is checked below.
+	if ( ! current_user_can( 'edit_others_posts' ) || ! is_array( $list ) || count( $list ) > 20 ) {
+		wp_send_json_error( 'That did not work.', 403 );
+	}
+	$say = array( 'new' => 0, 'here' => 0, 'bad' => array() );
+	foreach ( $list as $x ) {
+		$x     = is_array( $x ) ? $x : array();
+		$title = tmc_line( $x['title'] ?? '', 90 );
+		$slug  = sanitize_title( tmc_line( $x['slug'] ?? '', 90 ) ?: $title );
+		$in    = is_array( $x['r'] ?? null ) ? $x['r'] : array();
+		$in   += array( 'kind' => $x['family'] ?? '', 'tags' => $x['tags'] ?? array() );
+		$r     = tmc_recipe_clean( $in );
+		if ( '' === $title || '' === $slug || isset( TMC_GROUPS[ $slug ] ) || ! $r['ings'] || ! $r['steps'] ) {
+			$say['bad'][] = $title ? $title : 'One with no name';
+			continue;
+		}
+		if ( get_posts( array( 'name' => $slug, 'post_type' => 'post', 'post_status' => array( 'publish', 'draft', 'pending', 'future', 'private', 'trash' ), 'fields' => 'ids', 'numberposts' => 1 ) ) ) {
+			++$say['here'];
+			continue;
+		}
+		$id = wp_insert_post( wp_slash( array( 'post_title' => $title, 'post_name' => $slug, 'post_excerpt' => tmc_line( $x['summary'] ?? '', 160 ), 'post_status' => 'draft' ) ), true );
+		if ( is_wp_error( $id ) ) {
+			$say['bad'][] = $title;
+			continue;
+		}
+		tmc_recipe_save( $id, $r, is_array( $x['groups'] ?? null ) ? array_filter( $x['groups'], 'is_string' ) : array() );
+		++$say['new'];
+	}
+	wp_send_json_success( $say );
 } );
 
 /** In the page editor, point to the right place for a recipe's details. */

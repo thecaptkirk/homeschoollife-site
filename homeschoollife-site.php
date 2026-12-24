@@ -57,6 +57,7 @@ foreach ( array(
 	'recipe-data',
 	'recipe',
 	'recipe-page',
+	'recipe-find',
 	'recipe-admin',
 	'recipe-move',
 	'freshness',

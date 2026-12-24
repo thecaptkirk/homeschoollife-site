@@ -71,7 +71,7 @@ function tmc_recipe_move( $post ) {
 	}
 	$r = array_merge(
 		array( 'hands' => $old['minutes'] ),
-		array_intersect_key( $more, array_flip( array( 'meal', 'cuisine', 'hands', 'cook', 'wait', 'skills', 'ahead', 'keep', 'swap', 'fact', 'source' ) ) ),
+		array_intersect_key( $more, array_flip( array( 'meal', 'kind', 'tags', 'cuisine', 'hands', 'cook', 'wait', 'skills', 'ahead', 'keep', 'swap', 'fact', 'source' ) ) ),
 		array( 'serves' => $old['serves'], 'makes' => $old['makes'], 'makes_what' => $old['makes_what'], 'makes_about' => $old['makes_about'], 'ings' => $ings, 'steps' => $steps, 'jobs' => $jobs, 'tools' => $tools )
 	);
 	$photo = (int) get_post_thumbnail_id( $post );
@@ -92,6 +92,7 @@ function tmc_recipe_unmove( $id ) {
 	}
 	delete_post_meta( $id, TMC_RECIPE );
 	delete_post_meta( $id, '_hsl_recipe_was' );
+	tmc_recipe_index( $id );
 	wp_set_post_categories( $id, array( tmc_recipes_term() ) );
 	wp_update_post( wp_slash( array( 'ID' => $id, 'post_content' => $was ) ) );
 	delete_transient( 'hslf_recipes' );

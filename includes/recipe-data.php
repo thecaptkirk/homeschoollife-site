@@ -6,7 +6,7 @@
  * Tools and skills are saved by number. A number is for good: change the words
  * freely, add new ones at the end, and never reuse or renumber one.
  * Foods are numbered by the planner (10001 and up), brands from 500, tools from
- * 70001, and skills from 80001, so no two kinds can be mixed up.
+ * 70001, skills from 80001, and tags from 90001, so no two kinds can be mixed up.
  *
  * @package TM_Client_Site
  */
@@ -98,6 +98,29 @@ const TMC_SKILLS = array(
 	80020 => 'Converting measurements',
 );
 
+// When and what a recipe is good for. Holidays, seasons, and plain facts only: nothing about health or allergies.
+const TMC_TAGS = array(
+	90001 => 'One pot',
+	90002 => 'Packed lunches',
+	90003 => 'Freezer friendly',
+	90004 => 'Make ahead',
+	90005 => 'Feeding a crowd',
+	90006 => 'Picnics',
+	90007 => 'Birthdays',
+	90008 => 'Spring',
+	90009 => 'Summer',
+	90010 => 'Fall',
+	90011 => 'Winter',
+	90012 => 'Thanksgiving',
+	90013 => 'Christmas',
+	90014 => 'Valentine’s Day',
+	90015 => 'Easter',
+	90016 => 'Fourth of July',
+	90017 => 'Halloween',
+	90018 => 'St. Patrick’s Day',
+	90019 => 'New Year',
+);
+
 /** A recipe's saved details, or null for a post that has none. */
 function tmc_recipe_saved( $id ) {
 	$r = get_post_meta( $id, TMC_RECIPE, true );
@@ -131,12 +154,14 @@ function tmc_recipe_clean( $in ) {
 		'hands'       => $num( 'hands', 2880 ),
 		'cook'        => $num( 'cook', 2880 ),
 		'wait'        => $num( 'wait', 2880 ), // Rising, chilling: nobody is working.
+		'kind'        => tmc_line( $in['kind'] ?? '', 40 ), // Tacos, Soups: what it is most like.
 		'cuisine'     => tmc_line( $in['cuisine'] ?? '', 40 ),
 		'ings'        => array(),
 		'tools'       => array(),
 		'steps'       => array(),
 		'jobs'        => array(),
 		'skills'      => array(),
+		'tags'        => array(),
 		'fact'        => tmc_line( $in['fact'] ?? '', 400 ),
 		'source'      => tmc_line( $in['source'] ?? '', 300 ), // Where the fun fact was checked. Never shown.
 		'ahead'       => tmc_line( $in['ahead'] ?? '', 300 ),
@@ -165,9 +190,11 @@ function tmc_recipe_clean( $in ) {
 	foreach ( TMC_AGES as $n => $age ) {
 		$out['jobs'][] = array( 'job' => tmc_line( $jobs[ $n ]['job'] ?? '', 300 ), 'practices' => tmc_line( $jobs[ $n ]['practices'] ?? '', 120 ) );
 	}
-	foreach ( is_array( $in['skills'] ?? null ) ? $in['skills'] : array() as $id ) {
-		if ( is_scalar( $id ) && isset( TMC_SKILLS[ (int) $id ] ) && ! in_array( (int) $id, $out['skills'], true ) ) {
-			$out['skills'][] = (int) $id;
+	foreach ( array( 'skills' => TMC_SKILLS, 'tags' => TMC_TAGS ) as $k => $all ) {
+		foreach ( is_array( $in[ $k ] ?? null ) ? $in[ $k ] : array() as $id ) {
+			if ( is_scalar( $id ) && isset( $all[ (int) $id ] ) && ! in_array( (int) $id, $out[ $k ], true ) ) {
+				$out[ $k ][] = (int) $id;
+			}
 		}
 	}
 	return $out;
@@ -193,6 +220,7 @@ function tmc_recipe_save( $id, $r, $groups ) {
 	}
 	update_post_meta( $id, TMC_RECIPE, wp_slash( tmc_recipe_clean( $r ) ) );
 	wp_set_post_categories( $id, array_values( array_filter( $terms ) ) );
+	tmc_recipe_index( $id );
 	delete_transient( 'hslf_recipes' ); // The planner's copy.
 	clean_post_cache( $id );
 }

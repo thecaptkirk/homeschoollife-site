@@ -81,7 +81,7 @@
 		draw();
 	} );
 
-	document.querySelectorAll( '.hsl-print-btn' ).forEach( ( b ) => b.addEventListener( 'click', () => window.print() ) );
+	document.querySelectorAll( '.hsl-print-btn:not(.rp-share, .rp-awake)' ).forEach( ( b ) => b.addEventListener( 'click', () => window.print() ) );
 
 	document.querySelectorAll( '.hsl-day-set' ).forEach( ( set, n ) => {
 		const days = [ ...set.querySelectorAll( ':scope > .hsl-day' ) ];

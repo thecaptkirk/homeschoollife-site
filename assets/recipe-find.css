@@ -1,0 +1,22 @@
+/* Finding recipes. Plain for now: the design comes later. */
+.hsl-finder { margin: 22px 0 34px; font-size: 17px; }
+.hsl-groups { display: flex; flex-wrap: wrap; gap: 8px; }
+.hsl-groups a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border: 2px solid var(--tmc-line); border-radius: 22px; font-weight: 600; color: var(--tmc-brand); text-decoration: none; transition: background var(--hsl-ease), color var(--hsl-ease); }
+.hsl-groups a:hover { background: #e6f1f2; }
+.hsl-groups [aria-current] { background: var(--tmc-brand); border-color: var(--tmc-brand); color: #fff; }
+.hsl-filters { display: grid; grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)) auto; gap: 14px; align-items: end; margin-top: 18px; }
+.hsl-filters label { font-weight: 600; font-size: 16px; }
+.hsl-filters :is(input, select) { display: block; box-sizing: border-box; width: 100%; height: 48px; margin-top: 4px; padding: 0 12px; border: 2px solid var(--tmc-line); border-radius: 8px; background: #fff; font: 400 17px "Albert Sans", sans-serif; color: var(--tmc-ink); }
+.hsl-filters button { height: 48px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--tmc-brand); color: #fff; font: 600 17px "Albert Sans", sans-serif; cursor: pointer; }
+.hsl-finder :is(a, input, select, button):focus-visible { outline: 3px solid var(--hsl-pencil); outline-offset: 2px; }
+.hsl-finder.is-live .hsl-filters { grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)); }
+.hsl-finder.is-live button { display: none; }
+.tmc-section .hsl-count { margin: 16px 0 0; }
+.hsl-count a { color: var(--hsl-teal); font-weight: 600; margin-left: 8px; }
+.hsl-found { transition: opacity var(--hsl-ease); }
+.hsl-found.is-busy { opacity: .5; }
+@media (max-width: 900px) {
+	.hsl-filters, .hsl-finder.is-live .hsl-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.hsl-find-box, .hsl-filters button { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .hsl-found, .hsl-groups a { transition: none; } }
