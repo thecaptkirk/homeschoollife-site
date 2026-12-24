@@ -99,16 +99,65 @@ function tmc_recipe_unmove( $id ) {
 	return true;
 }
 
-/** Move them all, the first time somebody who may edit them opens the dashboard. */
+/**
+ * Move them all, the first time somebody who may edit them opens the dashboard.
+ * One that fails goes back the way it was, and the reason shows on the dashboard.
+ * If the page dies, the next visits carry on, three tries at most.
+ */
 function tmc_recipes_move_all() {
-	if ( get_option( 'tmc_recipes_moved' ) || wp_doing_ajax() || ! current_user_can( 'edit_others_posts' ) ) {
+	$did = (array) get_option( 'tmc_recipes_move', array() ) + array( 'done' => 0, 'tries' => 0, 'at' => '', 'bad' => array() );
+	if ( $did['done'] || $did['tries'] > 2 || wp_doing_ajax() || ! current_user_can( 'edit_others_posts' ) ) {
 		return;
 	}
-	if ( ! add_option( 'tmc_recipes_moved', time() ) ) { // Two tabs at once: only one does it.
+	if ( get_transient( 'tmc_recipes_moving' ) ) { // Two tabs at once: only one does it.
 		return;
 	}
+	set_transient( 'tmc_recipes_moving', 1, 2 * MINUTE_IN_SECONDS );
+	++$did['tries'];
+	register_shutdown_function(
+		function () { // The page died: keep why.
+			$e   = error_get_last();
+			$did = (array) get_option( 'tmc_recipes_move', array() );
+			if ( $e && empty( $did['done'] ) && ( $e['type'] & ( E_ERROR | E_PARSE | E_CORE_ERROR | E_COMPILE_ERROR | E_RECOVERABLE_ERROR ) ) ) {
+				$did['bad'][ $did['at'] ?? '' ] = substr( $e['message'], 0, 500 ) . ' (' . basename( $e['file'] ) . ':' . $e['line'] . ')';
+				update_option( 'tmc_recipes_move', $did, false );
+				delete_transient( 'tmc_recipes_moving' );
+				tmc_recipe_unmove( (int) ( $did['id'] ?? 0 ) );
+			}
+		}
+	);
 	foreach ( get_posts( array( 'category_name' => 'recipes', 'numberposts' => 200, 'post_status' => array( 'publish', 'draft', 'pending', 'future', 'private' ) ) ) as $p ) {
-		tmc_recipe_move( $p );
+		if ( tmc_recipe_saved( $p->ID ) || isset( $did['bad'][ $p->post_name ] ) ) {
+			continue;
+		}
+		$did['at'] = $p->post_name;
+		$did['id'] = $p->ID;
+		update_option( 'tmc_recipes_move', $did, false );
+		try {
+			tmc_recipe_move( $p );
+		} catch ( Throwable $e ) {
+			$did['bad'][ $p->post_name ] = substr( $e->getMessage(), 0, 500 ) . ' (' . basename( $e->getFile() ) . ':' . $e->getLine() . ')';
+			tmc_recipe_unmove( $p->ID );
+		}
 	}
+	$did['done'] = time();
+	update_option( 'tmc_recipes_move', $did, false );
+	delete_transient( 'tmc_recipes_moving' );
 }
 add_action( 'admin_init', 'tmc_recipes_move_all' );
+
+/** Say which ones could not move, on the Recipes screen. */
+add_action(
+	'admin_notices',
+	function () {
+		$did = (array) get_option( 'tmc_recipes_move', array() );
+		if ( empty( $did['bad'] ) || ! current_user_can( 'edit_others_posts' ) || 'hsl-recipes' !== ( $_GET['page'] ?? '' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			return;
+		}
+		echo '<div class="notice notice-warning"><p>These recipes still use the old page. They work as before.</p><ul>';
+		foreach ( $did['bad'] as $name => $why ) {
+			echo '<li>' . esc_html( $name . ': ' . $why ) . '</li>';
+		}
+		echo '</ul></div>';
+	}
+);
