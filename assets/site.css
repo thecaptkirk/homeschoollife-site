@@ -150,6 +150,11 @@ body { font-family: "Albert Sans", sans-serif; font-size: 18px; line-height: 1.6
 
 .hsl-cards .wp-block-post-template { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 36px; }
 .hsl-cards .wp-block-post-featured-image img { height: 230px; }
+@media (min-width: 700px) {
+	.hsl-blog > .tmc-section:not(.hsl-more) .wp-block-post-template:not(:has(> :nth-child(3))) { grid-template-columns: 1fr 1fr; }
+	.hsl-blog > .tmc-section:not(.hsl-more) .wp-block-post-template:not(:has(> :nth-child(3))) .wp-block-post-featured-image img { height: 340px; }
+}
+.hsl-blog .wp-block-buttons { margin-top: 44px; }
 .hsl-cards .hsl-topic { margin-top: 18px; }
 .hsl-cards .wp-block-post-title { margin: 2px 0 8px; }
 .hsl-more, .hsl-list > .tmc-section { padding-inline: max(24px, 50% + var(--wp--style--root--padding-left, 0px) - 580px); }
