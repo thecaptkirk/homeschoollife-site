@@ -513,3 +513,7 @@ body { font-family: "Albert Sans", sans-serif; font-size: 18px; line-height: 1.6
 	.hsl-keep tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--tmc-line); }
 	.hsl-keep td { display: block; border: 0 !important; padding: 2px 0 !important; }
 }
+
+/* Show kid stuff, turned off in someone's planner settings. */
+.no-kids :is(.rp-kids, .rp-steps em, .hsl-filters label:has([name="skill"]), .hsl-acct-in a[href*="view=kids"]) { display: none !important; }
+.no-kids .hsl-acct-in a:last-child { grid-column: 1 / -1; }

@@ -21,6 +21,11 @@ function tmc_recipe_look() {
 	return 'soft' === apply_filters( 'tmc_recipe_look', 'flat' ) ? 'soft' : 'flat';
 }
 
+/** Someone turned off Show kid stuff in their planner, on this device. It runs first, so nothing flashes. */
+add_action( 'wp_head', function () {
+	wp_print_inline_script_tag( "try{if(localStorage.getItem('hslfNoKids')==='1')document.documentElement.classList.add('no-kids')}catch(e){}" );
+}, 1 );
+
 /** Whether the page being shown is one of these. */
 function tmc_on_recipe_page() {
 	return is_singular( 'post' ) && tmc_recipe_saved( get_queried_object_id() ) && ! post_password_required( get_queried_object_id() );
