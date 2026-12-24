@@ -39,6 +39,11 @@ function tmc_time( $n ) {
 	return trim( ( $h ? "$h hr " : '' ) . ( $n % 60 ? $n % 60 . ' min' : '' ) );
 }
 
+/** What is not in the ingredients. The note always comes with them. */
+function tmc_recipe_labels( $ids ) {
+	return $ids ? '<div class="rp-tools rp-labels"><h2>Not in the ingredients</h2><ul>' . implode( '', array_map( fn( $id ) => '<li>' . esc_html( TMC_LABELS[ $id ] ) . '</li>', $ids ) ) . '</ul><p class="rp-guess">' . esc_html( TMC_LABEL_NOTE ) . '</p></div>' : '';
+}
+
 /** What it costs a serving, to the nearest 50 cents, so it reads as the guess it is. */
 function tmc_recipe_cost( $r ) {
 	$each = ! empty( $r['cost'] ) && $r['serves'] ? $r['cost'] / $r['serves'] : 0;
@@ -126,7 +131,7 @@ function tmc_draw_recipe( $content ) {
 		$base,
 		$r['serves'] ? 1 : max( 1, (int) round( $base / 4 ) ),
 		$r['serves'] ? 'Serves' : 'Makes'
-	) : '' ) . '</div>' . tmc_recipe_foods( $r['ingredients'] ) . tmc_recipe_tools( $r['tools'] ) . '</section>';
+	) : '' ) . '</div>' . tmc_recipe_foods( $r['ingredients'] ) . tmc_recipe_tools( $r['tools'] ) . tmc_recipe_labels( $r['labels'] ?? array() ) . '</section>';
 
 	$h .= '<section><h2>How to make it</h2><ol class="rp-steps">';
 	foreach ( $r['method'] as $n => $s ) {

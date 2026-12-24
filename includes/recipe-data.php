@@ -121,6 +121,18 @@ const TMC_TAGS = array(
 	90019 => 'New Year',
 );
 
+// What the ingredient list does not have. People with allergies may lean on these, so they are never
+// worked out here, never filled in for a recipe somebody sends in, and always shown with TMC_LABEL_NOTE.
+const TMC_LABELS = array(
+	100001 => 'No meat',
+	100002 => 'No dairy',
+	100003 => 'No eggs',
+	100004 => 'No soy',
+	100005 => 'No peanuts or tree nuts',
+	100006 => 'No gluten',
+);
+const TMC_LABEL_NOTE = 'Labels are based on the ingredient list only. Check your packages.';
+
 /** A recipe's saved details, or null for a post that has none. */
 function tmc_recipe_saved( $id ) {
 	$r = get_post_meta( $id, TMC_RECIPE, true );
@@ -165,6 +177,7 @@ function tmc_recipe_clean( $in ) {
 		'jobs'        => array(),
 		'skills'      => array(),
 		'tags'        => array(),
+		'labels'      => array(),
 		'fact'        => tmc_line( $in['fact'] ?? '', 400 ),
 		'source'      => tmc_line( $in['source'] ?? '', 300 ), // Where the fun fact was checked. Never shown.
 		'ahead'       => tmc_line( $in['ahead'] ?? '', 300 ),
@@ -193,7 +206,7 @@ function tmc_recipe_clean( $in ) {
 	foreach ( TMC_AGES as $n => $age ) {
 		$out['jobs'][] = array( 'job' => tmc_line( $jobs[ $n ]['job'] ?? '', 300 ), 'practices' => tmc_line( $jobs[ $n ]['practices'] ?? '', 120 ) );
 	}
-	foreach ( array( 'skills' => TMC_SKILLS, 'tags' => TMC_TAGS ) as $k => $all ) {
+	foreach ( array( 'skills' => TMC_SKILLS, 'tags' => TMC_TAGS, 'labels' => TMC_LABELS ) as $k => $all ) {
 		foreach ( is_array( $in[ $k ] ?? null ) ? $in[ $k ] : array() as $id ) {
 			if ( is_scalar( $id ) && isset( $all[ (int) $id ] ) && ! in_array( (int) $id, $out[ $k ], true ) ) {
 				$out[ $k ][] = (int) $id;

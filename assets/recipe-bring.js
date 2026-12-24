@@ -1,5 +1,6 @@
-/* Bring in drafts: reads the files here and sends 10 recipes at a time. A second
-   file, costs.json, may say what each one costs: { "slug": { "total": 8.5 } }. */
+/* Bring in drafts: reads the files here and sends 10 recipes at a time. Two more
+   files may come with them: costs.json, { "slug": { "total": 8.5 } }, and
+   labels.json, { "slug": [ "No meat" ] }. */
 ( () => {
 	const B = window.TMC_BRING, input = document.querySelector( '.hsl-bring input' ), say = document.querySelector( '#hsl-brought' );
 	if ( ! B || ! input ) return;
@@ -9,7 +10,8 @@
 		try {
 			const all = await Promise.all( [ ...input.files ].map( async ( f ) => JSON.parse( await f.text() ) ) );
 			const costs = all.find( ( x ) => ! Array.isArray( x ) && Object.values( x )[ 0 ]?.total ) || {};
-			list = all.find( Array.isArray ).map( ( x ) => ( { ...x, cost: costs[ x.slug ]?.total || 0 } ) );
+			const labels = all.find( ( x ) => ! Array.isArray( x ) && Object.values( x ).every( Array.isArray ) ) || {};
+			list = all.find( Array.isArray ).map( ( x ) => ( { ...x, cost: costs[ x.slug ]?.total || 0, labels: labels[ x.slug ] || [] } ) );
 		} catch {
 			list = null;
 		}

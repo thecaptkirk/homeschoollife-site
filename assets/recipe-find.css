@@ -11,6 +11,12 @@
 .hsl-finder :is(a, input, select, button):focus-visible { outline: 3px solid var(--hsl-pencil); outline-offset: 2px; }
 .hsl-finder.is-live .hsl-filters { grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)); }
 .hsl-finder.is-live button { display: none; }
+.hsl-no { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin: 14px 0 0; padding: 0; border: 0; }
+.hsl-no legend { padding: 0; font-weight: 600; font-size: 16px; }
+.hsl-no label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.hsl-no input { width: 20px; height: 20px; margin: 0; accent-color: var(--hsl-teal); }
+.tmc-section .hsl-no p { flex-basis: 100%; margin: 0; font-size: 16px; }
+.hsl-no p[hidden] { display: none; }
 .tmc-section .hsl-count { margin: 16px 0 0; }
 .hsl-count a { color: var(--hsl-teal); font-weight: 600; margin-left: 8px; }
 .hsl-found { transition: opacity var(--hsl-ease); }

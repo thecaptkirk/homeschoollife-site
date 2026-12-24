@@ -23,6 +23,6 @@
 		if ( mine === turn ) box.classList.remove( 'is-busy' );
 	};
 	form.addEventListener( 'submit', ( e ) => { e.preventDefault(); clearTimeout( wait ); load( ask() ); } );
-	form.addEventListener( 'change', ( e ) => { if ( e.target.tagName === 'SELECT' ) load( ask() ); } );
+	form.addEventListener( 'change', ( e ) => { if ( e.target.tagName === 'SELECT' || e.target.type === 'checkbox' ) { const p = form.querySelector( '.hsl-no p' ); if ( p ) p.hidden = ! form.querySelector( '.hsl-no :checked' ); load( ask() ); } } );
 	form.addEventListener( 'input', ( e ) => { if ( e.target.type === 'search' ) { clearTimeout( wait ); wait = setTimeout( () => load( ask() ), 350 ); } } );
 } )();

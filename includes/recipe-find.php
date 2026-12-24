@@ -41,10 +41,13 @@ function tmc_recipe_index( $id ) {
 		foreach ( $r['tags'] ?? array() as $t ) {
 			$terms[ 'g' . $t ] = TMC_TAGS[ $t ];
 		}
+		foreach ( $r['labels'] ?? array() as $t ) {
+			$terms[ 'n' . $t ] = TMC_LABELS[ $t ];
+		}
 		if ( ! $r['cook'] && ! array_intersect( $tools, TMC_HEAT ) ) {
 			$terms['nocook'] = 'No cooking';
 		}
-		$words = array_merge( array_column( $r['ings'], 'text' ), array_values( $terms ), array( $r['cuisine'] ) );
+		$words = array_merge( array_column( $r['ings'], 'text' ), array_values( array_filter( $terms, fn( $k ) => ! str_starts_with( $k, 'n1' ), ARRAY_FILTER_USE_KEY ) ), array( $r['cuisine'] ) );
 		if ( ! empty( $r['kind'] ) ) { // Not a search word: "Chicken and meat" would find steak.
 			$terms[ 'k-' . sanitize_title( $r['kind'] ) ] = $r['kind'];
 		}
@@ -69,7 +72,10 @@ function tmc_recipe_ask() {
 	if ( null === $ask ) {
 		$get = fn( $k ) => isset( $_GET[ $k ] ) && is_string( $_GET[ $k ] ) ? tmc_line( wp_unslash( $_GET[ $k ] ), 60 ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 		$ok  = fn( $k, $like ) => preg_match( $like, $get( $k ) ) ? $get( $k ) : '';
+		$no  = isset( $_GET['no'] ) ? wp_unslash( $_GET['no'] ) : array(); // phpcs:ignore WordPress.Security -- only known numbers are kept. Checked boxes, or one line with commas.
+		$no  = array_filter( is_array( $no ) ? $no : explode( ',', (string) $no ), 'is_string' );
 		$ask = array_filter( array(
+			'no'    => implode( ',', array_intersect( array_keys( TMC_LABELS ), $no ) ),
 			'find'  => $get( 'find' ),
 			'time'  => $ok( 'time', '/^(15|30|60)$/' ),
 			'how'   => $ok( 'how', '/^(nocook|t70\d{3})$/' ),
@@ -98,6 +104,9 @@ add_action( 'pre_get_posts', function ( $q ) {
 		if ( $slug ) {
 			$tax[] = array( 'taxonomy' => TMC_FIND, 'field' => 'slug', 'terms' => $slug );
 		}
+	}
+	foreach ( array_filter( explode( ',', $ask['no'] ?? '' ) ) as $n ) {
+		$tax[] = array( 'taxonomy' => TMC_FIND, 'field' => 'slug', 'terms' => 'n' . $n );
 	}
 	if ( $tax ) {
 		$q->set( 'tax_query', array_merge( array( 'relation' => 'AND' ), $tax ) );
@@ -158,6 +167,11 @@ function tmc_recipe_finder() {
 	};
 	$how  = ( isset( $has['nocook'] ) ? array( 'nocook' => 'No cooking' ) : array() ) + $only( 't', array_intersect_key( TMC_TOOLS, array_flip( array( 70037, 70045 ) ) ) );
 	$n    = (int) $GLOBALS['wp_query']->found_posts;
+	$no   = '';
+	foreach ( $only( 'n', TMC_LABELS ) as $slug => $name ) {
+		$v   = substr( $slug, 1 );
+		$no .= sprintf( '<label><input type="checkbox" name="no[]" value="%s"%s><span>%s</span></label>', $v, checked( in_array( $v, explode( ',', $ask['no'] ?? '' ), true ), true, false ), esc_html( $name ) );
+	}
 	$kind = isset( $ask['kind'] ) ? $has[ 'k-' . $ask['kind'] ] ?? '' : '';
 	return '<form class="hsl-finder" method="get" action="' . esc_url( get_term_link( $here ) ) . '" role="search" aria-label="Find a recipe">'
 		. '<nav class="hsl-groups" aria-label="Kinds of recipes">' . $tabs . '</nav><div class="hsl-filters">'
@@ -167,7 +181,7 @@ function tmc_recipe_finder() {
 		. $pick( 'for', 'Good for', 'Anything', $only( 'g', TMC_TAGS ) )
 		. $pick( 'skill', 'Kids practice', 'Any skill', $only( 's', TMC_SKILLS ) )
 		. ( $kind ? '<input type="hidden" name="kind" value="' . esc_attr( $ask['kind'] ) . '">' : '' )
-		. '<button type="submit">Find</button></div><p class="hsl-count" role="status">' . sprintf( '%s %s', number_format_i18n( $n ), 1 === $n ? 'recipe' : 'recipes' ) . ( $kind ? ' in ' . esc_html( $kind ) : '' )
+		. '<button type="submit">Find</button></div>' . ( $no ? '<fieldset class="hsl-no"><legend>Leave out</legend>' . $no . '<p' . ( empty( $ask['no'] ) ? ' hidden' : '' ) . '>' . esc_html( TMC_LABEL_NOTE ) . ' Recipes with no labels are not shown.</p></fieldset>' : '' ) . '<p class="hsl-count" role="status">' . sprintf( '%s %s', number_format_i18n( $n ), 1 === $n ? 'recipe' : 'recipes' ) . ( $kind ? ' in ' . esc_html( $kind ) : '' )
 		. ( $ask ? ' <a href="' . esc_url( get_term_link( $here ) ) . '">Clear</a>' : '' ) . '</p></form>';
 }
 

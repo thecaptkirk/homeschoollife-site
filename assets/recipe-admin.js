@@ -48,6 +48,7 @@
 		$$( '[data-group]' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', f.groups.includes( b.dataset.group ) ) );
 		$$( '[data-tool]' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', r().tools.some( ( t ) => t.id === +b.dataset.tool ) ) );
 		$$( '[data-tag]' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', r().tags.includes( +b.dataset.tag ) ) );
+		$$( '[data-label]' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', r().labels.includes( +b.dataset.label ) ) );
 		$$( '[data-skill]' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', r().skills.includes( +b.dataset.skill ) ) );
 	};
 	const live = () => [ 'publish', 'future', 'private' ].includes( f.status );
@@ -67,6 +68,7 @@
 			<span class="lab">Show it under <small>pick as many as fit</small></span>${ chips( 'group', T.groups, ( k ) => f.groups.includes( k ) ) }
 			${ field( 'kind', 'Most like <small>used for “More like this”</small>', 'list="kinds" maxlength="40" placeholder="Tacos"' ) }<datalist id="kinds">${ T.kinds.map( ( k ) => `<option value="${ esc( k ) }">` ).join( '' ) }</datalist>
 			<span class="lab">Good for</span>${ chips( 'tag', T.tags, ( k ) => r().tags.includes( +k ) ) }
+			<span class="lab">Not in it <small>people with allergies may count on these. Changing the food clears them</small></span>${ chips( 'label', T.labels, ( k ) => r().labels.includes( +k ) ) }
 			<div class="grid">${ count( 'serves', 'Serves', 100 ) }${ count( 'makes', 'Makes', 500 ) }${ field( 'makes_what', 'Makes what?', 'placeholder="pancakes"' ) }</div>
 			<div class="grid">${ count( 'hands', 'Hands-on minutes', 2880 ) }${ count( 'cook', 'Cooking minutes', 2880 ) }${ count( 'wait', 'Waiting minutes', 2880 ) }</div>
 		</section>
@@ -100,11 +102,14 @@
 		$( '#sug' ).hidden = ! picks.length;
 		$( '#sug' ).innerHTML = picks.map( ( p, n ) => `<button type="button" data-pick="${ n }">${ esc( p ) }</button>` ).join( '' );
 	};
+	/* The food changed, so nobody has checked the labels against it yet. */
+	const unlabel = () => { f.labels_ok = false; if ( r().labels.length ) { r().labels = []; press(); say( 'The food changed, so its “Not in it” labels were cleared. Check them again.' ); } };
 	const addFood = ( food ) => {
 		const box = $( '#ingin' ), [ amount, typed ] = split( box.value ), name = food || typed;
 		if ( name ) {
 			r().ings.push( { text: `${ amount } ${ name }`.trim(), level: 0, part: r().ings.at( -1 )?.part || '' } );
 			rows( 'ings' );
+			unlabel();
 			box.value = '';
 		}
 		picks = []; $( '#sug' ).hidden = true; box.focus();
@@ -117,7 +122,7 @@
 		else if ( d.f ) f[ d.f ] = v;
 		else if ( d.r ) r()[ d.r ] = v;
 		else if ( d.n ) r()[ d.n ] = +v || 0;
-		else if ( d.ing ) { r().ings[ d.ing ].text = v; delete r().ings[ d.ing ].food; e.target.parentElement.querySelector( '.new' )?.remove(); }
+		else if ( d.ing ) { r().ings[ d.ing ].text = v; delete r().ings[ d.ing ].food; unlabel(); e.target.parentElement.querySelector( '.new' )?.remove(); }
 		else if ( d.part ) r().ings[ d.part ].part = v;
 		else if ( d.or ) r().tools[ d.or ].or = v;
 		else if ( d.stepname ) r().steps[ d.stepname ].name = v;
@@ -143,11 +148,12 @@
 		if ( d.meal ) { r().meal = d.meal; press(); }
 		else if ( d.group ) { toggle( f.groups, d.group ); press(); }
 		else if ( d.tag ) { toggle( r().tags, +d.tag ); press(); }
+		else if ( d.label ) { toggle( r().labels, +d.label ); f.labels_ok = true; press(); }
 		else if ( d.skill ) { toggle( r().skills, +d.skill ); press(); }
 		else if ( d.tool ) { const n = r().tools.findIndex( ( t ) => t.id === +d.tool ); if ( n < 0 ) { r().tools.push( { id: +d.tool, level: 0, or: '' } ); rows( 'tools' ); press(); } else remove( 'tools', n ); }
 		else if ( d.level ) { const [ k, n, l ] = d.level.split( ':' ); r()[ k ][ n ].level = +l; $$( 'button', b.parentElement ).forEach( ( x ) => x.setAttribute( 'aria-pressed', x === b ) ); }
 		else if ( d.up || d.down ) { const [ k, n ] = ( d.up || d.down ).split( ':' ), list = r()[ k ], to = +n + ( d.up ? -1 : 1 ); [ list[ n ], list[ to ] ] = [ list[ to ], list[ n ] ]; rows( k ); ( $( `[data-${ d.up ? 'up' : 'down' }="${ k }:${ to }"]:enabled` ) || $( `[data-${ d.up ? 'down' : 'up' }="${ k }:${ to }"]` ) )?.focus( { preventScroll: true } ); }
-		else if ( d.remove ) { const [ k, n ] = d.remove.split( ':' ); remove( k, +n ); }
+		else if ( d.remove ) { const [ k, n ] = d.remove.split( ':' ); remove( k, +n ); if ( k === 'ings' ) unlabel(); }
 		else if ( d.pick ) addFood( picks[ d.pick ] );
 		else if ( b.id === 'ingadd' ) addFood( picks[ at ] );
 		else if ( b.id === 'stepadd' ) { r().steps.push( { name: '', text: '', adult: false } ); rows( 'steps' ); $( '#steps>li:last-child input' ).focus( { preventScroll: true } ); }

@@ -73,6 +73,7 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 		'tools'   => TMC_TOOLS,
 		'skills'  => TMC_SKILLS,
 		'tags'    => TMC_TAGS,
+		'labels'  => TMC_LABELS,
 		'kinds'   => tmc_recipe_kinds(),
 		'foods'   => function_exists( 'hslf_catalog' ) ? array_values( array_map( fn( $f ) => $f[0], hslf_catalog()['items'] ?? array() ) ) : array(),
 		'recipe'  => tmc_recipe_for_form( $id ),
@@ -158,6 +159,11 @@ add_action( 'wp_ajax_tmc_recipe_save', function () {
 		'alt'     => tmc_line( $in['alt'] ?? '', 200 ),
 		'r'       => tmc_recipe_clean( $in['r'] ?? array() ),
 	);
+	// New food means the labels may be wrong. They stay only when somebody picked them again after that.
+	$had = $id ? tmc_recipe_saved( $id ) : null;
+	if ( $had && empty( $in['labels_ok'] ) && array_column( $had['ings'], 'text' ) !== array_column( $x['r']['ings'], 'text' ) ) {
+		$x['r']['labels'] = array();
+	}
 	$need = tmc_recipe_missing( $x );
 	if ( $need && ( $go || $live ) ) {
 		wp_send_json_error( 'Still needed: ' . implode( ', ', $need ) . '.', 422 );
@@ -209,7 +215,7 @@ add_action( 'wp_ajax_tmc_recipe_bring', function () {
 		$title = tmc_line( $x['title'] ?? '', 90 );
 		$slug  = sanitize_title( tmc_line( $x['slug'] ?? '', 90 ) ?: $title );
 		$in    = is_array( $x['r'] ?? null ) ? $x['r'] : array();
-		$in   += array( 'by' => 'Anonymous', 'cost' => $x['cost'] ?? 0, 'kind' => $x['family'] ?? '', 'tags' => $x['tags'] ?? array() );
+		$in   += array( 'by' => 'Anonymous', 'cost' => $x['cost'] ?? 0, 'labels' => array_keys( array_intersect( TMC_LABELS, is_array( $x['labels'] ?? null ) ? array_filter( $x['labels'], 'is_string' ) : array() ) ), 'kind' => $x['family'] ?? '', 'tags' => $x['tags'] ?? array() );
 		$r     = tmc_recipe_clean( $in );
 		if ( '' === $title || '' === $slug || isset( TMC_GROUPS[ $slug ] ) || ! $r['ings'] || ! $r['steps'] ) {
 			$say['bad'][] = $title ? $title : 'One with no name';
