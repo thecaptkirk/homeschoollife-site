@@ -72,6 +72,7 @@ const TMC_TOOLS = array(
 	70042 => 'Potato masher',
 	70043 => '8x8 baking pan',
 	70044 => 'Griddle',
+	70045 => 'Air fryer',
 );
 
 const TMC_SKILLS = array(
