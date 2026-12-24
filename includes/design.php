@@ -54,8 +54,7 @@ function tmc_patterns() {
 		'signup'      => array( 'title' => 'Email sign-up' ),
 		'support'     => array( 'title' => 'Support button' ),
 		'ask'         => array( 'title' => 'Share an idea' ),
-		// Offered when starting a new post.
-		'new-recipe'  => array( 'title' => 'A recipe', 'blockTypes' => array( 'core/post-content' ), 'postTypes' => array( 'post' ) ),
+		// Offered when starting a new post. Recipes have their own screen: Recipes in the dashboard menu.
 		'new-post'    => array( 'title' => 'A how-to', 'blockTypes' => array( 'core/post-content' ), 'postTypes' => array( 'post' ) ),
 	);
 }

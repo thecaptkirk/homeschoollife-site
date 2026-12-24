@@ -1,0 +1,166 @@
+/* The recipe page. Colors and fonts come from site.css. */
+.hsl-article.is-new .wp-block-post-content { padding-top: 12px; }
+.hsl-article .wp-block-post-content > .hsl-rp { max-width: 1160px; font-size: 17px; line-height: 1.5; }
+.hsl-rp :is(h1, h2, h3) { font-family: "Young Serif", Georgia, serif; font-weight: 400; color: var(--tmc-brand); line-height: 1.12; text-wrap: balance; }
+.hsl-article .hsl-rp :is(h1, h2, h3, p, dl, dd, ul, ol, li, figure) { margin: 0; padding: 0; }
+.hsl-article .wp-block-post-content .hsl-recipe.hsl-rp :is(ul, ol) { list-style: none; padding: 0; }
+.hsl-article .hsl-rp h2 { font-size: clamp(27px, 2.6vw, 33px); }
+.hsl-rp * { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+.hsl-rp :is(button, input):focus-visible { outline: 3px solid var(--hsl-pencil); outline-offset: 2px; }
+
+/* Photo and facts */
+.rp-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: center; }
+.rp-hero.no-photo { grid-template-columns: minmax(0, 1fr); }
+.rp-hero figure { border-radius: var(--tmc-radius); overflow: hidden; aspect-ratio: 3 / 2; background: var(--hsl-paper); }
+.rp-hero img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hsl-article .hsl-rp h1 { font-size: clamp(34px, 4.2vw, 56px); }
+.hsl-article .hsl-rp .rp-sum { font-size: 20px; color: #4c5f6b; margin-top: 10px; }
+.hsl-article .hsl-rp .rp-facts { display: flex; flex-wrap: wrap; margin-top: 18px; border-block: 1px solid var(--tmc-line); }
+.rp-facts div { padding: 10px 26px 10px 0; }
+.rp-facts dt { font-size: 14px; color: #4c5f6b; }
+.rp-facts dd { font-weight: 700; font-size: 19px; }
+.rp-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.rp-acts .hsl-print-btn { min-height: 46px; padding: 0 18px; font-size: 17px; }
+
+.rp-acts { align-items: center; }
+.rp-acts [hidden] { display: none; }
+.rp-acts .rp-awake[aria-pressed="true"] { background: var(--hsl-teal); border-color: var(--hsl-teal); color: #fff; }
+.hsl-article .hsl-rp .rp-by { margin-top: 8px; font-size: 16px; color: #4c5f6b; }
+.hsl-article .hsl-rp .rp-guess { margin-top: 8px; font-size: 15px; color: #4c5f6b; }
+.hsl-article .hsl-rp .rp-credit { margin-top: 28px; font-size: 14px; color: #4c5f6b; }
+.hsl-article .hsl-rp .rp-credit a { color: inherit; }
+.rp-stars { margin: 10px 0 0; font-weight: 600; }
+.rp-stars b { color: #c98500; }
+.rp-stars small { color: #4c5f6b; font-weight: 400; }
+.rp-path { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.hsl-article .hsl-rp .rp-path a { color: var(--hsl-teal); text-decoration: none; }
+.hsl-article .hsl-rp .rp-path a:hover { text-decoration: underline; }
+
+/* What you need, beside the steps */
+.hsl-article .hsl-rp .rp-need .hsl-need-top h2 { font-size: 28px; }
+.rp-need .hsl-need-top { gap: 8px 14px; }
+.rp-need .hsl-serves { white-space: nowrap; }
+.hsl-article .hsl-rp .rp-need .hsl-need-top + ul { margin-top: 10px; }
+.rp-cook { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; margin-top: 34px; align-items: start; }
+.rp-need { background: var(--hsl-paper); border-radius: var(--tmc-radius); padding: 24px 28px 28px; }
+.hsl-article .rp-need h3 { font-size: 18px; margin: 20px 0 2px; display: flex; align-items: baseline; gap: 10px; }
+.rp-need h3 small { font: 500 14px "Albert Sans", sans-serif; color: #4c5f6b; }
+.hsl-article .rp-need .hsl-check li { border-top: 1px solid #e3d5b4; }
+.hsl-article .rp-need .hsl-check li:first-child { border: 0; }
+.rp-need .hsl-check label { padding: 9px 0; gap: 12px; }
+.hsl-article .hsl-rp .rp-tools { margin-top: 24px; border-top: 2px solid #e3d5b4; padding-top: 18px; }
+.hsl-article .hsl-rp .rp-tools h2 { font-size: 24px; }
+.hsl-article .hsl-rp .rp-tools ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.hsl-article .hsl-rp .rp-tools li { background: #fff; border: 1px solid #e3d5b4; border-radius: 20px; padding: 5px 14px; font-weight: 600; font-size: 16px; }
+.rp-tools li small { font-weight: 400; font-size: 15px; color: #4c5f6b; }
+.hsl-article .hsl-rp .rp-steps { counter-reset: s; margin-top: 12px; font-size: 18px; line-height: 1.6; }
+.rp-steps li { counter-increment: s; border-top: 1px solid var(--tmc-line); }
+.rp-steps label { display: block; position: relative; padding: 15px 0 15px 56px; cursor: pointer; }
+.rp-steps label::before { content: counter(s); position: absolute; left: 0; top: 8px; font: 36px/1.2 "Young Serif", serif; color: var(--hsl-teal); }
+.rp-steps input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.rp-steps label > span { transition: opacity var(--hsl-ease); }
+.rp-steps label::before { transition: opacity var(--hsl-ease); }
+.rp-steps label:has(:checked) > span, .rp-steps label:has(:checked)::before { opacity: .42; }
+.rp-steps label:has(:focus-visible) { outline: 3px solid var(--hsl-pencil); outline-offset: 2px; border-radius: 6px; }
+.rp-steps strong { color: var(--tmc-brand); }
+.rp-steps em { display: inline-block; font-style: normal; font-size: 13.5px; line-height: 1.6; font-weight: 700; background: #fbe6bd; color: #6d4207; border-radius: 10px; padding: 0 9px; margin-left: 4px; vertical-align: 2px; }
+.hsl-article .hsl-rp .rp-good-top { margin-top: 28px; }
+.hsl-article .hsl-rp .rp-good { margin-top: 16px; border-top: 2px solid var(--tmc-line); padding-top: 14px; }
+.rp-good dt { font-weight: 700; color: var(--tmc-brand); }
+.hsl-article .rp-good dd { margin-bottom: 10px; }
+
+/* Kids and the fun fact */
+.rp-kids { margin-top: 44px; background: #e6f1f2; border-radius: var(--tmc-radius); padding: 22px 28px; }
+.rp-kids-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 20px; }
+.rp-switch { display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer; min-height: 44px; }
+.rp-switch[hidden] { display: none; }
+.rp-switch input { appearance: none; width: 50px; height: 30px; border-radius: 15px; background: #6f8791; position: relative; margin: 0; transition: background var(--hsl-ease); cursor: pointer; }
+.rp-switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0004; transition: transform var(--hsl-ease); }
+.rp-switch input:checked { background: var(--hsl-teal); }
+.rp-switch input:checked::after { transform: translateX(20px); }
+.rp-fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--hsl-ease), opacity var(--hsl-ease); }
+.rp-fold.is-still { transition: none; }
+.rp-fold > div { overflow: hidden; }
+.rp-fold.is-shut { grid-template-rows: 0fr; opacity: 0; }
+.rp-ages { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; padding-top: 16px; }
+.rp-ages > div { background: #fff; border-radius: 10px; padding: 16px 18px; }
+.hsl-article .hsl-rp .rp-ages h3 { font-size: 19px; margin-bottom: 4px; }
+.rp-ages small { display: block; margin-top: 8px; color: #1a6671; font-weight: 700; font-size: 14.5px; }
+.rp-skills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 16px 3px 3px; }
+.rp-skills b { margin-right: 4px; }
+.rp-skills button { font: 600 16px/1.2 "Albert Sans", sans-serif; min-height: 42px; border-radius: 21px; border: 2px solid var(--hsl-teal); background: #fff; color: var(--tmc-brand); padding: 0 15px; cursor: pointer; transition: background var(--hsl-ease), color var(--hsl-ease); }
+.rp-skills [aria-pressed="true"] { background: var(--hsl-teal); color: #fff; }
+.rp-fact { margin-top: 20px; background: #fdf0cf; border-radius: var(--tmc-radius); padding: 20px 28px; display: flex; gap: 18px; align-items: center; }
+.rp-fact svg { flex: none; width: 46px; height: 46px; }
+.hsl-article .hsl-rp .rp-fact h2 { font-size: 23px; margin-bottom: 2px; }
+.is-new .wp-block-post-content > .hsl-lesson { margin-block-start: 20px; }
+
+/* The softer look: color behind, and boxes that sit up off the page */
+body.hsl-recipe-soft { background: #dcebe6; }
+.hsl-recipe-soft :is(.hsl-header, .hsl-footer, .hsl-more) { background: #fff; }
+.is-soft { --up: 0 0 0 1px #12415f12, 0 3px 0 #b9d2cb, 0 16px 26px -12px #12415f4d; }
+.hsl-article .wp-block-post-content > .hsl-rp.is-soft { margin-top: 22px; }
+.is-soft .rp-hero, .is-soft .rp-cook > section, .is-soft .rp-kids, .is-soft .rp-fact { border-radius: 18px; box-shadow: var(--up); }
+.is-soft .rp-hero { background: #fff; padding: 22px; gap: 34px; }
+.is-soft .rp-hero figure { box-shadow: 0 8px 18px -8px #12415f66; }
+.is-soft .rp-cook { gap: 24px; margin-top: 24px; }
+.is-soft .rp-cook > section:last-child { background: #fff; padding: 24px 30px 26px; }
+.is-soft .rp-need { background: #fdf3dc; }
+.is-soft .rp-kids { margin-top: 24px; background: #bfe0dd; }
+.is-soft .rp-fact { margin-top: 24px; background: #ffdf9c; }
+.is-soft .rp-ages > div { box-shadow: 0 2px 0 #9cc7c3, 0 8px 14px -8px #12415f55; }
+.is-soft :is(.rp-skills button, .hsl-print-btn) { box-shadow: 0 3px 0 #12415f33; transition: background var(--hsl-ease), color var(--hsl-ease), transform 120ms, box-shadow 120ms; }
+.is-soft :is(.rp-skills button, .hsl-print-btn):active { transform: translateY(3px); box-shadow: 0 0 0 #12415f33; }
+.is-soft .hsl-print-btn { background: var(--tmc-brand); color: #fff; }
+.is-soft .hsl-print-btn:hover { background: #0c2f46; }
+.hsl-article .is-soft .rp-tools li { border-color: transparent; box-shadow: 0 2px 0 #e3d1a3; }
+.hsl-recipe-soft .hsl-lesson { background: #fff; border-radius: 18px; box-shadow: 0 0 0 1px #12415f12, 0 3px 0 #b9d2cb, 0 16px 26px -12px #12415f4d; }
+.hsl-recipe-soft .is-new .wp-block-post-content > .hsl-lesson { margin-top: 24px; }
+
+@media (min-width: 1600px) {
+	.hsl-article .wp-block-post-content > .hsl-rp { font-size: 18px; max-width: 1360px; }
+	[class*="hsl-recipe-"] :is(.hsl-article .wp-block-post-content > .hsl-lesson, .hsl-bar, .hsl-footer > *) { max-width: 1360px; }
+	[class*="hsl-recipe-"] .tmc-section.hsl-more { padding-inline: 24px; }
+	[class*="hsl-recipe-"] .hsl-more > * { max-width: 1360px; margin-inline: auto; }
+}
+@media (min-width: 901px) and (min-height: 700px) {
+	.rp-need { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; scrollbar-width: thin; }
+}
+@media (max-width: 900px) {
+	.rp-hero, .rp-cook { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+}
+@media (max-width: 600px) {
+	.hsl-article.is-new .wp-block-post-content { padding-inline: 14px; }
+	.hsl-article .wp-block-post-content > .hsl-rp { font-size: 16px; }
+	.rp-hero { gap: 14px; }
+	.rp-hero figure { aspect-ratio: 2 / 1; }
+	.hsl-article .hsl-rp .rp-sum { font-size: 17px; }
+	.rp-facts div { padding-right: 16px; }
+	.rp-facts div:last-child:nth-child(5) { padding-top: 0; }
+	.rp-need, .rp-kids, .rp-fact { padding: 18px 16px; }
+	.rp-acts .hsl-print-btn { flex: 1 1 auto; padding: 0 12px; white-space: nowrap; }
+	.hsl-article .hsl-rp .rp-steps { font-size: 17px; }
+	.rp-steps label { padding-left: 44px; }
+	.is-soft .rp-hero, .is-soft .rp-cook > section:last-child { padding: 14px 16px 18px; }
+	.is-soft .rp-hero { gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.hsl-rp *, .hsl-rp *::before, .hsl-rp *::after { transition: none !important; animation: none !important; }
+}
+@media print {
+	body.hsl-recipe-soft { background: none; }
+	.rp-hero figure, .rp-acts, .rp-path, .rp-kids, .rp-fact, .hsl-lesson { display: none !important; }
+	.rp-hero { display: block; }
+	.hsl-article .hsl-rp h1 { font-size: 26pt; }
+	.hsl-article .hsl-rp h2 { font-size: 16pt; }
+	.rp-cook { grid-template-columns: 5fr 7fr; gap: .35in; margin-top: .2in; }
+	.hsl-rp .rp-hero, .hsl-rp .rp-cook > section, .hsl-article .rp-need { background: none; box-shadow: none; padding: 0; position: static; max-height: none; overflow: visible; }
+	.hsl-article .wp-block-post-content > .hsl-rp { font-size: 11pt; margin: 0; }
+	.hsl-article .hsl-rp .rp-steps { font-size: 11pt; line-height: 1.4; }
+	.rp-need .hsl-check label { padding: 2px 0; }
+	.rp-steps label { padding: 6px 0 6px 34px; }
+	.rp-steps label::before { font-size: 20pt; top: 2px; }
+	.rp-steps li { break-inside: avoid; }
+	.hsl-article .hsl-rp .rp-tools { margin-top: 12px; padding-top: 8px; }
+	.hsl-article .hsl-rp .rp-tools li { padding: 1px 8px; font-size: 10pt; box-shadow: none; }
+}
