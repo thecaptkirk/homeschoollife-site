@@ -1,11 +1,9 @@
 <?php
 /**
- * Recipe pages. Everything comes from the post itself, so writing a recipe is
- * just writing: "Serves 4. Takes 25 minutes." and one ingredient per line, with
- * the amount first. This file works out the amounts, draws the page (what you
- * need, jobs for the kids, steps), and tells Google it is a recipe.
- *
- * Nothing written in the post is dropped. What is not recognized shows as it is.
+ * Reading recipes. tmc_recipe() is the one way to get a recipe: from its saved
+ * details (recipe-data.php), or from the words of an older post that has none.
+ * The family planner uses it too. This file also draws those older posts;
+ * recipe-page.php draws the rest.
  *
  * @package TM_Client_Site
  */
@@ -190,6 +188,14 @@ function tmc_plain( $html ) {
  * @return array|null Null when the post has no ingredients or no steps.
  */
 function tmc_recipe( $post ) {
+	$saved = tmc_recipe_saved( $post->ID );
+	if ( $saved ) {
+		$saved['minutes']     = $saved['hands'] + $saved['cook'] + $saved['wait'];
+		$saved['ingredients'] = array_map( fn( $i ) => tmc_ingredient( $i['text'] ) + $i, $saved['ings'] );
+		$saved['method']      = $saved['steps']; // Each with its name, words, and whether an adult does it.
+		$saved['steps']       = array_map( fn( $s ) => trim( $s['name'] . ' ' . $s['text'] ), $saved['method'] );
+		return $saved;
+	}
 	$r = array( 'serves' => 0, 'makes' => 0, 'makes_what' => '', 'makes_about' => false, 'minutes' => 0, 'ingredients' => array(), 'steps' => array(), 'jobs' => array(), 'need' => array(), 'method' => '', 'rest' => '' );
 	$blocks = array_values( array_filter( parse_blocks( $post->post_content ), function ( $b ) {
 		return $b['blockName'] || '' !== trim( $b['innerHTML'] );
@@ -302,6 +308,9 @@ function tmc_recipe_page( $content ) {
 	if ( ! $post || ! is_singular( 'post' ) || is_feed() || doing_filter( 'get_the_excerpt' ) || get_queried_object_id() !== $post->ID || ! has_category( 'recipes', $post ) || post_password_required( $post ) || $content !== $post->post_content ) {
 		return $content;
 	}
+	if ( tmc_recipe_saved( $post->ID ) ) {
+		return $content; // recipe-page.php draws it.
+	}
 	$photo = get_the_post_thumbnail( $post, 'large', array( 'loading' => 'eager', 'fetchpriority' => 'high' ) );
 	$photo = $photo ? '<figure class="hsl-recipe-photo">' . $photo . '</figure>' : '';
 	$r     = tmc_recipe( $post );
@@ -358,7 +367,7 @@ function tmc_recipe_page( $content ) {
 add_filter( 'the_content', 'tmc_recipe_page', 5 );
 
 /**
- * A post made from the recipe starter goes in Recipes, even when nobody picked
+ * A recipe goes in Recipes, even when nobody picked
  * a category. A category somebody did pick is left alone.
  *
  * @param WP_Post $post The saved post.
@@ -366,7 +375,7 @@ add_filter( 'the_content', 'tmc_recipe_page', 5 );
 function tmc_recipe_category( $post ) {
 	$recipes = get_category_by_slug( 'recipes' );
 	$now     = wp_get_post_categories( $post->ID );
-	if ( $recipes && false !== strpos( $post->post_content, 'hsl-recipe-card' ) && ( ! $now || array( (int) get_option( 'default_category' ) ) === array_map( 'intval', $now ) ) ) {
+	if ( $recipes && ( false !== strpos( $post->post_content, 'hsl-recipe-card' ) || tmc_recipe_saved( $post->ID ) ) && ( ! $now || array( (int) get_option( 'default_category' ) ) === array_map( 'intval', $now ) ) ) {
 		wp_set_post_categories( $post->ID, array( $recipes->term_id ) );
 	}
 }
@@ -401,6 +410,9 @@ function tmc_recipe_schema() {
 	}
 	if ( $r['minutes'] ) {
 		$data['totalTime'] = 'PT' . $r['minutes'] . 'M';
+	}
+	if ( isset( $r['hands'] ) ) {
+		$data = tmc_recipe_schema_more( $data, $r, $post );
 	}
 	$image = get_the_post_thumbnail_url( $post, 'full' );
 	if ( $image ) {

@@ -54,7 +54,11 @@ foreach ( array(
 	'self-update',
 	'design',
 	'layout',
+	'recipe-data',
 	'recipe',
+	'recipe-page',
+	'recipe-admin',
+	'recipe-move',
 	'freshness',
 	'page-rule',
 ) as $tmc_file ) {
