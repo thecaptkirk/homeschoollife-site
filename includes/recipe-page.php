@@ -39,6 +39,16 @@ function tmc_time( $n ) {
 	return trim( ( $h ? "$h hr " : '' ) . ( $n % 60 ? $n % 60 . ' min' : '' ) );
 }
 
+/** What it costs a serving, to the nearest 50 cents, so it reads as the guess it is. */
+function tmc_recipe_cost( $r ) {
+	$each = ! empty( $r['cost'] ) && $r['serves'] ? $r['cost'] / $r['serves'] : 0;
+	if ( ! $each ) {
+		return '';
+	}
+	$n = round( $each * 2 ) / 2;
+	return ( $n < 1 ? ( $each < 0.5 ? 'under 50¢' : 'about 50¢' ) : 'about $' . ( floor( $n ) === $n ? (int) $n : number_format( $n, 2 ) ) ) . ' a serving';
+}
+
 /**
  * What you need, in order: needed (with its parts, such as Sauce), then
  * recommended, then optional.
@@ -95,11 +105,12 @@ function tmc_draw_recipe( $content ) {
 		'Total'    => $r['cook'] + $r['wait'] ? tmc_time( $r['minutes'] ) : '',
 		'Serves'   => $r['serves'] ? (string) $r['serves'] : '',
 		'Makes'    => $makes,
+		'Cost'     => tmc_recipe_cost( $r ),
 	) );
 	$path = implode( ' <span aria-hidden="true">/</span> ', array_map( fn( $p ) => '<a href="' . esc_url( $p[1] ) . '">' . esc_html( $p[0] ) . '</a>', tmc_recipe_path( $post->ID ) ) );
 	$h    = '<div class="hsl-recipe hsl-rp is-' . tmc_recipe_look() . '"><div class="rp-hero' . ( $photo ? '' : ' no-photo' ) . '">'
 		. ( $photo ? '<figure>' . $photo . '</figure>' : '' )
-		. '<div><nav class="rp-path" aria-label="Where this is">' . $path . '</nav><h1>' . esc_html( get_the_title( $post ) ) . '</h1>' . ( $sum ? '<p class="rp-sum">' . esc_html( $sum ) . '</p>' : '' ) . '<dl class="rp-facts">';
+		. '<div><nav class="rp-path" aria-label="Where this is">' . $path . '</nav><h1>' . esc_html( get_the_title( $post ) ) . '</h1>' . ( $sum ? '<p class="rp-sum">' . esc_html( $sum ) . '</p>' : '' ) . ( ! empty( $r['by'] ) ? '<p class="rp-by">By ' . esc_html( $r['by'] ) . '</p>' : '' ) . '<dl class="rp-facts">';
 	$stars = apply_filters( 'tmc_recipe_stars', null, $post->ID ); // Average and how many, from the family planner. Real ones only.
 	if ( $stars ) {
 		$h = str_replace( '<dl class="rp-facts">', '<p class="rp-stars"><b aria-hidden="true">★</b> ' . number_format_i18n( $stars[0], 1 ) . ' out of 5 <small>' . sprintf( '%s %s', number_format_i18n( $stars[1] ), 1 === $stars[1] ? 'rating' : 'ratings' ) . '</small></p><dl class="rp-facts">', $h );
@@ -107,7 +118,7 @@ function tmc_draw_recipe( $content ) {
 	foreach ( $facts as $name => $say ) {
 		$h .= "<div><dt>$name</dt><dd>$say</dd></div>";
 	}
-	$h .= '</dl><div class="rp-acts"><button type="button" class="hsl-print-btn">Print</button><button type="button" class="hsl-print-btn rp-share" hidden>Share</button><button type="button" class="hsl-print-btn rp-awake" aria-pressed="false" hidden>Keep screen on</button><span class="rp-said" role="status"></span></div><div class="rp-plan" data-recipe="' . $post->ID . '" data-meal="' . esc_attr( TMC_MEALS[ $r['meal'] ] ?? '' ) . '" hidden></div></div></div>';
+	$h .= '</dl>' . ( isset( $facts['Cost'] ) ? '<p class="rp-guess">The cost is just an idea, from ' . esc_html( wp_date( 'F Y', strtotime( $r['cost_on'] . '-15' ) ) ) . '. Prices can vary a lot.</p>' : '' ) . '<div class="rp-acts"><button type="button" class="hsl-print-btn">Print</button><button type="button" class="hsl-print-btn rp-share" hidden>Share</button><button type="button" class="hsl-print-btn rp-awake" aria-pressed="false" hidden>Keep screen on</button><span class="rp-said" role="status"></span></div><div class="rp-plan" data-recipe="' . $post->ID . '" data-meal="' . esc_attr( TMC_MEALS[ $r['meal'] ] ?? '' ) . '" hidden></div></div></div>';
 
 	$base = $r['serves'] ? $r['serves'] : $r['makes'];
 	$h   .= '<div class="rp-cook"><section class="rp-need"><div class="hsl-need-top"><h2>What you need</h2>' . ( $base ? sprintf(

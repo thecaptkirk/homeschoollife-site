@@ -108,7 +108,7 @@ function tmc_recipes_screen() {
 		'paged'          => max( 1, absint( $_GET['paged'] ?? 1 ) ), // phpcs:ignore WordPress.Security.NonceVerification
 		's'              => isset( $_GET['s'] ) && is_string( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification
 	) );
-	echo '<div class="wrap hsl-recipes"><h1 class="wp-heading-inline">Recipes</h1> <a class="page-title-action" href="' . esc_url( tmc_recipe_edit_url() ) . '">Add a recipe</a>' . ( current_user_can( 'edit_others_posts' ) ? ' <label class="page-title-action hsl-bring">Bring in drafts<input type="file" accept=".json,application/json"></label>' : '' ) . '<hr class="wp-header-end"><p id="hsl-brought" role="status"></p>';
+	echo '<div class="wrap hsl-recipes"><h1 class="wp-heading-inline">Recipes</h1> <a class="page-title-action" href="' . esc_url( tmc_recipe_edit_url() ) . '">Add a recipe</a>' . ( current_user_can( 'edit_others_posts' ) ? ' <label class="page-title-action hsl-bring">Bring in drafts<input type="file" multiple accept=".json,application/json"></label>' : '' ) . '<hr class="wp-header-end"><p id="hsl-brought" role="status"></p>';
 	$tab = fn( $k, $name ) => '<a href="' . esc_url( admin_url( 'admin.php?page=' . TMC_RECIPE_PAGE . ( $k ? '&show=' . $k : '' ) ) ) . '"' . ( $k === $show ? ' aria-current="page"' : '' ) . '>' . $name . '</a>';
 	echo '<nav class="hsl-show">' . $tab( '', 'All' ) . $tab( 'public', 'On the site' ) . $tab( 'drafts', 'Drafts' ) . '<span>' . (int) $q->found_posts . ( 1 === (int) $q->found_posts ? ' recipe' : ' recipes' ) . '</span></nav>';
 	echo '<form class="hsl-find"><input type="hidden" name="page" value="' . esc_attr( TMC_RECIPE_PAGE ) . '"><input type="hidden" name="show" value="' . esc_attr( $show ) . '"><input type="search" name="s" aria-label="Find a recipe" placeholder="Find a recipe" value="' . esc_attr( $q->get( 's' ) ) . '"> <button class="button">Find</button></form><ul class="hsl-all">';
@@ -209,7 +209,7 @@ add_action( 'wp_ajax_tmc_recipe_bring', function () {
 		$title = tmc_line( $x['title'] ?? '', 90 );
 		$slug  = sanitize_title( tmc_line( $x['slug'] ?? '', 90 ) ?: $title );
 		$in    = is_array( $x['r'] ?? null ) ? $x['r'] : array();
-		$in   += array( 'kind' => $x['family'] ?? '', 'tags' => $x['tags'] ?? array() );
+		$in   += array( 'by' => 'Anonymous', 'cost' => $x['cost'] ?? 0, 'kind' => $x['family'] ?? '', 'tags' => $x['tags'] ?? array() );
 		$r     = tmc_recipe_clean( $in );
 		if ( '' === $title || '' === $slug || isset( TMC_GROUPS[ $slug ] ) || ! $r['ings'] || ! $r['steps'] ) {
 			$say['bad'][] = $title ? $title : 'One with no name';

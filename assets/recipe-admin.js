@@ -81,7 +81,7 @@
 		<section class="box"><h2>For the kids</h2>
 			${ T.ages.map( ( a, n ) => `<label class="lab">A job for ${ a.toLowerCase() }<textarea class="in" rows="2" data-job="${ n }">${ esc( r().jobs[ n ].job ) }</textarea></label><label class="lab sm">What it practices<input class="in" data-prac="${ n }" value="${ esc( r().jobs[ n ].practices ) }"></label>` ).join( '' ) }
 			<span class="lab">Skills they practice</span>${ chips( 'skill', T.skills, ( k ) => r().skills.includes( +k ) ) }</section>
-		<section class="box"><h2>Good to know</h2>${ field( 'ahead', 'Make ahead' ) }${ field( 'keep', 'Storing' ) }${ field( 'swap', 'Swaps' ) }${ field( 'cuisine', 'Kind of food <small>only Google sees this</small>', 'placeholder="Italian"' ) }</section>
+		<section class="box"><h2>Good to know</h2>${ field( 'ahead', 'Make ahead' ) }${ field( 'keep', 'Storing' ) }${ field( 'swap', 'Swaps' ) }${ field( 'cost', 'Costs about <small>dollars for all of it, only what it uses. Leave empty to hide it</small>', 'inputmode="decimal" placeholder="8.50"' ) }${ field( 'by', 'Who wrote it <small>shown on the page</small>', 'maxlength="60" placeholder="Anonymous"' ) }${ field( 'cuisine', 'Kind of food <small>only Google sees this</small>', 'placeholder="Italian"' ) }</section>
 		<section class="box"><h2>Fun fact</h2><label class="lab">The fact<textarea class="in" rows="3" data-r="fact">${ esc( r().fact ) }</textarea></label>${ field( 'source', 'Where you checked it <small>never shown</small>' ) }</section>
 		${ f.lesson ? `<p class="hint"><a href="${ esc( f.lesson ) }">Change the lesson under the recipe</a></p>` : '' }
 		</div></div><div id="bar"></div>`;

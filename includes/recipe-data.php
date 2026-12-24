@@ -155,6 +155,9 @@ function tmc_recipe_clean( $in ) {
 		'cook'        => $num( 'cook', 2880 ),
 		'wait'        => $num( 'wait', 2880 ), // Rising, chilling: nobody is working.
 		'kind'        => tmc_line( $in['kind'] ?? '', 40 ), // Tacos, Soups: what it is most like.
+		'by'          => tmc_line( $in['by'] ?? '', 60 ), // Who wrote it, shown on the page. Anonymous when they don't share their name.
+		'cost'        => is_numeric( $in['cost'] ?? null ) && $in['cost'] > 0 ? min( 500, round( (float) $in['cost'], 2 ) ) : '', // Dollars for all of it, only what it uses. A guess.
+		'cost_on'     => preg_match( '/^20\d\d-(0[1-9]|1[0-2])$/', is_string( $in['cost_on'] ?? null ) ? $in['cost_on'] : '' ) ? $in['cost_on'] : '', // When it was worked out.
 		'cuisine'     => tmc_line( $in['cuisine'] ?? '', 40 ),
 		'ings'        => array(),
 		'tools'       => array(),
@@ -213,6 +216,10 @@ function tmc_food_id( $text ) {
  * @param string[] $groups Keys of TMC_GROUPS.
  */
 function tmc_recipe_save( $id, $r, $groups ) {
+	$was = tmc_recipe_saved( $id );
+	if ( ! empty( $r['cost'] ) && ( empty( $r['cost_on'] ) || ( $was && (float) ( $was['cost'] ?? 0 ) !== (float) $r['cost'] ) ) ) {
+		$r['cost_on'] = wp_date( 'Y-m' );
+	}
 	$recipes = tmc_recipes_term();
 	$terms   = array( $recipes ); // Always in Recipes itself: its address and the planner count on it.
 	foreach ( array_intersect( array_keys( TMC_GROUPS ), $groups ) as $g ) {
