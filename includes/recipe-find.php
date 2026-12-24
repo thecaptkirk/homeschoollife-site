@@ -181,7 +181,7 @@ function tmc_recipe_finder() {
 		. $pick( 'for', 'Good for', 'Anything', $only( 'g', TMC_TAGS ) )
 		. $pick( 'skill', 'Kids practice', 'Any skill', $only( 's', TMC_SKILLS ) )
 		. ( $kind ? '<input type="hidden" name="kind" value="' . esc_attr( $ask['kind'] ) . '">' : '' )
-		. '<button type="submit">Find</button></div>' . ( $no ? '<fieldset class="hsl-no"><legend>Leave out</legend>' . $no . '<p' . ( empty( $ask['no'] ) ? ' hidden' : '' ) . '>' . esc_html( TMC_LABEL_NOTE ) . ' Recipes with no labels are not shown.</p></fieldset>' : '' ) . '<p class="hsl-count" role="status">' . sprintf( '%s %s', number_format_i18n( $n ), 1 === $n ? 'recipe' : 'recipes' ) . ( $kind ? ' in ' . esc_html( $kind ) : '' )
+		. '<button type="submit">Find</button></div>' . ( $no ? '<fieldset class="hsl-no"><legend>Show only</legend>' . $no . '<p' . ( empty( $ask['no'] ) ? ' hidden' : '' ) . '>' . esc_html( TMC_LABEL_NOTE ) . ' Recipes with no labels are not shown.</p></fieldset>' : '' ) . '<p class="hsl-count" role="status">' . sprintf( '%s %s', number_format_i18n( $n ), 1 === $n ? 'recipe' : 'recipes' ) . ( $kind ? ' in ' . esc_html( $kind ) : '' )
 		. ( $ask ? ' <a href="' . esc_url( get_term_link( $here ) ) . '">Clear</a>' : '' ) . '</p></form>';
 }
 
