@@ -52,7 +52,7 @@
 		$$( '[data-skill]' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', r().skills.includes( +b.dataset.skill ) ) );
 	};
 	const live = () => [ 'publish', 'future', 'private' ].includes( f.status );
-	const photo = () => { $( '#photo' ).innerHTML = `${ f.img ? `<img src="${ esc( f.img ) }" alt="">` : '' }<span>${ f.img ? 'Change the photo' : 'Choose a photo of the finished food' }</span>`; $( '#altbox' ).hidden = ! f.photo; };
+	const photo = () => { $( '#photo' ).innerHTML = `${ f.img ? `<img src="${ esc( f.img ) }" alt="">` : '' }<span>${ f.img ? 'Change the photo' : 'Choose a photo of the finished food' }</span>`; $( '#altbox' ).hidden = ! f.photo; $$( '[data-credit]' ).forEach( ( i ) => ( i.value = f.credit[ i.dataset.credit ] ) ); };
 	const bar = () => {
 		$( '#bar' ).innerHTML = `${ live() ? '<button type="button" class="btn" data-save="0">Save changes</button>' : `${ T.publish ? '<button type="button" class="btn" data-save="1">Publish</button>' : '' }<button type="button" class="btn lite" data-save="0">Save for later</button>` }${ f.view ? `<a class="btn lite" href="${ esc( f.view ) }" target="_blank" rel="noopener">${ live() ? 'See the page' : 'Preview' }</a>` : '' }<span id="say" role="status"></span>`;
 	};
@@ -79,7 +79,7 @@
 		<section class="box"><h2>Steps</h2><ul class="rows" id="steps"></ul><button type="button" class="btn lite" id="stepadd">Add a step</button></section>
 		<section class="box"><h2>Tools</h2><p class="hint">Tap what the recipe uses.</p>${ chips( 'tool', T.tools, ( k ) => r().tools.some( ( t ) => t.id === +k ) ) }<ul class="rows" id="tools"></ul></section>
 		</div><div>
-		<section class="box"><h2>Photo</h2><button type="button" id="photo"></button><div id="altbox">${ field( 'alt', 'What the photo shows <small>for people who cannot see it</small>', 'maxlength="200"', 'f' ) }</div></section>
+		<section class="box"><h2>Photo</h2><button type="button" id="photo"></button><div id="altbox">${ field( 'alt', 'What the photo shows <small>for people who cannot see it</small>', 'maxlength="200"', 'f' ) }<label class="lab">Who took it <small>shown at the end of the recipe. Leave empty for your own</small><input class="in" data-credit="by" maxlength="120"></label><label class="lab">Link to the photo<input class="in" data-credit="page" type="url" placeholder="https://"></label><label class="lab">License<select class="in" data-credit="lic"><option value="">None, or our own photo</option>${ T.lics.map( ( l ) => `<option>${ esc( l ) }</option>` ).join( '' ) }</select></label></div></section>
 		<section class="box"><h2>For the kids</h2>
 			${ T.ages.map( ( a, n ) => `<label class="lab">A job for ${ a.toLowerCase() }<textarea class="in" rows="2" data-job="${ n }">${ esc( r().jobs[ n ].job ) }</textarea></label><label class="lab sm">What it practices<input class="in" data-prac="${ n }" value="${ esc( r().jobs[ n ].practices ) }"></label>` ).join( '' ) }
 			<span class="lab">Skills they practice</span>${ chips( 'skill', T.skills, ( k ) => r().skills.includes( +k ) ) }</section>
@@ -119,6 +119,7 @@
 	root.addEventListener( 'input', ( e ) => {
 		const d = e.target.dataset, v = e.target.value;
 		if ( e.target.id === 'ingin' ) suggest();
+		else if ( d.credit ) f.credit[ d.credit ] = v;
 		else if ( d.f ) f[ d.f ] = v;
 		else if ( d.r ) r()[ d.r ] = v;
 		else if ( d.n ) r()[ d.n ] = +v || 0;
@@ -159,7 +160,7 @@
 		else if ( b.id === 'stepadd' ) { r().steps.push( { name: '', text: '', adult: false } ); rows( 'steps' ); $( '#steps>li:last-child input' ).focus( { preventScroll: true } ); }
 		else if ( b.id === 'photo' ) {
 			const w = wp.media( { title: 'A photo of the food', library: { type: 'image' }, button: { text: 'Use this photo' }, multiple: false } );
-			w.on( 'select', () => { const p = w.state().get( 'selection' ).first().toJSON(); f.photo = p.id; f.img = ( p.sizes?.medium_large || p.sizes?.large || p ).url; f.alt = p.alt || ''; photo(); $( '[data-f=alt]' ).value = f.alt; } );
+			w.on( 'select', () => { const p = w.state().get( 'selection' ).first().toJSON(); f.photo = p.id; f.img = ( p.sizes?.medium_large || p.sizes?.large || p ).url; f.alt = p.alt || ''; f.credit = p.hslCredit || { by: '', page: '', lic: '' }; photo(); $( '[data-f=alt]' ).value = f.alt; } );
 			w.open();
 		} else if ( d.save ) save( d.save === '1' );
 	} );

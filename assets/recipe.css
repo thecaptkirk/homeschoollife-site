@@ -27,6 +27,8 @@
 .rp-acts .rp-awake[aria-pressed="true"] { background: var(--hsl-teal); border-color: var(--hsl-teal); color: #fff; }
 .hsl-article .hsl-rp .rp-by { margin-top: 8px; font-size: 16px; color: #4c5f6b; }
 .hsl-article .hsl-rp .rp-guess { margin-top: 8px; font-size: 15px; color: #4c5f6b; }
+.hsl-article .hsl-rp .rp-credit { margin-top: 28px; font-size: 14px; color: #4c5f6b; }
+.hsl-article .hsl-rp .rp-credit a { color: inherit; }
 .rp-stars { margin: 10px 0 0; font-weight: 600; }
 .rp-stars b { color: #c98500; }
 .rp-stars small { color: #4c5f6b; font-weight: 400; }

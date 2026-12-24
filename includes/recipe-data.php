@@ -281,6 +281,7 @@ function tmc_recipe_missing( $x ) {
 		'the one-line description'    => '' === $x['summary'],
 		'a photo'                     => ! $x['photo'],
 		'words that describe the photo' => $x['photo'] && '' === $x['alt'],
+		'who took the photo, and a link to it' => $x['photo'] && tmc_credit_short( tmc_credit_clean( $x['credit'] ?? null ) ),
 		'which meal'                  => '' === $r['meal'],
 		'how many it serves'          => ! $r['serves'],
 		'the minutes'                 => ! ( $r['hands'] + $r['cook'] ),

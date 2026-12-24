@@ -167,7 +167,7 @@ function tmc_draw_recipe( $content ) {
 		$bulb = 'soft' === tmc_recipe_look() ? '' : '<svg viewBox="0 0 24 24" fill="none" stroke="#8a5a00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4.9 1.1.9 1.8V16h5.2v-.3c0-.7.3-1.4.9-1.8A6 6 0 0 0 12 3z"/></svg>';
 		$h   .= '<section class="rp-fact">' . $bulb . '<div><h2>Fun fact</h2><p>' . esc_html( $r['fact'] ) . '</p></div></section>';
 	}
-	return tmc_raw( $h . '</div>' ) . $content;
+	return tmc_raw( $h . tmc_credit_html( get_post_thumbnail_id( $post ) ) . '</div>' ) . $content;
 }
 add_filter( 'the_content', 'tmc_draw_recipe', 5 );
 

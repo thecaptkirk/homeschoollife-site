@@ -39,6 +39,7 @@ function tmc_recipe_for_form( $id ) {
 		'photo'   => $photo,
 		'img'     => $photo ? (string) wp_get_attachment_image_url( $photo, 'medium_large' ) : '',
 		'alt'     => $photo ? (string) get_post_meta( $photo, '_wp_attachment_image_alt', true ) : '',
+		'credit'  => tmc_credit( $photo ),
 		'groups'  => $p ? tmc_recipe_groups( $p->ID ) : array(),
 		'r'       => tmc_recipe_clean( $p ? (array) tmc_recipe_saved( $p->ID ) : array( 'serves' => 4 ) ),
 		'view'    => $p ? ( 'publish' === $p->post_status ? get_permalink( $p ) : get_preview_post_link( $p ) ) : '',
@@ -74,6 +75,7 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 		'skills'  => TMC_SKILLS,
 		'tags'    => TMC_TAGS,
 		'labels'  => TMC_LABELS,
+		'lics'    => array_keys( TMC_LICENSES ),
 		'kinds'   => tmc_recipe_kinds(),
 		'foods'   => function_exists( 'hslf_catalog' ) ? array_values( array_map( fn( $f ) => $f[0], hslf_catalog()['items'] ?? array() ) ) : array(),
 		'recipe'  => tmc_recipe_for_form( $id ),
@@ -157,6 +159,7 @@ add_action( 'wp_ajax_tmc_recipe_save', function () {
 		'summary' => tmc_line( $in['summary'] ?? '', 160 ),
 		'photo'   => $photo && wp_attachment_is_image( $photo ) ? $photo : 0,
 		'alt'     => tmc_line( $in['alt'] ?? '', 200 ),
+		'credit'  => tmc_credit_clean( $in['credit'] ?? null ),
 		'r'       => tmc_recipe_clean( $in['r'] ?? array() ),
 	);
 	// New food means the labels may be wrong. They stay only when somebody picked them again after that.
@@ -188,6 +191,7 @@ add_action( 'wp_ajax_tmc_recipe_save', function () {
 		set_post_thumbnail( $id, $x['photo'] );
 		if ( current_user_can( 'edit_post', $x['photo'] ) ) {
 			update_post_meta( $x['photo'], '_wp_attachment_image_alt', wp_slash( $x['alt'] ) );
+			update_post_meta( $x['photo'], TMC_CREDIT, wp_slash( $x['credit'] ) );
 		}
 	} else {
 		delete_post_thumbnail( $id );
