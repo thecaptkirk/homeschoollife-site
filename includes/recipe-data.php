@@ -187,7 +187,10 @@ function tmc_recipe_clean( $in ) {
 	foreach ( $list( 'ings' ) as $i ) {
 		$text = tmc_line( $i['text'] ?? '' );
 		if ( '' !== $text ) {
-			$out['ings'][] = array( 'text' => $text, 'food' => tmc_food_id( $text ), 'level' => $level( $i ), 'part' => tmc_line( $i['part'] ?? '', 40 ) );
+			// A food somebody picked by hand stays picked while its words stay the same. said marks those.
+			$auto = tmc_food_id( $text );
+			$food = ( $i['said'] ?? null ) === $text && function_exists( 'hslf_ing_food' ) ? (int) hslf_ing_food( array( 'text' => $text ) + $i )['item'] : $auto;
+			$out['ings'][] = array( 'text' => $text, 'food' => $food, 'level' => $level( $i ), 'part' => tmc_line( $i['part'] ?? '', 40 ) ) + ( $food === $auto ? array() : array( 'said' => $text ) ) + ( $food || ! $auto ? array() : array( 'none' => true ) );
 		}
 	}
 	foreach ( $list( 'tools' ) as $t ) {
