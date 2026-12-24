@@ -31,6 +31,24 @@ body { font-family: "Albert Sans", sans-serif; font-size: 18px; line-height: 1.6
 .hsl-nav .wp-block-navigation__responsive-container-open svg { width: 32px; height: 32px; fill: var(--tmc-brand); }
 .hsl-nav .is-menu-open { padding: 24px; }
 .hsl-nav .is-menu-open a { font-size: 24px; }
+.hsl-header .hsl-nav { margin-left: auto; }
+.hsl-acct { position: relative; flex: none; z-index: 20; }
+.hsl-acct summary { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px 0 14px; border-radius: 13px; background: var(--tmc-brand); color: #fff; font-weight: 600; font-size: 17px; cursor: pointer; list-style: none; user-select: none; -webkit-tap-highlight-color: transparent; box-shadow: inset 0 1px 0 #ffffff38, 0 4px 0 #0a2a40, 0 9px 14px -6px #0b223380; transition: transform 120ms, box-shadow 120ms; }
+.hsl-acct summary::-webkit-details-marker { display: none; }
+.hsl-acct summary:active { transform: translateY(4px); box-shadow: none; }
+.hsl-acct :is(summary, a):focus-visible { outline: 3px solid var(--hsl-pencil); outline-offset: 3px; }
+.hsl-acct-menu { position: absolute; top: calc(100% + 14px); right: 0; width: 310px; max-width: calc(100vw - 32px); box-sizing: border-box; padding: 16px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px #0b22331a, 0 4px 0 #a9c9cf, 0 26px 44px -14px #0b223380; }
+.hsl-acct-menu nav { display: grid; gap: 12px 10px; }
+.hsl-acct-in, .hsl-acct.is-in .hsl-acct-out { display: none !important; }
+.hsl-acct.is-in .hsl-acct-in { display: grid !important; grid-template-columns: 1fr 1fr; }
+.hsl-acct-menu a { display: flex; align-items: center; min-height: 46px; padding: 4px 15px; border-radius: 13px; background: #fff; color: var(--tmc-brand); font-weight: 600; font-size: 17px; line-height: 1.2; text-decoration: none; box-shadow: 0 0 0 1px #0b22331c, 0 3px 0 #cfdade; transition: background var(--hsl-ease), transform 120ms, box-shadow 120ms; }
+.hsl-acct-menu a:hover { background: #eef5f7; }
+.hsl-acct-menu a:active { transform: translateY(3px); box-shadow: 0 0 0 1px #0b22331c; }
+.hsl-acct-menu .is-main { background: var(--hsl-teal); color: #fff; box-shadow: inset 0 1px 0 #ffffff38, 0 3px 0 #0f4a54; }
+.hsl-acct-menu .is-main:hover { background: #186671; }
+.hsl-acct-in .is-main { grid-column: 1 / -1; }
+.hsl-acct-menu p { margin: 18px 0 0; padding: 11px 14px 12px; border-radius: 13px; background: #fff0c9; color: #5d5333; font-size: 15px; line-height: 1.4; }
+.hsl-acct-menu p b { display: block; color: var(--tmc-ink); }
 
 /* Shared */
 .tmc-section { padding: var(--tmc-space) 24px; margin-block: 0; color: var(--tmc-ink); }
@@ -286,8 +304,6 @@ body { font-family: "Albert Sans", sans-serif; font-size: 18px; line-height: 1.6
 .hsl-support-list p + ul { margin-top: 14px; }
 
 /* Family planner: real screens of the planner */
-.hsl-nav .hsl-signin a { background: none; border: 2px solid var(--tmc-brand); border-radius: 8px; padding: 8px 16px; transition: background var(--hsl-ease), color var(--hsl-ease); }
-.hsl-nav .hsl-signin a:hover { background: var(--tmc-brand); color: #fff; }
 .hsl-screen, .hsl-phone { margin: 0; }
 .hsl-screen img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px var(--tmc-line), 0 24px 60px rgb(18 65 95 / .18); }
 .hsl-plan-home { background: var(--hsl-paper); padding-block: clamp(52px, 6vw, 84px) 0; padding-inline: 0; display: grid; grid-template-columns: minmax(24px, 1fr) minmax(0, 440px) minmax(0, 720px) minmax(24px, 1fr); align-items: center; overflow: hidden; }
@@ -346,7 +362,16 @@ body { font-family: "Albert Sans", sans-serif; font-size: 18px; line-height: 1.6
 }
 @media (min-width: 600px) and (max-width: 960px) {
 	.hsl-header .hsl-bar { flex-wrap: wrap; gap: 14px; }
-	.hsl-header .hsl-nav { width: 100%; justify-content: space-between; }
+	.hsl-header .hsl-nav { width: 100%; justify-content: space-between; order: 3; }
+}
+@media (max-width: 599px) {
+	.hsl-header .hsl-bar { gap: 12px; padding: 14px 16px; }
+	.hsl-header .hsl-logo { flex: 0 1 auto; min-width: 0; }
+	.hsl-header .hsl-logo img { width: 100%; max-width: 190px; }
+	.hsl-header .hsl-nav { order: 3; margin-left: 0; }
+	.hsl-acct { margin-left: auto; }
+	.hsl-acct summary { padding: 0 14px 0 11px; font-size: 16px; }
+	.hsl-acct-menu { right: -44px; }
 }
 @media (max-width: 900px) {
 	.hsl-plan-home { display: block; padding-inline: 24px; }

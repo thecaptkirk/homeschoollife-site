@@ -1,6 +1,36 @@
 /* Homeschool Life: draws the roof over the hero photo, and turns the sample
    days into tabs. Without JavaScript the photo and every day still show. */
 ( () => {
+	// The account menu. It works without this too. This picks the right links, and closes it when someone is done.
+	document.querySelectorAll( '.hsl-acct' ).forEach( ( box ) => {
+		const menu = box.querySelector( '.hsl-acct-menu' ), top = box.querySelector( 'summary' ), calm = matchMedia( '(prefers-reduced-motion: reduce)' );
+		const who = () => {
+			let on = false;
+			try { on = localStorage.getItem( 'hslfIn' ) === '1'; } catch ( e ) { /* Private windows. */ }
+			box.classList.toggle( 'is-in', on );
+		};
+		const move = ( out ) => menu.animate( [ { opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' } ], { duration: calm.matches ? 0 : out ? 220 : 400, easing: 'cubic-bezier(.3,.7,.3,1)', direction: out ? 'reverse' : 'normal' } );
+		let going = false;
+		const shut = () => {
+			if ( ! box.open || going ) return;
+			going = true;
+			box.classList.add( 'is-going' );
+			move( true ).onfinish = () => { box.open = going = false; box.classList.remove( 'is-going' ); };
+		};
+		who();
+		addEventListener( 'pageshow', () => { who(); box.open = false; } );
+		top.addEventListener( 'click', ( e ) => {
+			e.preventDefault();
+			if ( box.open ) return shut();
+			who();
+			box.open = true;
+			move();
+		} );
+		document.addEventListener( 'click', ( e ) => { if ( ! box.contains( e.target ) ) shut(); } );
+		document.addEventListener( 'keydown', ( e ) => { if ( e.key === 'Escape' && box.open ) { shut(); top.focus(); } } );
+		box.addEventListener( 'focusout', ( e ) => { if ( e.relatedTarget && ! box.contains( e.relatedTarget ) ) shut(); } );
+	} );
+
 	document.querySelectorAll( '.hsl-house' ).forEach( ( el ) => {
 		const d = 'M-14 232 L300 -10 L614 232';
 		el.insertAdjacentHTML( 'beforeend', `<svg class="hsl-roof" viewBox="-40 -50 680 660" aria-hidden="true"><path class="band" pathLength="1" d="${ d }"/><path class="line" pathLength="1" d="${ d }"/></svg>` );
