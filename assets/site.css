@@ -484,3 +484,27 @@ body { font-family: "Albert Sans", sans-serif; font-size: 18px; line-height: 1.6
 
 /* The thank-you message takes focus for screen readers; it is not a button. */
 .tmst-thanks:focus { outline: none; }
+
+/* Privacy policy */
+.hsl-policy > * { max-width: 800px; margin: 0 auto 16px !important; }
+.hsl-policy h1 { font-size: clamp(38px, 5vw, 60px); }
+.hsl-policy .tmc-lead { padding: 0; }
+.hsl-policy > h2 { margin-top: 56px !important; margin-bottom: 14px !important; font-size: clamp(28px, 3vw, 36px); scroll-margin-top: 24px; }
+.hsl-policy > h3 { margin-top: 26px !important; margin-bottom: 6px !important; font: 600 20px/1.35 "Albert Sans", Arial, sans-serif; letter-spacing: 0; }
+.hsl-policy ul { padding-left: 24px; }
+.hsl-policy li { margin: 0 0 8px; }
+.hsl-policy li::marker { color: var(--hsl-teal); }
+.hsl-policy .hsl-short { box-sizing: border-box; background: #e6f1f2; border-radius: 12px; padding: 30px 34px 22px; margin-block: 32px 0 !important; }
+.hsl-short > * { margin: 0 0 12px !important; }
+.hsl-short h2 { font-size: 28px; }
+.hsl-keep { overflow-x: auto; }
+.hsl-keep table { font-size: 17px; line-height: 1.45; }
+.hsl-keep :is(th, td) { border: 0 !important; border-bottom: 1px solid var(--tmc-line) !important; background: none !important; padding: 14px 20px 14px 0 !important; text-align: left; vertical-align: top; font-size: 17px; }
+.hsl-keep thead { border: 0 !important; background: none; }
+.hsl-keep :is(th, td:first-child) { color: var(--tmc-brand); font-weight: 600; }
+@media (max-width: 600px) {
+	.hsl-policy .hsl-short { padding: 24px 20px 14px; }
+	.hsl-keep thead { position: absolute; left: -9999px; }
+	.hsl-keep tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--tmc-line); }
+	.hsl-keep td { display: block; border: 0 !important; padding: 2px 0 !important; }
+}

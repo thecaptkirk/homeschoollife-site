@@ -10,14 +10,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// Before launch: move these fonts into assets/ so pages do not call Google.
-const TMC_FONTS = 'https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Young+Serif&display=swap';
 
 /**
  * Styles and script on the site.
  */
 function tmc_assets() {
-	wp_enqueue_style( 'tmc-fonts', TMC_FONTS, array(), null );
+	wp_enqueue_style( 'tmc-fonts', TMC_URL . 'assets/fonts.css', array(), TMC_VERSION );
 	wp_enqueue_style( 'tmc-site', TMC_URL . 'assets/site.css', array(), TMC_VERSION );
 	wp_enqueue_script( 'tmc-site', TMC_URL . 'assets/site.js', array(), TMC_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 }
@@ -28,7 +26,7 @@ add_action( 'wp_enqueue_scripts', 'tmc_assets', 20 );
  */
 function tmc_editor_assets() {
 	if ( is_admin() ) {
-		wp_enqueue_style( 'tmc-fonts', TMC_FONTS, array(), null );
+		wp_enqueue_style( 'tmc-fonts', TMC_URL . 'assets/fonts.css', array(), TMC_VERSION );
 		wp_enqueue_style( 'tmc-site', TMC_URL . 'assets/site.css', array(), TMC_VERSION );
 	}
 }

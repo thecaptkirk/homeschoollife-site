@@ -39,3 +39,12 @@ $c   = get_post( $pid )->post_content;
 $c   = preg_replace( '#<!-- wp:heading -->\s*<h2 class="wp-block-heading">(.*?)</h2>#s', '<!-- wp:heading {"level":1} --><h1 class="wp-block-heading">$1</h1>', $c, 1 );
 wp_update_post( wp_slash( array( 'ID' => $pid, 'post_content' => $c ) ) );
 flush_rewrite_rules();
+
+// The privacy policy, when the preview is given one to try.
+if ( is_readable( '/tmp/policy-blocks/blocks.html' ) ) {
+	$pp = (int) get_option( 'wp_page_for_privacy_policy' );
+	$pp = $pp ? $pp : $make( 'Privacy policy', array() );
+	wp_update_post( array( 'ID' => $pp, 'post_title' => 'Privacy policy', 'post_name' => 'privacy-policy', 'post_status' => 'publish', 'post_content' => wp_slash( file_get_contents( '/tmp/policy-blocks/blocks.html' ) ) ) );
+	update_post_meta( $pp, '_wp_page_template', 'full-page' );
+	update_option( 'wp_page_for_privacy_policy', $pp );
+}
