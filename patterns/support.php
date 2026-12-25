@@ -28,7 +28,7 @@
 <li>Meals and groceries</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li>Kids’ jobs and points</li>
+<li>Children’s jobs and points</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
 <li>A profile for everyone</li>

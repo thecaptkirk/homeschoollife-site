@@ -5,7 +5,7 @@
 <h1 class="wp-block-heading">Math, reading, and how to make dinner</h1>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"tmc-lead"} -->
-<p class="tmc-lead">Recipes, how-tos, and everyday lessons for families who want their kids ready for real life.</p>
+<p class="tmc-lead">Recipes, how-tos, and everyday lessons for families who want their children ready for real life.</p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->

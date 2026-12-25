@@ -5,7 +5,7 @@
 <h2 class="wp-block-heading">What should we teach next?</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"tmc-lead"} -->
-<p class="tmc-lead">Tell us what your family wants to learn, or share a recipe your kids can make. It might become the next post.</p>
+<p class="tmc-lead">Tell us what your family wants to learn, or share a recipe your children can make. It might become the next post.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

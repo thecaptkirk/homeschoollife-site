@@ -155,7 +155,7 @@ function tmc_draw_recipe( $content ) {
 
 	$jobs = array_filter( $r['jobs'], fn( $j ) => '' !== $j['job'] );
 	if ( $jobs || $r['skills'] ) {
-		$h .= '<section class="rp-kids"><div class="rp-kids-top"><h2>Jobs for the kids</h2><label class="rp-switch" hidden>Show kid jobs<input type="checkbox" role="switch" checked></label></div><div class="rp-fold"><div>';
+		$h .= '<section class="rp-kids"><div class="rp-kids-top"><h2>Jobs for the children</h2><label class="rp-switch" hidden>Show children’s jobs<input type="checkbox" role="switch" checked></label></div><div class="rp-fold"><div>';
 		if ( $jobs ) {
 			$h .= '<div class="rp-ages">';
 			foreach ( $jobs as $n => $j ) {
@@ -216,7 +216,7 @@ function tmc_recipe_schema_more( $data, $r, $post ) {
 	if ( $r['cuisine'] ) {
 		$data['recipeCuisine'] = $r['cuisine'];
 	}
-	$data['keywords']           = implode( ', ', array_merge( array( 'cooking with kids' ), array_map( fn( $id ) => strtolower( TMC_SKILLS[ $id ] ), $r['skills'] ) ) );
+	$data['keywords']           = implode( ', ', array_merge( array( 'cooking with children' ), array_map( fn( $id ) => strtolower( TMC_SKILLS[ $id ] ), $r['skills'] ) ) );
 	$data['tool']               = array_map( fn( $t ) => array( '@type' => 'HowToTool', 'name' => TMC_TOOLS[ $t['id'] ] ), $r['tools'] );
 	$data['recipeInstructions'] = array_map( fn( $s, $n ) => array_filter( array( '@type' => 'HowToStep', 'name' => rtrim( $s['name'], '.' ), 'text' => trim( $s['name'] . ' ' . $s['text'] ), 'url' => $url . '#step-' . ( $n + 1 ) ) ), $r['method'], array_keys( $r['method'] ) );
 	return $data;

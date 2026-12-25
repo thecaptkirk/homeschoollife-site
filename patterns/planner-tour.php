@@ -23,10 +23,10 @@
 <!-- wp:group {"className":"hsl-feature","layout":{"type":"default"}} -->
 <div class="wp-block-group hsl-feature"><!-- wp:group {"className":"hsl-feature-copy","layout":{"type":"default"}} -->
 <div class="wp-block-group hsl-feature-copy"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Kids check off their own jobs</h3>
+<h3 class="wp-block-heading">Children check off their own jobs</h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Give jobs points, and let kids trade them for rewards you choose. Each kid gets a simple screen with only their own jobs and shop on it.</p>
+<p>Give jobs points, and let children trade them for rewards you choose. Each child gets a simple screen with only their own jobs and shop on it.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
 <p>You decide what counts. Nothing earns points until you say OK, if you like it that way.</p>
@@ -34,7 +34,7 @@
 </div>
 <!-- /wp:group -->
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"hsl-screen"} -->
-<figure class="wp-block-image size-full hsl-screen"><img src="<?php echo esc_url( TMC_URL ); ?>assets/planner/kid.webp" alt="A kid’s screen that says Hi, Ava, with 85 points and today’s jobs"/></figure>
+<figure class="wp-block-image size-full hsl-screen"><img src="<?php echo esc_url( TMC_URL ); ?>assets/planner/kid.webp" alt="A child’s screen that says Hi, Ava, with 85 points and today’s jobs"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:group -->
 <!-- wp:group {"className":"hsl-feature","layout":{"type":"default"}} -->

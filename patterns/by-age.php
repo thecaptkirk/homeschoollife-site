@@ -4,7 +4,7 @@
 <h2 class="wp-block-heading">What can they learn by now?</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"tmc-lead"} -->
-<p class="tmc-lead">Every kid gets there at a different speed. Use this as a place to start, not a test.</p>
+<p class="tmc-lead">Every child gets there at a different speed. Use this as a place to start, not a test.</p>
 <!-- /wp:paragraph -->
 <!-- wp:group {"className":"hsl-day-set","layout":{"type":"default"}} -->
 <div class="wp-block-group hsl-day-set"><!-- wp:group {"className":"hsl-day","layout":{"type":"default"}} -->

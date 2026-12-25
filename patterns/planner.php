@@ -5,7 +5,7 @@
 <h2 class="wp-block-heading">One plan for the whole family</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"tmc-lead"} -->
-<p class="tmc-lead">My Homeschool Life keeps your calendar, meals, groceries, kids’ jobs, and budget in one place, so everybody knows what’s next.</p>
+<p class="tmc-lead">My Homeschool Life keeps your calendar, meals, groceries, children’s jobs, and budget in one place, so everybody knows what’s next.</p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
