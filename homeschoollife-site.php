@@ -3,7 +3,7 @@
  * Plugin Name:       Homeschool Life Site
  * Plugin URI:        https://homeschoollife.com
  * Description:       The design and custom features of the Homeschool Life website, by Target Marketeer.
- * Version:           0.1.18
+ * Version:           0.1.19
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            Target Marketeer
@@ -42,7 +42,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TMC_VERSION', '0.1.18' );
+define( 'TMC_VERSION', '0.1.19' );
 define( 'TMC_FILE', __FILE__ );
 define( 'TMC_PATH', plugin_dir_path( __FILE__ ) );
 define( 'TMC_URL', plugin_dir_url( __FILE__ ) );
