@@ -17,7 +17,7 @@
 </div>
 <!-- /wp:group -->
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"hsl-screen"} -->
-<figure class="wp-block-image size-full hsl-screen"><img src="<?php echo esc_url( TMC_URL ); ?>assets/planner/view-food.webp" alt="A week of meals, with today’s breakfast, lunch, and dinner beside it"/></figure>
+<figure class="wp-block-image size-full hsl-screen"><img src="<?php echo esc_url( TMC_URL ); ?>assets/planner/week-food.webp" alt="A week of meals, with today’s breakfast, lunch, and dinner beside it"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:group -->
 <!-- wp:group {"className":"hsl-feature","layout":{"type":"default"}} -->
@@ -34,7 +34,7 @@
 </div>
 <!-- /wp:group -->
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"hsl-screen"} -->
-<figure class="wp-block-image size-full hsl-screen"><img src="<?php echo esc_url( TMC_URL ); ?>assets/planner/view-child.webp" alt="A child’s screen that says Hi, Ava, with 85 points, a goal, and today’s jobs"/></figure>
+<figure class="wp-block-image size-full hsl-screen"><img src="<?php echo esc_url( TMC_URL ); ?>assets/planner/week-child.webp" alt="A child’s screen that says Hi, Ava, with 85 points, a goal, and today’s jobs"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:group -->
 <!-- wp:group {"className":"hsl-feature","layout":{"type":"default"}} -->
@@ -51,7 +51,7 @@
 </div>
 <!-- /wp:group -->
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"hsl-screen"} -->
-<figure class="wp-block-image size-full hsl-screen"><img src="<?php echo esc_url( TMC_URL ); ?>assets/planner/view-budget.webp" alt="A December budget showing what is left, which bills are due soon, and savings"/></figure>
+<figure class="wp-block-image size-full hsl-screen"><img src="<?php echo esc_url( TMC_URL ); ?>assets/planner/week-budget.webp" alt="A March budget showing what is left, which bills are due soon, and savings"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:group -->
 <!-- wp:group {"className":"hsl-also","layout":{"type":"default"}} -->

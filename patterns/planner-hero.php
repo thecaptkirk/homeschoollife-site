@@ -20,10 +20,10 @@
 <!-- /wp:group -->
 <!-- wp:group {"className":"hsl-plan-pics","layout":{"type":"default"}} -->
 <div class="wp-block-group hsl-plan-pics"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"hsl-screen"} -->
-<figure class="wp-block-image size-full hsl-screen"><img src="<?php echo esc_url( TMC_URL ); ?>assets/planner/view-home.webp" alt="The planner’s Home screen, with today’s plans, tonight’s dinner, a to-do list, and a shopping list"/></figure>
+<figure class="wp-block-image size-full hsl-screen"><img src="<?php echo esc_url( TMC_URL ); ?>assets/planner/week-home.webp" alt="The planner’s Home screen, with today’s plans, tonight’s dinner, a to-do list, and a shopping list"/></figure>
 <!-- /wp:image -->
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"hsl-phone"} -->
-<figure class="wp-block-image size-full hsl-phone"><img src="<?php echo esc_url( TMC_URL ); ?>assets/planner/view-phone.webp" alt="The family calendar on a phone"/></figure>
+<figure class="wp-block-image size-full hsl-phone"><img src="<?php echo esc_url( TMC_URL ); ?>assets/planner/week-phone.webp" alt="The family calendar on a phone"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

@@ -22,6 +22,6 @@
 </div>
 <!-- /wp:group -->
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"hsl-screen"} -->
-<figure class="wp-block-image size-full hsl-screen"><img src="<?php echo esc_url( TMC_URL ); ?>assets/planner/view-home.webp" alt="The planner’s Home screen, with today’s plans, tonight’s dinner, a to-do list, and a shopping list"/></figure>
+<figure class="wp-block-image size-full hsl-screen"><img src="<?php echo esc_url( TMC_URL ); ?>assets/planner/week-home.webp" alt="The planner’s Home screen, with today’s plans, tonight’s dinner, a to-do list, and a shopping list"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:group -->

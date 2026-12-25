@@ -393,9 +393,9 @@ body { font-family: "Albert Sans", sans-serif; font-size: 18px; line-height: 1.6
 	.hsl-phone img { border-width: 5px; border-radius: 16px 16px 0 0; }
 	.hsl-also ul, .hsl-step-row { grid-template-columns: 1fr; }
 	.hsl-feature .hsl-screen img { aspect-ratio: 39 / 46; }
-	.hsl-feature img[src*="view-food"] { content: url(planner/view-food-phone.webp); }
-	.hsl-feature .hsl-screen img[src*="view-child"] { content: url(planner/view-child-phone.webp); aspect-ratio: 39 / 71; }
-	.hsl-feature img[src*="view-budget"] { content: url(planner/view-budget-phone.webp); }
+	.hsl-feature img[src*="week-food"] { content: url(planner/week-food-phone.webp); }
+	.hsl-feature .hsl-screen img[src*="week-child"] { content: url(planner/week-child-phone.webp); aspect-ratio: 39 / 71; }
+	.hsl-feature img[src*="week-budget"] { content: url(planner/week-budget-phone.webp); }
 	.hsl-plan-home .hsl-screen { height: 78vw; }
 	.hsl-plan-home .hsl-screen img { width: 160%; max-width: none; }
 }
