@@ -64,6 +64,7 @@ foreach ( array(
 	'freshness',
 	'privacy',
 	'page-rule',
+	'planner-page',
 ) as $tmc_file ) {
 	require_once TMC_PATH . 'includes/' . $tmc_file . '.php';
 }
