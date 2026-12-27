@@ -542,8 +542,9 @@ body { font-family: "Albert Sans", sans-serif; font-size: 18px; line-height: 1.6
 .hsl-plan-top .is-style-outline .wp-element-button:hover { background: #fff; border-color: #fff; color: var(--tmc-brand); }
 .hsl-plan-top .hsl-plan-pics { max-width: 1080px; height: clamp(300px, 44vw, 560px); margin-top: clamp(32px, 3.6vw, 52px) !important; padding-right: 0; }
 .hsl-spot-pic, .hsl-spot-phone { margin: 0; }
-.hsl-spot-pic img, .hsl-spot-phone img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px #ffffff2e, 0 18px 40px -12px #0009; }
-.hsl-spot-phone img { border-radius: 14px; box-sizing: border-box; border: 5px solid #0d1f2b; }
+.hsl-plan-copy, .hsl-spot-copy { position: relative; z-index: 1; } /* Words stay in front of the shadow. */
+.hsl-spot-pic img, .hsl-spot-phone img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px #ffffff4d, 0 6px 14px #0006, 0 24px 48px #0008, 0 0 90px 10px #0007; }
+.hsl-spot-phone img { border-radius: 14px; box-sizing: border-box; border: 5px solid #0d1f2b; box-shadow: 0 0 0 1px #ffffff4d, 0 4px 10px #0006, 0 16px 34px #0009; }
 .hsl-plan-top .hsl-spot-phone { position: absolute; right: -44px; top: 74px; width: 24%; }
 
 .hsl-show { padding: 0; background: #0b2233; }
@@ -555,7 +556,7 @@ body { font-family: "Albert Sans", sans-serif; font-size: 18px; line-height: 1.6
 .hsl-spot p { margin: 18px 0 0; font-size: clamp(17px, 1.3vw, 20px); color: #e8f1f3; }
 /* The phone sits on the picture's corner, so the two always travel together. */
 .hsl-spot .hsl-spot-phone { grid-area: 1 / 2; place-self: end; position: relative; left: 28px; top: 34px; width: 22%; }
-#looks .hsl-spot-pic img { box-shadow: none; border-radius: 0; filter: drop-shadow(0 14px 20px #0007); }
+#looks .hsl-spot-pic img { box-shadow: none; border-radius: 0; filter: drop-shadow(0 5px 7px #0006) drop-shadow(0 18px 28px #0009); }
 #looks .hsl-spot-phone { display: none; }
 
 /* Scrolling: the screen holds still, the parts fade in and out. */
