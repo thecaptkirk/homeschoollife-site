@@ -32,9 +32,10 @@ html { overflow-x: clip; }
 /* Homepage: top */
 .tmc-section.hsl-home-top { display: grid; align-items: center; min-height: clamp(540px, 42vw, 860px); padding: 64px var(--hsl-side); background: linear-gradient(90deg, var(--dark) 17%, color-mix(in srgb, var(--dark) 95%, transparent) 24%, color-mix(in srgb, var(--dark) 78%, transparent) 38%, color-mix(in srgb, var(--dark) 10%, transparent) 66%), var(--bg) 17vw var(--at) / 100vw auto no-repeat var(--dark); }
 .hsl-home-top .hsl-home-copy { max-width: 620px; }
-.hsl-home-top .tmc-lead { max-width: 30em; margin: 20px 0 30px; }
+.hsl-home-top .tmc-lead { max-width: 25em; margin: 20px 0 0; }
+.tmc-section.hsl-home-top { padding-bottom: 120px; }
 
-/* Homepage: what to teach */
+/* Homepage: pick an age */
 .hsl-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 30px !important; }
 .hsl-tile { position: relative; margin: 0; overflow: hidden; border-radius: 12px; aspect-ratio: 5 / 7; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; box-sizing: border-box; background: #0b2233; box-shadow: 0 1px 3px #12415f33; transition: box-shadow 400ms ease, transform 400ms cubic-bezier(.2, .7, .2, 1); }
 .hsl-tile > * { position: relative; margin: 0; }
@@ -50,33 +51,10 @@ html { overflow-x: clip; }
 .hsl-tile:has(a:focus-visible) { outline: 3px solid var(--hsl-pencil); outline-offset: 3px; }
 .hsl-tile a:focus-visible { outline: 0 !important; }
 
-/* Homepage: tonight's lesson */
-.tmc-section.hsl-tonight { display: grid; grid-template-columns: minmax(0, 390px) minmax(0, 800px); gap: clamp(32px, 4.5vw, 84px); align-items: center; justify-content: center; }
+/* Homepage: every recipe is a lesson */
+.tmc-section.hsl-tonight { display: grid; grid-template-columns: minmax(0, 370px) minmax(0, 730px); gap: 60px; align-items: center; justify-content: center; }
 .hsl-tonight .hsl-day-time { margin: 16px 0 28px; font: 400 clamp(17px, 1.3vw, 20px)/1.55 "Albert Sans", sans-serif; color: #e8f1f3; }
-.hsl-lesson-card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); overflow: hidden; border-radius: 12px; background: #fff; color: var(--tmc-ink); box-shadow: var(--hsl-pop); }
-.hsl-lesson-card > * { margin: 0 !important; padding: 28px 30px 30px; }
-.hsl-photo .hsl-lesson-card h3 { color: var(--tmc-brand); font-size: 24px; }
-.hsl-lesson-card .hsl-ingredients { background: var(--hsl-pale); }
-.hsl-lesson-card .hsl-ingredients ul { columns: 1; padding: 0; margin-top: 12px; background: none; border-radius: 0; }
-.hsl-lesson-card .hsl-ingredients li { padding: 9px 0; border-top: 1px solid var(--hsl-rule); }
-.hsl-lesson-card .hsl-ingredients li:first-child, .hsl-lesson-card .hsl-steps li:first-child { border: 0; }
-.hsl-lesson-card .hsl-steps { margin-top: 6px; }
-.hsl-lesson-card .hsl-steps li { padding: 13px 0 13px 48px; font-size: 17px; line-height: 1.5; }
 .hsl-steps li::before { top: 14px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: var(--hsl-teal); color: #fff; font-size: 18px; line-height: 1; }
-.hsl-lesson-card .hsl-steps li::before { top: 13px; width: 32px; height: 32px; }
-
-/* Homepage: by age */
-.hsl-ages .tmc-lead { margin: 14px 0 0; padding: 0; }
-.hsl-ages .hsl-day-set { margin-top: 26px; }
-.hsl-ages .hsl-tabs { display: inline-flex; flex-wrap: nowrap; gap: 3px; margin: 0 0 22px; padding: 4px; border-radius: 10px; background: #0b2233; }
-.hsl-ages .hsl-tab { min-height: 44px; padding: 0 20px; border: 0; border-radius: 6px; background: none; color: #fff; font-size: 17px; }
-.hsl-ages .hsl-tab:hover { background: #ffffff1f; }
-.hsl-ages .hsl-tab[aria-selected="true"] { background: #fff; color: var(--tmc-brand); }
-.hsl-ages .hsl-stage { margin: -4px; padding: 4px; box-sizing: border-box; background: none; border-radius: 0; }
-.hsl-ages .hsl-day { padding: 0; background: none; border-radius: 0; }
-.hsl-ages .hsl-day ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-.hsl-ages .hsl-day li { display: block; padding: 20px 22px 24px; border: 0; border-radius: 12px; background: #fff; box-shadow: var(--hsl-card); font-size: 18px; line-height: 1.5; }
-.hsl-ages .hsl-day li strong { display: block; margin-bottom: 6px; font: 400 22px/1.2 "Young Serif", Georgia, serif; }
 
 /* Homepage: the planner */
 .hsl-home-plan .wp-block-buttons { margin-top: 28px; }
@@ -91,7 +69,7 @@ html { overflow-x: clip; }
 :is(.hsl-cards, .hsl-four) .wp-block-post:hover { box-shadow: 0 0 0 1px #12415f33, 0 8px 20px #12415f24; transform: translateY(-3px); }
 :is(.hsl-cards, .hsl-four) .wp-block-post > :not(.wp-block-post-featured-image) { margin-inline: 20px; }
 :is(.hsl-cards, .hsl-four) .wp-block-post .wp-block-post-featured-image { width: 100%; border-radius: 0; background: var(--hsl-pale); }
-.hsl-list :is(.hsl-cards, .hsl-four) .wp-block-post .wp-block-post-featured-image img, :is(.hsl-cards, .hsl-four) .wp-block-post .wp-block-post-featured-image img { height: auto; aspect-ratio: 3 / 2; }
+.hsl-list :is(.hsl-cards, .hsl-four) .wp-block-post .wp-block-post-featured-image img, :is(.hsl-cards, .hsl-four) .wp-block-post .wp-block-post-featured-image img { height: auto; aspect-ratio: 3 / 2; border-radius: 0; }
 :is(.hsl-cards, .hsl-four) .wp-block-post > .hsl-topic { position: relative; z-index: 1; align-self: flex-start; margin-top: 16px; line-height: 1.4; }
 :is(.hsl-cards, .hsl-four) .wp-block-post .wp-block-post-title { margin-block: 4px 6px; font-size: 22px; }
 .hsl-four .wp-block-post .wp-block-post-title { font-size: 20px; }
@@ -141,7 +119,7 @@ html { overflow-x: clip; }
 .hsl-sheets .hsl-print:nth-child(n) .hsl-paper { overflow: hidden; border-radius: 6px; box-shadow: var(--hsl-pop); transform: none; transition: transform 500ms cubic-bezier(.2, .7, .2, 1); }
 .hsl-sheets .hsl-paper a { display: block; }
 .hsl-sheets .hsl-print:hover .hsl-paper { transform: translateY(-6px); }
-.hsl-sheets .hsl-print h3 { margin: 26px 0 6px; font-size: 24px; }
+.hsl-sheets .hsl-print :is(h2, h3) { margin: 26px 0 6px; font-size: 24px; }
 .hsl-sheets .hsl-print p { color: #e8f1f3; text-wrap: balance; }
 .hsl-sheets .hsl-print .hsl-get { margin-top: 16px; }
 .hsl-sheets .hsl-get a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border: 2px solid #ffffffb3; border-radius: 9px; background: #0b22334d; color: #fff; text-decoration: none; transition: background var(--hsl-ease), color var(--hsl-ease); }
@@ -166,7 +144,7 @@ html { overflow-x: clip; }
 .hsl-idea h2 { font-size: clamp(30px, 3.4vw, 48px); }
 .hsl-idea .tmc-lead { margin: 16px 0 0; padding: 0; }
 .hsl-idea-form { padding: 28px 30px; border-radius: 12px; background: #fff; box-shadow: var(--hsl-card); }
-.hsl-idea-form .tmst-form { max-width: none; }
+.hsl-idea-form .tmst-form { max-width: none; margin-block: 0; }
 
 /* Footer */
 .hsl-footer .hsl-bar { grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 32px clamp(36px, 6vw, 88px); align-items: start; padding-block: 48px 40px; }
@@ -176,9 +154,6 @@ html { overflow-x: clip; }
 .hsl-foot-links a { display: block; padding: 5px 0; font-size: 17px; font-weight: 600; color: var(--tmc-brand); text-decoration: none; }
 .hsl-foot-links a:hover { color: var(--hsl-teal); text-decoration: underline; text-underline-offset: 4px; }
 
-@media (min-width: 1500px) {
-	.hsl-tonight { grid-template-columns: minmax(0, 440px) minmax(0, 860px) !important; }
-}
 @media (min-width: 2100px) {
 	.tmc-section.hsl-home-top { min-height: 940px; }
 	.hsl-home-top .hsl-home-copy { max-width: 760px; }
@@ -186,7 +161,7 @@ html { overflow-x: clip; }
 	.hsl-home-top .tmc-lead { font-size: 24px; }
 }
 @media (max-width: 1100px) {
-	.hsl-tiles, .hsl-ages .hsl-day ul, .hsl-four .wp-block-post-template { grid-template-columns: 1fr 1fr; }
+	.hsl-tiles, .hsl-four .wp-block-post-template { grid-template-columns: 1fr 1fr; }
 	.hsl-tile { aspect-ratio: 4 / 3; }
 	.tmc-section.hsl-tonight { grid-template-columns: minmax(0, 760px); }
 	.hsl-tonight > .hsl-tonight-copy { text-align: center; }
@@ -202,7 +177,7 @@ html { overflow-x: clip; }
 }
 @media (max-width: 760px) {
 	.tmc-section.hsl-photo { background: linear-gradient(color-mix(in srgb, var(--dark) 92%, transparent) 20%, color-mix(in srgb, var(--dark) 52%, transparent)), var(--bgp) 50% var(--at, 50%) / cover var(--dark); }
-	.tmc-section.hsl-home-top { display: block; min-height: min(760px, 176vw); padding: 44px 24px 0; text-align: center; background: linear-gradient(var(--dark) 26%, color-mix(in srgb, var(--dark) 82%, transparent) 46%, color-mix(in srgb, var(--dark) 6%, transparent) 72%), var(--bgp) 50% 100% / 100% auto no-repeat var(--dark); }
+	.tmc-section.hsl-home-top { display: block; min-height: min(790px, 182vw); padding: 44px 24px 40px; text-align: center; background: linear-gradient(var(--dark) 26%, color-mix(in srgb, var(--dark) 82%, transparent) 46%, color-mix(in srgb, var(--dark) 6%, transparent) 72%), var(--bgp) 50% calc(100% - 36px) / 100% auto no-repeat #7a4424; }
 	.hsl-home-top .tmc-lead { margin: 14px auto 22px; text-wrap: balance; }
 	:is(.hsl-photo, .hsl-spot) .wp-block-buttons { flex-wrap: nowrap; justify-content: center; gap: 10px; }
 	.tmc-section:is(.hsl-photo, .hsl-spot) .wp-element-button { padding: 16px 15px; font-size: 16px; white-space: nowrap; }
@@ -210,16 +185,12 @@ html { overflow-x: clip; }
 	.hsl-tile { aspect-ratio: 4 / 5; padding: 14px; }
 	.tmc-section .hsl-tile h3 { font-size: 21px; }
 	.hsl-tile p { display: none; }
-	.hsl-lesson-card { grid-template-columns: minmax(0, 1fr); }
-	.hsl-lesson-card > * { padding: 22px 20px !important; }
-	.hsl-ages .hsl-tabs { display: grid; grid-template-columns: repeat(4, auto); }
-	.hsl-ages .hsl-tab { padding: 0 4px; font-size: 15px; white-space: nowrap; }
-	.hsl-ages .hsl-day ul { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-	.hsl-ages .hsl-day li { padding: 16px 18px 18px; font-size: 17px; }
 	.hsl-home-plan .hsl-spot-copy { order: 0; }
 	.hsl-four .wp-block-post-template { gap: 12px; }
 	.hsl-four .wp-block-post > :not(.wp-block-post-featured-image) { margin-inline: 14px !important; }
 	.hsl-four .wp-block-post .wp-block-post-title { font-size: 18px; }
+	.hsl-four .hsl-mins { display: block; }
+	.hsl-four .hsl-mins::before { content: none; }
 	.hsl-four .wp-block-post .wp-block-post-excerpt { display: none; }
 	.hsl-sheets .hsl-print-grid { max-width: 300px; gap: 44px; }
 	.hsl-join-copy { text-align: center; }
@@ -235,3 +206,94 @@ html { overflow-x: clip; }
 	.hsl-own { display: none; }
 	.hsl-post-head :is(h1, .hsl-topic a, .tmc-lead) { color: #000 !important; }
 }
+
+/* Homepage: three ways in, over the bottom of the photo */
+.tmc-section.hsl-door-row { display: flow-root; position: relative; z-index: 1; padding-block: 0; }
+.hsl-doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: -56px !important; }
+.hsl-door { position: relative; margin: 0; padding: 26px 28px 28px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px #12415f1f, 0 10px 30px #0b22332e; transition: box-shadow 400ms ease, transform 400ms cubic-bezier(.2, .7, .2, 1); }
+.hsl-door:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px #12415f33, 0 14px 34px #0b223342; }
+.tmc-section .hsl-door h2 { margin: 0 0 6px; font-size: 26px; }
+.hsl-door h2 a { color: var(--tmc-brand); text-decoration: none; }
+.hsl-door h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.hsl-door h2 a:focus-visible { outline: 0; }
+.hsl-door h2 a:focus-visible::after { outline: 3px solid var(--hsl-pencil); outline-offset: 3px; }
+.hsl-door p { margin: 0; font-size: 18px; line-height: 1.45; }
+.hsl-dinner .wp-block-buttons { margin-top: 30px; }
+.hsl-plan-more > .tmc-lead { margin: 12px 0 0; padding: 0; }
+
+/* Homepage: a job for every age */
+.hsl-job-card { overflow: hidden; margin: 0; padding: 8px 34px; border-radius: 12px; background: #fff; color: var(--tmc-ink); box-shadow: var(--hsl-pop); }
+.hsl-job { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 6px 24px; align-items: center; margin: 0; padding: 26px 0; }
+.hsl-job + .hsl-job { border-top: 1px solid var(--hsl-rule); }
+.hsl-photo .hsl-job h3 { margin: 0; font-size: 22px; color: var(--tmc-brand); }
+.hsl-job p { margin: 0; font-size: 18px; line-height: 1.45; }
+.hsl-job .hsl-learn { padding: 6px 12px; border-radius: 8px; background: var(--hsl-pale); font-size: 16px; font-weight: 600; color: #17626c; white-space: nowrap; }
+
+/* Life Skills: pick an age. The ages sit over the bottom of the photo. */
+.tmc-section.hsl-ages { padding-top: 0; }
+.hsl-ages .hsl-day-set { margin: 0; }
+.hsl-ages .hsl-tabs { position: relative; z-index: 1; display: flex; flex-wrap: nowrap; gap: 4px; width: max-content; margin: -34px auto 0; padding: 8px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px #12415f1f, 0 10px 30px #0b22332e; }
+.hsl-ages .hsl-tab { min-height: 52px; padding: 0 28px; border: 0; border-radius: 9px; background: none; color: var(--tmc-brand); font-size: 18px; }
+.hsl-ages .hsl-tab:hover { background: #e6f1f2; }
+.hsl-ages .hsl-tab[aria-selected="true"] { background: var(--tmc-brand); color: #fff; }
+.hsl-ages .hsl-stage { margin: 0 -4px; padding: 0 4px 6px; background: none; border-radius: 0; }
+.hsl-ages .hsl-day { padding: 0; background: none; border-radius: 0; scroll-margin-top: 140px; }
+.hsl-ages .hsl-day-time { margin: 30px 0 22px; text-align: center; font-size: 24px; }
+.hsl-ages .hsl-day ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; }
+.hsl-ages .hsl-day li { display: flex; flex-direction: column; gap: 0; overflow: hidden; margin: 0; padding: 0 22px 22px; border: 0; border-radius: 12px; background: #fff; box-shadow: var(--hsl-card); font-size: 18px; line-height: 1.5; }
+.hsl-ages .hsl-day li::before { content: ""; display: block; flex: none; width: auto; height: 210px; margin: 0 -22px 20px; border-radius: 0; background: var(--pic) 50% var(--up, 30%) / cover var(--hsl-pale); }
+.hsl-ages .hsl-day li:nth-child(1) { --pic: url(look/skill-cook.webp); --up: 12%; }
+.hsl-ages .hsl-day li:nth-child(2) { --pic: url(look/skill-money.webp); --up: 55%; }
+.hsl-ages .hsl-day li:nth-child(3) { --pic: url(look/skill-home.webp); --up: 40%; }
+.hsl-ages .hsl-day li:nth-child(4) { --pic: url(look/skill-people.webp); --up: 25%; }
+.hsl-ages .hsl-day li strong { display: block; margin-bottom: 4px; font: 400 24px/1.2 "Young Serif", Georgia, serif; }
+.hsl-ages .hsl-day li br { display: none; }
+.hsl-ages .hsl-day li a, .hsl-go a { margin-top: auto; padding-top: 14px; font-weight: 600; color: #17626c; text-decoration: none; }
+:is(.hsl-ages .hsl-day li, .hsl-go) a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Life Skills: how-tos, two wide cards to a row */
+.tmc-section.hsl-how { background: #fff; }
+.hsl-wide .wp-block-post-template { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.hsl-wide .wp-block-post { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 26px; overflow: hidden; border-radius: 12px; background: #fff; box-shadow: var(--hsl-card); transition: box-shadow 400ms ease, transform 400ms cubic-bezier(.2, .7, .2, 1); }
+.hsl-wide .wp-block-post:hover { box-shadow: 0 0 0 1px #12415f33, 0 8px 20px #12415f24; transform: translateY(-3px); }
+.hsl-wide .wp-block-post > * { grid-column: 2; margin: 0 24px 0 0; }
+.hsl-wide .wp-block-post .wp-block-post-featured-image { grid-column: 1; grid-row: 1 / -1; width: 100%; margin: 0; border-radius: 0; }
+.hsl-list .hsl-wide img, .hsl-wide .wp-block-post .wp-block-post-featured-image img { display: block; width: 100%; height: 100%; min-height: 250px; aspect-ratio: auto; object-fit: cover; border-radius: 0; }
+.hsl-wide .wp-block-post > .hsl-topic { position: relative; z-index: 1; align-self: end; justify-self: start; padding-top: 20px; }
+.hsl-wide .wp-block-post .wp-block-post-title { margin: 6px 24px 8px 0; font-size: 24px; line-height: 1.2; }
+.hsl-wide .wp-block-post .wp-block-post-title a::after { content: ""; position: absolute; inset: 0; }
+.hsl-wide .wp-block-post .wp-block-post-excerpt { padding-bottom: 20px; font-size: 18px; line-height: 1.45; }
+
+/* Printables: how to use each one */
+.hsl-uses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 30px !important; }
+.hsl-use { display: flex; flex-direction: column; margin: 0; padding: 26px 28px 28px; border-radius: 12px; background: #fff; box-shadow: var(--hsl-card); }
+.tmc-section .hsl-use h3 { margin: 0 0 8px; font-size: 23px; }
+.hsl-use p { margin: 0; font-size: 18px; line-height: 1.5; }
+.hsl-use .hsl-go { margin-top: auto; padding-top: 16px; }
+
+@media (max-width: 1100px) {
+	.hsl-ages .hsl-day ul { grid-template-columns: 1fr 1fr; }
+	.hsl-wide .wp-block-post-template { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) { .hsl-uses { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+@media (max-width: 760px) {
+	.hsl-doors { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: -40px !important; }
+	.hsl-door { padding: 18px 20px 20px; }
+	.tmc-section .hsl-door h2 { margin-bottom: 2px; font-size: 22px; }
+	.hsl-door p { font-size: 17px; }
+	.hsl-job-card { padding: 4px 22px; }
+	.hsl-job { grid-template-columns: minmax(0, 1fr); justify-items: start; padding: 20px 0; }
+	.hsl-ages .hsl-tabs { width: auto; gap: 2px; padding: 5px; }
+	.hsl-ages .hsl-tab { flex: auto; min-height: 48px; padding: 0 3px; font-size: 15px; white-space: nowrap; }
+	.hsl-ages .hsl-day ul { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+	.hsl-ages .hsl-day li { position: relative; min-height: 128px; justify-content: center; padding: 16px 16px 16px 126px; font-size: 17px; line-height: 1.4; }
+	.hsl-ages .hsl-day li::before { position: absolute; inset: 0 auto 0 0; width: 110px; height: auto; margin: 0; }
+	.hsl-ages .hsl-day li a { margin-top: 0; padding-top: 8px; }
+	.hsl-ages .hsl-day li strong { margin-bottom: 2px; font-size: 21px; }
+}
+@media (max-width: 600px) {
+	.hsl-wide .wp-block-post { display: block; padding-bottom: 20px; }
+	.hsl-wide .wp-block-post > :not(.wp-block-post-featured-image) { margin-inline: 20px !important; padding-bottom: 0 !important; }
+	.hsl-wide .wp-block-post .wp-block-post-featured-image img { min-height: 0 !important; height: auto !important; aspect-ratio: 3 / 2 !important; }
+}
+@media (prefers-reduced-motion: reduce) { .hsl-door { transition: none; } }

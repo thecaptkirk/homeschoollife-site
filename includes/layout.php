@@ -45,7 +45,6 @@ function tmc_templates() {
 		'hsl-recipe-page' => array( 'Recipe page', '<!-- wp:template-part {"slug":"header","tagName":"header"} /--><!-- wp:group {"tagName":"main","className":"hsl-article is-recipe is-new","layout":{"type":"constrained"}} --><main class="wp-block-group hsl-article is-recipe is-new"><!-- wp:post-content {"align":"full","layout":{"type":"constrained","contentSize":"720px"}} /--><!-- wp:group {"align":"full","className":"tmc-section hsl-more","layout":{"type":"default"}} --><div class="wp-block-group alignfull tmc-section hsl-more"><!-- wp:heading --><h2 class="wp-block-heading">More Like This</h2><!-- /wp:heading --><!-- wp:query {"query":{"perPage":4,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false},"className":"hsl-cards hsl-skip-current"} --><div class="wp-block-query hsl-cards hsl-skip-current"><!-- wp:post-template --><!-- wp:post-featured-image {"isLink":true} /--><!-- wp:post-terms {"term":"category","className":"hsl-topic"} /--><!-- wp:post-title {"level":3,"isLink":true} /--><!-- wp:post-excerpt {"excerptLength":40} /--><!-- /wp:post-template --></div><!-- /wp:query --></div><!-- /wp:group --></main><!-- /wp:group --><!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->' ),
 		'hsl-recipes' => array( 'Recipe list', '<!-- wp:template-part {"slug":"header","tagName":"header"} /--><!-- wp:group {"tagName":"main","className":"hsl-list","layout":{"type":"constrained"}} --><main class="wp-block-group hsl-list"><!-- wp:group {"align":"full","className":"tmc-section hsl-photo hsl-page-top has-finder is-style-hsl-berries","layout":{"type":"default"}} --><div class="wp-block-group alignfull tmc-section hsl-photo hsl-page-top has-finder is-style-hsl-berries"><!-- wp:query-title {"type":"archive","showPrefix":false} /--><!-- wp:term-description {"className":"tmc-lead"} /--></div><!-- /wp:group --><!-- wp:group {"align":"full","className":"tmc-section hsl-list-body","layout":{"type":"default"}} --><div class="wp-block-group alignfull tmc-section hsl-list-body"><!-- wp:tmc/recipe-finder /--><!-- wp:group {"className":"hsl-found","layout":{"type":"default"}} --><div class="wp-block-group hsl-found"><!-- wp:query {"query":{"perPage":12,"inherit":true},"className":"hsl-cards"} --><div class="wp-block-query hsl-cards"><!-- wp:post-template --><!-- wp:post-featured-image {"isLink":true} /--><!-- wp:post-terms {"term":"category","className":"hsl-topic"} /--><!-- wp:post-title {"level":3,"isLink":true} /--><!-- wp:post-excerpt {"excerptLength":40} /--><!-- /wp:post-template --><!-- wp:query-pagination --><!-- wp:query-pagination-previous /--><!-- wp:query-pagination-next /--><!-- /wp:query-pagination --><!-- wp:query-no-results --><!-- wp:paragraph --><p>No recipes match that. Try fewer filters.</p><!-- /wp:paragraph --><!-- /wp:query-no-results --></div><!-- /wp:query --></div><!-- /wp:group --></div><!-- /wp:group --></main><!-- /wp:group --><!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->' ),
 		'hsl-list' => array( 'Blog list', '<!-- wp:template-part {"slug":"header","tagName":"header"} /--><!-- wp:group {"tagName":"main","className":"hsl-list","layout":{"type":"constrained"}} --><main class="wp-block-group hsl-list"><!-- wp:group {"align":"full","className":"tmc-section hsl-photo hsl-page-top is-style-hsl-valley","layout":{"type":"default"}} --><div class="wp-block-group alignfull tmc-section hsl-photo hsl-page-top is-style-hsl-valley"><!-- wp:query-title {"type":"archive","showPrefix":false} /--><!-- wp:term-description {"className":"tmc-lead"} /--></div><!-- /wp:group --><!-- wp:group {"align":"full","className":"tmc-section hsl-list-body","layout":{"type":"default"}} --><div class="wp-block-group alignfull tmc-section hsl-list-body"><!-- wp:query {"query":{"perPage":12,"inherit":true},"className":"hsl-cards"} --><div class="wp-block-query hsl-cards"><!-- wp:post-template --><!-- wp:post-featured-image {"isLink":true} /--><!-- wp:post-terms {"term":"category","className":"hsl-topic"} /--><!-- wp:post-title {"level":3,"isLink":true} /--><!-- wp:post-excerpt {"excerptLength":40} /--><!-- /wp:post-template --><!-- wp:query-pagination --><!-- wp:query-pagination-previous /--><!-- wp:query-pagination-next /--><!-- /wp:query-pagination --><!-- wp:query-no-results --><!-- wp:paragraph --><p>Nothing here yet. Check back soon.</p><!-- /wp:paragraph --><!-- /wp:query-no-results --></div><!-- /wp:query --></div><!-- /wp:group --></main><!-- /wp:group --><!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->' ),
-		'hsl-blog' => array( 'Blog page', '<!-- wp:template-part {"slug":"header","tagName":"header"} /--><!-- wp:group {"tagName":"main","className":"hsl-list hsl-blog","layout":{"type":"constrained"}} --><main class="wp-block-group hsl-list hsl-blog"><!-- wp:group {"align":"full","className":"tmc-section hsl-photo hsl-page-top is-style-hsl-woods","layout":{"type":"default"}} --><div class="wp-block-group alignfull tmc-section hsl-photo hsl-page-top is-style-hsl-woods"><!-- wp:heading {"level":1} --><h1 class="wp-block-heading">The Blog</h1><!-- /wp:heading --><!-- wp:paragraph {"className":"tmc-lead"} --><p class="tmc-lead">How-tos and weekend projects that get children ready for real life.</p><!-- /wp:paragraph --></div><!-- /wp:group --><!-- wp:group {"align":"full","className":"tmc-section hsl-list-body","layout":{"type":"default"}} --><div class="wp-block-group alignfull tmc-section hsl-list-body"><!-- wp:query {"query":{"perPage":12,"inherit":true},"className":"hsl-cards"} --><div class="wp-block-query hsl-cards"><!-- wp:post-template --><!-- wp:post-featured-image {"isLink":true} /--><!-- wp:post-terms {"term":"category","className":"hsl-topic"} /--><!-- wp:post-title {"level":3,"isLink":true} /--><!-- wp:post-excerpt {"excerptLength":40} /--><!-- /wp:post-template --><!-- wp:query-pagination --><!-- wp:query-pagination-previous /--><!-- wp:query-pagination-next /--><!-- /wp:query-pagination --><!-- wp:query-no-results --><!-- wp:paragraph --><p>Nothing here yet. Check back soon.</p><!-- /wp:paragraph --><!-- /wp:query-no-results --></div><!-- /wp:query --></div><!-- /wp:group --><!-- wp:group {"align":"full","className":"tmc-section hsl-more","layout":{"type":"default"}} --><div class="wp-block-group alignfull tmc-section hsl-more"><!-- wp:heading --><h2 class="wp-block-heading">Looking for Recipes?</h2><!-- /wp:heading --><!-- wp:query {"query":{"perPage":3,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false},"className":"hsl-cards"} --><div class="wp-block-query hsl-cards"><!-- wp:post-template --><!-- wp:post-featured-image {"isLink":true} /--><!-- wp:post-terms {"term":"category","className":"hsl-topic"} /--><!-- wp:post-title {"level":3,"isLink":true} /--><!-- wp:post-excerpt {"excerptLength":40} /--><!-- /wp:post-template --></div><!-- /wp:query --><!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/recipes/">See All Recipes</a></div><!-- /wp:button --></div><!-- /wp:buttons --></div><!-- /wp:group --></main><!-- /wp:group --><!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->' ),
 	);
 }
 
@@ -80,16 +79,13 @@ function tmc_register_templates() {
 add_action( 'init', 'tmc_register_templates' );
 
 /**
- * Put our layout first in line for posts, recipes, the blog, and categories.
+ * Put our layout first in line for posts, recipes, and categories.
  */
 add_filter( 'single_template_hierarchy', function ( $t ) {
 	if ( is_singular( 'post' ) ) {
 		array_unshift( $t, tmc_recipe_saved( get_queried_object_id() ) ? 'hsl-recipe-page' : ( has_category( 'recipes' ) ? 'hsl-recipe' : 'hsl-post' ) );
 	}
 	return $t;
-} );
-add_filter( 'home_template_hierarchy', function ( $t ) {
-	return array_merge( array( 'hsl-blog' ), $t );
 } );
 foreach ( array( 'category', 'tag', 'date', 'archive' ) as $tmc_type ) {
 	add_filter( $tmc_type . '_template_hierarchy', function ( $t ) {
@@ -147,21 +143,3 @@ add_filter( 'request', function ( $q ) {
 	return $q;
 } );
 
-/**
- * Recipes have a page of their own, so the blog leaves them out. The row under
- * it shows the newest three.
- */
-add_action( 'pre_get_posts', function ( $q ) {
-	$recipes = ! is_admin() && $q->is_main_query() && $q->is_home() && ! $q->is_feed() ? get_category_by_slug( 'recipes' ) : null;
-	if ( $recipes ) {
-		$q->set( 'cat', '-' . $recipes->term_id );
-	}
-} );
-add_filter( 'query_loop_block_query_vars', function ( $q ) {
-	$recipes = is_home() ? get_category_by_slug( 'recipes' ) : null;
-	if ( $recipes ) {
-		$q['cat']            = $recipes->term_id;
-		$q['posts_per_page'] = 3;
-	}
-	return $q;
-} );

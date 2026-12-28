@@ -42,8 +42,9 @@ add_action( 'enqueue_block_assets', 'tmc_editor_assets' );
 function tmc_patterns() {
 	return array(
 		'hero'        => array( 'title' => 'Homepage: top' ),
-		'skills'      => array( 'title' => 'Skills to teach' ),
-		'recipe'      => array( 'title' => 'Tonight’s lesson' ),
+		'dinner'      => array( 'title' => 'Homepage: what’s for dinner' ),
+		'recipe'      => array( 'title' => 'Homepage: every recipe is a lesson' ),
+		'ages'        => array( 'title' => 'Homepage: pick an age' ),
 		'planner'     => array( 'title' => 'Family planner, for the homepage' ),
 		'planner-hero' => array( 'title' => 'Family planner: top' ),
 		'planner-tour' => array( 'title' => 'Family planner: every spotlight' ),
@@ -51,8 +52,8 @@ function tmc_patterns() {
 		'planner-steps' => array( 'title' => 'Family planner: also in there, and how it works' ),
 		'planner-opening' => array( 'title' => 'Family planner: still building' ),
 		'feedback'    => array( 'title' => 'Feedback and help form' ),
-		'by-age'      => array( 'title' => 'Skills by age' ),
-		'blog'        => array( 'title' => 'From the blog' ),
+		'by-age'      => array( 'title' => 'Life Skills: skills by age' ),
+		'how-tos'     => array( 'title' => 'Life Skills: how-tos' ),
 		'printables'  => array( 'title' => 'Printables' ),
 		'signup'      => array( 'title' => 'Email sign-up' ),
 		'support'     => array( 'title' => 'Support button' ),

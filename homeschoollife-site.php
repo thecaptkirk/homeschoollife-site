@@ -54,6 +54,7 @@ foreach ( array(
 	'self-update',
 	'design',
 	'layout',
+	'places',
 	'recipe-data',
 	'recipe',
 	'recipe-page',

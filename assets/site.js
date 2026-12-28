@@ -147,8 +147,8 @@
 			tab.id = `hsl-tab-${ n }-${ i }`;
 			tab.textContent = day.querySelector( 'h3' ).textContent;
 			tab.setAttribute( 'role', 'tab' );
-			tab.setAttribute( 'aria-controls', `hsl-day-${ n }-${ i }` );
-			day.id = `hsl-day-${ n }-${ i }`;
+			day.id = day.id || `hsl-day-${ n }-${ i }`;
+			tab.setAttribute( 'aria-controls', day.id );
 			day.setAttribute( 'role', 'tabpanel' );
 			day.setAttribute( 'aria-labelledby', tab.id );
 			tab.addEventListener( 'click', () => show( i ) );
@@ -159,6 +159,13 @@
 			tabs.append( tab );
 			stage.append( day );
 		} );
-		show( 0 );
+		// A link can open one age: /life-skills/#teens.
+		const asked = () => {
+			const i = days.findIndex( ( d ) => '#' + d.id === location.hash );
+			if ( i >= 0 ) { show( i ); set.scrollIntoView( { block: 'center' } ); }
+			return i >= 0;
+		};
+		if ( ! asked() ) show( 0 );
+		addEventListener( 'hashchange', asked );
 	} );
 } )();

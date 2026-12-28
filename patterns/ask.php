@@ -10,7 +10,7 @@
 <!-- /wp:group -->
 <!-- wp:group {"className":"hsl-idea-form","layout":{"type":"default"}} -->
 <div class="wp-block-group hsl-idea-form"><!-- wp:shortcode -->
-[tm_form button="Send my idea" phone="no"]
+[tm_form button="Send my idea" phone="no" ask="Your idea"]
 <!-- /wp:shortcode --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
