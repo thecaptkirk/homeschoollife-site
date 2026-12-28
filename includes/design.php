@@ -17,6 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function tmc_assets() {
 	wp_enqueue_style( 'tmc-fonts', TMC_URL . 'assets/fonts.css', array(), TMC_VERSION );
 	wp_enqueue_style( 'tmc-site', TMC_URL . 'assets/site.css', array(), TMC_VERSION );
+	wp_enqueue_style( 'tmc-look', TMC_URL . 'assets/look.css', array( 'tmc-site' ), TMC_VERSION );
 	wp_enqueue_script( 'tmc-site', TMC_URL . 'assets/site.js', array(), TMC_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 }
 add_action( 'wp_enqueue_scripts', 'tmc_assets', 20 );
@@ -28,6 +29,7 @@ function tmc_editor_assets() {
 	if ( is_admin() ) {
 		wp_enqueue_style( 'tmc-fonts', TMC_URL . 'assets/fonts.css', array(), TMC_VERSION );
 		wp_enqueue_style( 'tmc-site', TMC_URL . 'assets/site.css', array(), TMC_VERSION );
+		wp_enqueue_style( 'tmc-look', TMC_URL . 'assets/look.css', array( 'tmc-site' ), TMC_VERSION );
 	}
 }
 add_action( 'enqueue_block_assets', 'tmc_editor_assets' );
@@ -39,9 +41,9 @@ add_action( 'enqueue_block_assets', 'tmc_editor_assets' );
  */
 function tmc_patterns() {
 	return array(
-		'hero'        => array( 'title' => 'Hero with house photo' ),
+		'hero'        => array( 'title' => 'Homepage: top' ),
 		'skills'      => array( 'title' => 'Skills to teach' ),
-		'recipe'      => array( 'title' => 'Recipe card with photo' ),
+		'recipe'      => array( 'title' => 'Tonight’s lesson' ),
 		'planner'     => array( 'title' => 'Family planner, for the homepage' ),
 		'planner-hero' => array( 'title' => 'Family planner: top' ),
 		'planner-tour' => array( 'title' => 'Family planner: every spotlight' ),

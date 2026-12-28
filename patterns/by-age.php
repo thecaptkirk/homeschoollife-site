@@ -1,7 +1,7 @@
 <?php defined( 'ABSPATH' ) || exit; ?>
-<!-- wp:group {"align":"full","className":"tmc-section hsl-days","layout":{"type":"constrained","contentSize":"1160px"}} -->
-<div id="ages" class="wp-block-group alignfull tmc-section hsl-days"><!-- wp:heading -->
-<h2 class="wp-block-heading">What can they learn by now?</h2>
+<!-- wp:group {"align":"full","className":"tmc-section hsl-plan-more hsl-ages","layout":{"type":"default"}} -->
+<div id="ages" class="wp-block-group alignfull tmc-section hsl-plan-more hsl-ages"><!-- wp:heading -->
+<h2 class="wp-block-heading">What Can They Learn by Now?</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"tmc-lead"} -->
 <p class="tmc-lead">Every child gets there at a different speed. Use this as a place to start, not a test.</p>
@@ -28,7 +28,7 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>People</strong> Say hello, please, and thank you to a grown-up</li>
+<li><strong>People</strong> Say hello, please, and thank you to an adult</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 </div>

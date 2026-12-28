@@ -1,8 +1,12 @@
 <?php defined( 'ABSPATH' ) || exit; ?>
-<!-- wp:group {"align":"full","className":"tmc-section hsl-prints","layout":{"type":"constrained","contentSize":"1160px"}} -->
-<div class="wp-block-group alignfull tmc-section hsl-prints" id="printables"><!-- wp:heading -->
-<h2 class="wp-block-heading">Print it, stick it on the fridge</h2>
+<!-- wp:group {"align":"full","className":"tmc-section hsl-photo hsl-sheets is-style-hsl-desk","layout":{"type":"default"}} -->
+<div class="wp-block-group alignfull tmc-section hsl-photo hsl-sheets is-style-hsl-desk" id="printables"><!-- wp:heading -->
+<h2 class="wp-block-heading">Print It, Stick It on the Fridge</h2>
 <!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"tmc-lead"} -->
+<p class="tmc-lead">Free pages for your week. Pick one, print it, and hang it up.</p>
+<!-- /wp:paragraph -->
 
 <!-- wp:group {"className":"hsl-print-grid","layout":{"type":"default"}} -->
 <div class="wp-block-group hsl-print-grid"><!-- wp:group {"className":"hsl-print","layout":{"type":"default"}} -->
@@ -11,7 +15,7 @@
 <!-- /wp:image -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Chore chart</h3>
+<h3 class="wp-block-heading">Chore Chart</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
@@ -19,7 +23,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"hsl-get"} -->
-<p class="hsl-get"><a href="<?php echo esc_url( TMC_URL ); ?>assets/printables/chore-chart.pdf">Download the chore chart</a></p>
+<p class="hsl-get"><a href="<?php echo esc_url( TMC_URL ); ?>assets/printables/chore-chart.pdf">Get the Chore Chart</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -29,7 +33,7 @@
 <!-- /wp:image -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Allowance tracker</h3>
+<h3 class="wp-block-heading">Allowance Tracker</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
@@ -37,7 +41,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"hsl-get"} -->
-<p class="hsl-get"><a href="<?php echo esc_url( TMC_URL ); ?>assets/printables/allowance-tracker.pdf">Download the allowance tracker</a></p>
+<p class="hsl-get"><a href="<?php echo esc_url( TMC_URL ); ?>assets/printables/allowance-tracker.pdf">Get the Tracker</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -47,7 +51,7 @@
 <!-- /wp:image -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Life skills checklist</h3>
+<h3 class="wp-block-heading">Life Skills Checklist</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
@@ -55,7 +59,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"hsl-get"} -->
-<p class="hsl-get"><a href="<?php echo esc_url( TMC_URL ); ?>assets/printables/life-skills-checklist.pdf">Download the life skills checklist</a></p>
+<p class="hsl-get"><a href="<?php echo esc_url( TMC_URL ); ?>assets/printables/life-skills-checklist.pdf">Get the Checklist</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>

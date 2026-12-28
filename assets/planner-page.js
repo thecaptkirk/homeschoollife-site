@@ -78,10 +78,11 @@
 
 	// The cards after it rise in as they come up.
 	if ( ! calm.matches && 'IntersectionObserver' in window ) {
-		const seen = new IntersectionObserver( ( l ) => l.forEach( ( e ) => { if ( e.isIntersecting ) { e.target.classList.add( 'is-up' ); seen.unobserve( e.target ); } } ), { rootMargin: '0px 0px -8%' } );
-		document.querySelectorAll( '.hsl-plan-more > h2, .hsl-plan-more .hsl-card, .hsl-tips li' ).forEach( ( el ) => {
+		const seen = new IntersectionObserver( ( l ) => l.forEach( ( e ) => { if ( e.isIntersecting ) { e.target.classList.add( 'is-up' ); seen.unobserve( e.target ); setTimeout( () => e.target.classList.remove( 'can-rise', 'is-up' ), 1200 ); } } ), { rootMargin: '0px 0px -8%' } );
+		document.querySelectorAll( '.hsl-plan-more > h2, .hsl-plan-more .hsl-card, .hsl-tips li, .hsl-tile, .hsl-ages .hsl-day-set, .hsl-lesson-card, .hsl-tonight-copy, .hsl-home-plan > *, .hsl-list-body .wp-block-post, .hsl-four .wp-block-post, .hsl-more .wp-block-post, .hsl-print, .hsl-join > *, .hsl-idea > *' ).forEach( ( el ) => {
+			if ( el.getBoundingClientRect().top < innerHeight * .9 ) return; // Already on the screen: leave it.
 			el.classList.add( 'can-rise' );
-			el.style.setProperty( '--wait', ( el.matches( '.hsl-card, li' ) ? [ ...el.parentNode.children ].indexOf( el ) % 4 * 80 : 0 ) + 'ms' );
+			el.style.setProperty( '--wait', ( el.matches( '.hsl-card, li, .hsl-tile, .hsl-print' ) ? [ ...el.parentNode.children ].indexOf( el ) % 4 * 80 : 0 ) + 'ms' );
 			seen.observe( el );
 		} );
 	}

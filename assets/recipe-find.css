@@ -1,13 +1,14 @@
-/* Finding recipes. Plain for now: the design comes later. */
-.hsl-finder { margin: 22px 0 34px; font-size: 17px; }
+/* Finding recipes: a white card that sits over the bottom of the photo. */
+.hsl-list > .tmc-section.hsl-list-body { padding-top: 0; }
+.tmc-section > .hsl-finder { position: relative; box-sizing: border-box; margin: -46px 0 26px; padding: 20px 24px 14px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px #12415f1f, 0 10px 30px #0b22332e; font-size: 17px; }
 .hsl-groups { display: flex; flex-wrap: wrap; gap: 8px; }
-.hsl-groups a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border: 2px solid var(--tmc-line); border-radius: 22px; font-weight: 600; color: var(--tmc-brand); text-decoration: none; transition: background var(--hsl-ease), color var(--hsl-ease); }
-.hsl-groups a:hover { background: #e6f1f2; }
-.hsl-groups [aria-current] { background: var(--tmc-brand); border-color: var(--tmc-brand); color: #fff; }
+.hsl-groups a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 9px; box-shadow: inset 0 0 0 1px #12415f33; font-weight: 600; color: var(--tmc-brand); text-decoration: none; transition: background var(--hsl-ease), color var(--hsl-ease); }
+.hsl-groups a:not([aria-current]):hover { background: #e6f1f2; }
+.hsl-groups [aria-current] { background: var(--tmc-brand); box-shadow: none; color: #fff; }
 .hsl-filters { display: grid; grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)) auto; gap: 14px; align-items: end; margin-top: 18px; }
 .hsl-filters label { font-weight: 600; font-size: 16px; }
-.hsl-filters :is(input, select) { display: block; box-sizing: border-box; width: 100%; height: 48px; margin-top: 4px; padding: 0 12px; border: 2px solid var(--tmc-line); border-radius: 8px; background: #fff; font: 400 17px "Albert Sans", sans-serif; color: var(--tmc-ink); }
-.hsl-filters button { height: 48px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--tmc-brand); color: #fff; font: 600 17px "Albert Sans", sans-serif; cursor: pointer; }
+.hsl-filters :is(input, select) { display: block; box-sizing: border-box; width: 100%; height: 48px; margin-top: 4px; padding: 0 12px; border: 1px solid #8fa3ad; border-radius: 9px; background: #fff; font: 400 17px "Albert Sans", sans-serif; color: var(--tmc-ink); }
+.hsl-filters button { height: 48px; padding: 0 20px; border: 0; border-radius: 9px; background: var(--tmc-brand); color: #fff; font: 600 17px "Albert Sans", sans-serif; cursor: pointer; }
 .hsl-finder :is(a, input, select, button):focus-visible { outline: 3px solid var(--hsl-pencil); outline-offset: 2px; }
 .hsl-finder.is-live .hsl-filters { grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)); }
 .hsl-finder.is-live button { display: none; }
@@ -21,6 +22,11 @@
 .hsl-count a { color: var(--hsl-teal); font-weight: 600; margin-left: 8px; }
 .hsl-found { transition: opacity var(--hsl-ease); }
 .hsl-found.is-busy { opacity: .5; }
+@media (max-width: 760px) {
+	.tmc-section > .hsl-finder { padding: 16px 16px 10px; }
+	.hsl-groups { flex-wrap: nowrap; margin-inline: -16px; padding-inline: 16px; overflow-x: auto; scrollbar-width: none; }
+	.hsl-groups a { flex: none; }
+}
 @media (max-width: 900px) {
 	.hsl-filters, .hsl-finder.is-live .hsl-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.hsl-find-box, .hsl-filters button { grid-column: 1 / -1; }

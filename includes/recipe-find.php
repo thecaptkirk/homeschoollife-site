@@ -19,7 +19,7 @@ const TMC_FIND = 'hsl_find';
 // Tools that give off heat. "No cooking" is a recipe with none of them and no cooking time.
 const TMC_HEAT = array( 70001, 70002, 70003, 70004, 70037, 70044, 70045 );
 
-const TMC_GROUP_TITLES = array( 'breakfast' => 'Breakfast recipes', 'lunch' => 'Lunch recipes', 'dinner' => 'Dinner recipes', 'sides' => 'Side dishes', 'snacks' => 'Snacks', 'baking' => 'Baking', 'desserts' => 'Desserts' );
+const TMC_GROUP_TITLES = array( 'breakfast' => 'Breakfast Recipes', 'lunch' => 'Lunch Recipes', 'dinner' => 'Dinner Recipes', 'sides' => 'Side Dishes', 'snacks' => 'Snacks', 'baking' => 'Baking', 'desserts' => 'Desserts' );
 
 add_action( 'init', function () {
 	register_taxonomy( TMC_FIND, 'post', array( 'public' => false, 'show_ui' => false, 'show_in_rest' => false, 'query_var' => false, 'rewrite' => false, 'hierarchical' => false ) );

@@ -46,7 +46,7 @@ function tmc_time( $n ) {
 
 /** What is not in the ingredients. The note always comes with them. */
 function tmc_recipe_labels( $ids ) {
-	return $ids ? '<div class="rp-tools rp-labels"><h2>Not in the ingredients</h2><ul>' . implode( '', array_map( fn( $id ) => '<li>' . esc_html( TMC_LABELS[ $id ] ) . '</li>', $ids ) ) . '</ul><p class="rp-guess">' . esc_html( TMC_LABEL_NOTE ) . '</p></div>' : '';
+	return $ids ? '<div class="rp-tools rp-labels"><h2>Not in the Ingredients</h2><ul>' . implode( '', array_map( fn( $id ) => '<li>' . esc_html( TMC_LABELS[ $id ] ) . '</li>', $ids ) ) . '</ul><p class="rp-guess">' . esc_html( TMC_LABEL_NOTE ) . '</p></div>' : '';
 }
 
 /** What it costs a serving, to the nearest 50 cents, so it reads as the guess it is. */
@@ -118,7 +118,7 @@ function tmc_draw_recipe( $content ) {
 		'Cost'     => tmc_recipe_cost( $r ),
 	) );
 	$path = implode( ' <span aria-hidden="true">/</span> ', array_map( fn( $p ) => '<a href="' . esc_url( $p[1] ) . '">' . esc_html( $p[0] ) . '</a>', tmc_recipe_path( $post->ID ) ) );
-	$h    = '<div class="hsl-recipe hsl-rp is-' . tmc_recipe_look() . '"><div class="rp-hero' . ( $photo ? '' : ' no-photo' ) . '">'
+	$h    = '<div class="hsl-recipe hsl-rp is-' . tmc_recipe_look() . '"><div class="rp-hero' . ( $photo ? '' : ' no-photo' ) . '">' . tmc_own_photo( $post->ID )
 		. ( $photo ? '<figure>' . $photo . '</figure>' : '' )
 		. '<div><nav class="rp-path" aria-label="Where this is">' . $path . '</nav><h1>' . esc_html( get_the_title( $post ) ) . '</h1>' . ( $sum ? '<p class="rp-sum">' . esc_html( $sum ) . '</p>' : '' ) . ( ! empty( $r['by'] ) ? '<p class="rp-by">By ' . esc_html( $r['by'] ) . '</p>' : '' ) . '<dl class="rp-facts">';
 	$stars = apply_filters( 'tmc_recipe_stars', null, $post->ID ); // Average and how many, from the family planner. Real ones only.
@@ -131,21 +131,21 @@ function tmc_draw_recipe( $content ) {
 	$h .= '</dl>' . ( isset( $facts['Cost'] ) ? '<p class="rp-guess">The cost is just an idea, from ' . esc_html( wp_date( 'F Y', strtotime( $r['cost_on'] . '-15' ) ) ) . '. Prices can vary a lot.</p>' : '' ) . '<div class="rp-acts"><button type="button" class="hsl-print-btn">Print</button><button type="button" class="hsl-print-btn rp-share" hidden>Share</button><button type="button" class="hsl-print-btn rp-awake" aria-pressed="false" hidden>Keep screen on</button><span class="rp-said" role="status"></span></div><div class="rp-plan" data-recipe="' . $post->ID . '" data-meal="' . esc_attr( TMC_MEALS[ $r['meal'] ] ?? '' ) . '" hidden></div></div></div>';
 
 	$base = $r['serves'] ? $r['serves'] : $r['makes'];
-	$h   .= '<div class="rp-cook"><section class="rp-need"><div class="hsl-need-top"><h2>What you need</h2>' . ( $base ? sprintf(
+	$h   .= '<div class="rp-cook"><section class="rp-need"><div class="hsl-need-top"><h2>What You Need</h2>' . ( $base ? sprintf(
 		'<div class="hsl-serves" data-base="%1$d" data-step="%2$d"><span>%3$s</span> <span class="hsl-stepper"><button type="button" data-by="-1" aria-label="Make less" hidden>&minus;</button><output aria-live="polite">%1$d</output><button type="button" data-by="1" aria-label="Make more" hidden>+</button></span></div>',
 		$base,
 		$r['serves'] ? 1 : max( 1, (int) round( $base / 4 ) ),
 		$r['serves'] ? 'Serves' : 'Makes'
 	) : '' ) . '</div>' . tmc_recipe_foods( $r['ingredients'] ) . tmc_recipe_tools( $r['tools'] ) . tmc_recipe_labels( $r['labels'] ?? array() ) . '</section>';
 
-	$h .= '<section><h2>How to make it</h2><ol class="rp-steps">';
+	$h .= '<section><h2>How to Make It</h2><ol class="rp-steps">';
 	foreach ( $r['method'] as $n => $s ) {
 		$h .= '<li id="step-' . ( $n + 1 ) . '"><label><input type="checkbox"><span>' . ( '' !== $s['name'] ? '<strong>' . esc_html( $s['name'] ) . '</strong> ' : '' ) . esc_html( $s['text'] ) . ( $s['adult'] ? ' <em>Adult step</em>' : '' ) . '</span></label></li>';
 	}
 	$h   .= '</ol>';
 	$good = array_filter( array( 'Make ahead' => $r['ahead'], 'Storing' => $r['keep'], 'Swaps' => $r['swap'] ) );
 	if ( $good ) {
-		$h .= '<h2 class="rp-good-top">Good to know</h2><dl class="rp-good">';
+		$h .= '<h2 class="rp-good-top">Good to Know</h2><dl class="rp-good">';
 		foreach ( $good as $name => $say ) {
 			$h .= "<dt>$name</dt><dd>" . esc_html( $say ) . '</dd>';
 		}
@@ -155,7 +155,7 @@ function tmc_draw_recipe( $content ) {
 
 	$jobs = array_filter( $r['jobs'], fn( $j ) => '' !== $j['job'] );
 	if ( $jobs || $r['skills'] ) {
-		$h .= '<section class="rp-kids"><div class="rp-kids-top"><h2>Jobs for the children</h2><label class="rp-switch" hidden>Show children’s jobs<input type="checkbox" role="switch" checked></label></div><div class="rp-fold"><div>';
+		$h .= '<section class="rp-kids"><div class="rp-kids-top"><h2>Jobs for the Children</h2><label class="rp-switch" hidden>Show children’s jobs<input type="checkbox" role="switch" checked></label></div><div class="rp-fold"><div>';
 		if ( $jobs ) {
 			$h .= '<div class="rp-ages">';
 			foreach ( $jobs as $n => $j ) {
@@ -170,7 +170,7 @@ function tmc_draw_recipe( $content ) {
 	}
 	if ( $r['fact'] ) {
 		$bulb = 'soft' === tmc_recipe_look() ? '' : '<svg viewBox="0 0 24 24" fill="none" stroke="#8a5a00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4.9 1.1.9 1.8V16h5.2v-.3c0-.7.3-1.4.9-1.8A6 6 0 0 0 12 3z"/></svg>';
-		$h   .= '<section class="rp-fact">' . $bulb . '<div><h2>Fun fact</h2><p>' . esc_html( $r['fact'] ) . '</p></div></section>';
+		$h   .= '<section class="rp-fact">' . $bulb . '<div><h2>Fun Fact</h2><p>' . esc_html( $r['fact'] ) . '</p></div></section>';
 	}
 	return tmc_raw( $h . tmc_credit_html( get_post_thumbnail_id( $post ) ) . '</div>' ) . $content;
 }
