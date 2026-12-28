@@ -84,14 +84,14 @@ function tmc_planner_fresh( $html ) {
 add_filter( 'render_block_core/image', 'tmc_planner_fresh' );
 
 /**
- * The scrolling, only on a page that has spotlights.
+ * The scrolling, only on a page that has spotlights. On the tips pages, just the cards that rise.
  *
  * @param string $html  The block.
  * @param array  $block Its details.
  * @return string
  */
 function tmc_planner_script( $html, $block ) {
-	if ( str_contains( $block['attrs']['className'] ?? '', 'hsl-show' ) ) {
+	if ( preg_match( '/hsl-show|hsl-tip-top/', $block['attrs']['className'] ?? '' ) ) {
 		wp_enqueue_script( 'tmc-planner-page', TMC_URL . 'assets/planner-page.js', array(), TMC_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
 	return $html;

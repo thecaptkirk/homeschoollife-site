@@ -16,10 +16,14 @@ const TMC_KEEP_MESSAGES = 12; // Months. The privacy policy says this number.
  * Delete old form messages, once a day, after the page is sent.
  */
 function tmc_old_messages() {
-	if ( ! defined( 'TMST_MSG_TYPE' ) || (int) get_option( 'tmc_swept' ) > time() - DAY_IN_SECONDS ) {
+	if ( (int) get_option( 'tmc_swept' ) > time() - DAY_IN_SECONDS ) {
 		return;
 	}
 	update_option( 'tmc_swept', time(), true );
+	do_action( 'tmc_sweep' ); // Comments we never approved, in talk.php.
+	if ( ! defined( 'TMST_MSG_TYPE' ) ) {
+		return;
+	}
 	$old = get_posts(
 		array(
 			'post_type'        => TMST_MSG_TYPE,

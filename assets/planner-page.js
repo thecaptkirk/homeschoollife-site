@@ -79,9 +79,9 @@
 	// The cards after it rise in as they come up.
 	if ( ! calm.matches && 'IntersectionObserver' in window ) {
 		const seen = new IntersectionObserver( ( l ) => l.forEach( ( e ) => { if ( e.isIntersecting ) { e.target.classList.add( 'is-up' ); seen.unobserve( e.target ); } } ), { rootMargin: '0px 0px -8%' } );
-		document.querySelectorAll( '.hsl-plan-more > h2, .hsl-plan-more .hsl-card' ).forEach( ( el ) => {
+		document.querySelectorAll( '.hsl-plan-more > h2, .hsl-plan-more .hsl-card, .hsl-tips li' ).forEach( ( el ) => {
 			el.classList.add( 'can-rise' );
-			el.style.setProperty( '--wait', ( el.matches( '.hsl-card' ) ? [ ...el.parentNode.children ].indexOf( el ) % 4 * 80 : 0 ) + 'ms' );
+			el.style.setProperty( '--wait', ( el.matches( '.hsl-card, li' ) ? [ ...el.parentNode.children ].indexOf( el ) % 4 * 80 : 0 ) + 'ms' );
 			seen.observe( el );
 		} );
 	}

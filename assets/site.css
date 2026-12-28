@@ -650,3 +650,50 @@ body { font-family: "Albert Sans", sans-serif; font-size: 18px; line-height: 1.6
 @media (min-width: 761px) and (max-width: 1240px) {
 	.hsl-plan-top { padding-inline: 8vw; }
 }
+
+/* Planner tips: /tips/ and its guides (tips.php), and the comments under them (talk.php). */
+.hsl-paid-tag { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px 5px 8px; border-radius: 7px; background: #fff; box-shadow: 0 0 0 1px #12415f29; color: var(--tmc-ink); font: 700 15px/1 "Albert Sans", sans-serif; letter-spacing: 0; vertical-align: middle; white-space: nowrap; }
+.hsl-paid-tag i { font-style: normal; font-size: 17px; color: #d99a00; }
+.hsl-tip-top .hsl-fine { margin: 16px 0 0; color: #e8f1f3; }
+.hsl-tip-top.is-hub { padding-bottom: clamp(40px, 4.5vw, 72px); }
+.hsl-tip-top .tmc-lead { text-wrap: balance; }
+.hsl-tip-top.is-hub .tmc-lead { margin-bottom: 0; }
+.hsl-tips > * { max-width: 1160px; margin-inline: auto !important; }
+.hsl-tips ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+.hsl-tips h2 + ul { margin-top: 30px; }
+.hsl-tips a { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px #12415f1f, 0 1px 3px #12415f1a; color: var(--tmc-ink); text-decoration: none; transition: box-shadow 400ms ease, transform 400ms cubic-bezier(.2, .7, .2, 1); }
+.hsl-tips a:hover { box-shadow: 0 0 0 1px #12415f33, 0 8px 20px #12415f24; transform: translateY(-3px); }
+.hsl-tip-pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; padding: 18px 18px 0; background: linear-gradient(#0b22334d, #0b22334d), var(--bg) 50% var(--at, 50%) / cover; }
+.hsl-tip-pic img { display: block; width: 100%; height: auto; border-radius: 7px 7px 0 0; box-shadow: 0 4px 14px #0006; transition: transform 600ms cubic-bezier(.2, .7, .2, 1); }
+.hsl-tips a:hover .hsl-tip-pic img { transform: translateY(-6px); }
+.hsl-tip-say { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 18px 20px 20px; line-height: 1.45; }
+.hsl-tip-name { font: 400 22px/1.2 "Young Serif", Georgia, serif; color: var(--tmc-brand); }
+.hsl-tip-say > :last-child { flex: 1 0 100%; }
+.hsl-talk-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 32px clamp(32px, 5vw, 80px); max-width: 1160px; margin-inline: auto; align-items: start; }
+.hsl-talk + .hsl-tips { padding-top: 0; }
+.hsl-talk-say p { margin: 14px 0 0; }
+.hsl-talk form p { margin: 0 0 16px; }
+.hsl-talk label { display: block; margin-bottom: 6px; font-weight: 600; }
+.hsl-talk :is(input:not([type=checkbox]), textarea) { display: block; box-sizing: border-box; width: 100%; padding: 12px 14px; border: 1px solid #8fa3ad; border-radius: 9px; background: #fff; color: var(--tmc-ink); font: 400 18px/1.45 "Albert Sans", sans-serif; }
+.hsl-talk textarea { resize: vertical; }
+.hsl-talk :is(input, textarea):focus-visible { outline: 3px solid var(--hsl-pencil); outline-offset: 1px; }
+.hsl-talk small { display: block; margin-top: 6px; font-size: 15px; color: #4c606d; }
+.hsl-talk .hsl-talk-tick { display: flex; gap: 10px; align-items: flex-start; margin: 0; font-weight: 400; font-size: 16px; }
+.hsl-talk-tick input { flex: none; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--tmc-brand); }
+.hsl-talk-hp { position: absolute; left: -9999px; }
+.hsl-talk-err { color: #a32616; font-weight: 600; }
+.hsl-talk .hsl-talk-err:empty { display: none; }
+.hsl-talk-thanks { margin: 0; padding: 22px; border-radius: 12px; background: #e5f4f5; box-sizing: border-box; outline: 0; }
+.hsl-said { grid-column: 1 / -1; display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.hsl-said li { padding: 20px 22px; border-radius: 12px; box-shadow: 0 0 0 1px #12415f1f, 0 1px 3px #12415f1a; }
+.hsl-said p { margin: 6px 0 0; overflow-wrap: anywhere; }
+.hsl-said .hsl-said-by { margin: 0; }
+.hsl-said time { margin-left: 8px; font-size: 15px; color: #4c606d; }
+.hsl-said-back { margin-top: 14px; padding: 14px 16px; border-radius: 9px; background: #e5f4f5; }
+@media (max-width: 1000px) { .hsl-tips ul { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) {
+	.hsl-tips ul, .hsl-talk-in { grid-template-columns: minmax(0, 1fr); }
+	.hsl-tips ul { gap: 14px; }
+	.hsl-talk-in { gap: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .hsl-tips a, .hsl-tip-pic img { transition: none; } }

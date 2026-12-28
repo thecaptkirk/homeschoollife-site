@@ -48,3 +48,12 @@ if ( is_readable( '/tmp/policy-blocks/blocks.html' ) ) {
 	update_post_meta( $pp, '_wp_page_template', 'full-page' );
 	update_option( 'wp_page_for_privacy_policy', $pp );
 }
+
+// Planner tips, as they are made on the live site.
+$tips = $make( 'Get the Most Out of It', array( 'tips' ) );
+wp_update_post( array( 'ID' => $tips, 'post_name' => 'tips', 'post_excerpt' => 'A short guide for each part of the Homeschool Life family planner.' ) );
+$n = 0;
+foreach ( tmc_tips() as $slug => $t ) {
+	$id = $make( $t[0], array( 'tips-' . $slug ) );
+	wp_update_post( wp_slash( array( 'ID' => $id, 'post_name' => $slug, 'post_parent' => $tips, 'menu_order' => ++$n, 'post_excerpt' => $t[4] ) ) );
+}
