@@ -330,6 +330,7 @@ span.d-fly { padding: .1em .4em; background: #f2b134; font-size: 1.5em; font-wei
 @keyframes d-float { from { transform: translateY(-9px) rotate(-.7deg); } to { transform: translateY(9px) rotate(.7deg); } }
 
 /* A narrow screen: one thing at a time. The second card slides up over the first. */
+@container demo (min-width: 561px) and (max-width: 860px) { .d-grid .d-e { padding-inline: .15em; font-size: .78em; letter-spacing: -.01em; } }
 @container demo (max-width: 560px) {
 	.hsl-demo-stage { height: 35em; font-size: clamp(13px, 4.1cqw, 22px); }
 	.d-app { padding: 1em; }
