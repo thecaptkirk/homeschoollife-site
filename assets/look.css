@@ -302,3 +302,5 @@ html { overflow-x: clip; }
 @media (max-width: 1100px) { .hsl-home-plan .wp-block-buttons { justify-content: center; } }
 .hsl-lost .hsl-door-row { padding-bottom: 96px !important; }
 body:has(.hsl-lost) .wp-site-blocks { background: var(--hsl-pale); }
+/* Until the age buttons are ready, show one age. Then the page doesn't jump, and a link lands where it should. */
+@media (scripting: enabled) { .hsl-ages .hsl-day-set > .hsl-day:not(:first-child) { display: none; } }
