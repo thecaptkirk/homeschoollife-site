@@ -19,9 +19,8 @@ foreach ( array( 1450, 850, 240, 300, 1000, 1360 ) as $i => $v ) {
 }
 return array(
 	'says'  => 'A demo of the budget. Someone plans $5,200 until nothing is left over, adds a grocery trip, and gets a reminder about a bill.',
-	'around' => array( array( 'Not tied to your bank', 'It only keeps track' ), array( 'Quick buttons', 'For what you buy most' ), array( 'Bills', 'They’re on the calendar too' ) ),
 	'steps' => array(
-		'Give Every Dollar a Job' => array( array( 700, 'wait' ), $cam( 'bud', 1.2, 700 ), $plan, array( 0, 'burst', 'left' ), array( 1100, 'wait' ), $cam( '', 1, 900 ) ),
+		'Give Every Dollar a Job' => array( array( 700, 'wait' ), $cam( 'bud', 1.2, 700 ), $plan, array( 1100, 'wait' ), $cam( '', 1, 900 ) ),
 		'Add What You Spend'      => array( array( 0, 'text', 'top', 'Left to spend on groceries' ), array( 0, 'text', 'left', '$850' ), $show( 'p-quick' ), $cam( 'p-quick', 1.28, 700 ), array( 250, 'count', 'amt', '64.20' ), $tap( 'q1', 0 ), array( 250, 'on', 'q1' ), $tap( 'add' ), array( 0, 'off', 'side' ), $cam( '', 1, 0 ), array( 0, 'fly', 'amt', 'c2v' ), array( 0, 'add', 'c2', 'is-hot' ), array( 0, 'count', 'c2v', '785.80' ), array( 700, 'count', 'left', '785.80' ), array( 1100, 'cut', 'c2', 'is-hot' ) ),
 		'Remember the Bills'      => array( array( 0, 'on', 'b1' ), $show( 'p-bills' ), array( 2300, 'toast', '', array( 'Electric is due tomorrow', 'Bills' ) ), array( 0, 'toast', '', '' ), $cam( 'p-bills', 1.25, 700 ), $tap( 'b2', 0 ), array( 900, 'on', 'b2' ), $cam( '', 1, 1500 ) ),
 	),

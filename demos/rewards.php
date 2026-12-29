@@ -10,7 +10,6 @@ echo $app( 'woods', 'Hi, Ava!', '<span data-d="to-go">2</span> to go', // phpcs:
 );
 return array(
 	'says'  => 'A demo of jobs and rewards. Ava checks off piano practice, an adult says yes, the points go up, and Ava trades them for an ice cream trip.',
-	'around' => array( array( 'You pick the prizes', 'Big ones and small ones' ), array( 'Bonus points', 'For being kind' ), array( 'An adult code', 'Keeps them on their screen' ) ),
 	'steps' => array(
 		'Finish a Job'       => array( array( 0, 'on', 'j0' ), array( 0, 'text', 'j0s', 'Done!' ), array( 700, 'wait' ), $cam( 'child', 1.22, 700 ), $tap( 'j1', 0 ), array( 0, 'on', 'j1' ), array( 0, 'text', 'j1s', 'Waiting for an adult' ), array( 900, 'text', 'to-go', '1' ), $cam( '', 1, 1300 ) ),
 		'An Adult Says Yes'  => array( array( 0, 'text', 'wait-n', '1' ), array( 0, 'add', 'p-wait', 'has' ), $show( 'p-wait' ), $cam( 'p-wait', 1.25, 900 ), $tap( 'yes' ), array( 0, 'off', 'side' ), $cam( '', 1, 0 ), array( 0, 'fly', 'ok-star', 'star' ), array( 0, 'burst', 'star' ), array( 0, 'text', 'j1s', 'Done!' ), array( 0, 'text', 'wait-n', '0' ), array( 0, 'cut', 'p-wait', 'has' ), array( 0, 'css', 'bar', '--w:100%' ), array( 1700, 'count', 'pts', '100' ) ),

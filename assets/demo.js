@@ -36,6 +36,7 @@
 			const a = el.getBoundingClientRect(), b = screen.getBoundingClientRect(), z = b.width / screen.offsetWidth || 1;
 			return { x: ( a.left - b.left + a.width / 2 ) / z, y: ( a.top - b.top + a.height / 2 ) / z, w: a.width / z, h: a.height / z };
 		};
+		let rest = 0;
 		const move = ( x, y ) => { dot.style.setProperty( '--dx', x + 'px' ); dot.style.setProperty( '--dy', y + 'px' ); };
 		const point = ( el, off = 0 ) => {
 			const p = at_( el.querySelector( '.d-ck, .d-plus, .d-add' ) || el );
@@ -56,14 +57,12 @@
 				if ( fast ) {
 					return;
 				}
-				const W = stage.clientWidth, H = stage.clientHeight, near = W < 560 ? 1 + ( z - 1 ) * .14 : z;
-				stage.style.setProperty( '--turn', 0 );
+				const W = stage.clientWidth, H = stage.clientHeight, near = W < 560 ? 1 : 1 + ( z - 1 ) * .5; // A gentle lean in. None on phones.
 				if ( ! e || near === 1 ) {
 					screen.style.transform = '';
 					return;
 				}
-				const p = at_( e ), side = p.x / W - .5, hold_ = ( c, n ) => Math.min( 0, Math.max( n - n * near, n / 2 - c * near ) );
-				W > 560 && stage.style.setProperty( '--turn', Math.max( -1, Math.min( 1, side * 3 ) ).toFixed( 2 ) );
+				const p = at_( e ), hold_ = ( c, n ) => Math.min( 0, Math.max( n - n * near, n / 2 - c * near ) );
 				screen.style.transform = `translate(${ hold_( p.x, W ) }px, ${ hold_( p.y, H ) }px) scale(${ near })`;
 			},
 			/* A copy of one thing flies to another, in a curve. */
@@ -123,6 +122,7 @@
 				if ( fast ) {
 					return;
 				}
+				clearTimeout( rest );
 				dot.classList.add( 'on' );
 				point( e );
 				await wait( 430, me );
@@ -132,7 +132,8 @@
 				await wait( 170, me );
 				dot.classList.remove( 'hit' );
 				e.classList.remove( 'd-hov' );
-				point( e, screen.offsetWidth < 560 ? 26 : 38 ); // It slides aside, so you can see what it did.
+				point( e, screen.offsetWidth < 560 ? 26 : 38 ); // It slides aside, so you can see what it did, then fades until the next tap.
+				rest = setTimeout( () => dot.classList.remove( 'on' ), 520 );
 			},
 			async type( [ e ], v, me ) {
 				dot.classList.remove( 'on' );
@@ -143,11 +144,6 @@
 				const was = parseFloat( e.textContent.replace( /[^0-9.]/g, '' ) ) || 0, sign = e.textContent.trim()[ 0 ] === '$' ? '$' : '', places = String( v ).split( '.' )[ 1 ]?.length || 0;
 				const show = ( n ) => ( e.textContent = sign + n.toLocaleString( 'en-US', { minimumFractionDigits: places, maximumFractionDigits: places } ) );
 				await wait( 700, me, ( p ) => show( was + ( v - was ) * ( 1 - ( 1 - p ) ** 3 ) ) );
-				if ( ! fast ) {
-					e.classList.remove( 'd-tada' );
-					e.offsetWidth; // eslint-disable-line no-unused-expressions
-					e.classList.add( 'd-tada' );
-				}
 				show( +v );
 			},
 		};
@@ -180,11 +176,6 @@
 					}
 					at = k;
 					tabs.forEach( ( b, i ) => { i === k ? b.setAttribute( 'aria-current', 'step' ) : b.removeAttribute( 'aria-current' ); b.style.setProperty( '--p', 0 ); } );
-					if ( ! fast ) {
-						stage.classList.remove( 'is-sheen' );
-						stage.offsetWidth; // eslint-disable-line no-unused-expressions
-						stage.classList.add( 'is-sheen' );
-					}
 					await part( k, me, tabs[ k ] );
 					if ( calm.matches ) {
 						return;
@@ -196,18 +187,6 @@
 				}
 			}
 		}
-		/* The little cards around it lean with the mouse. */
-		const top = box.closest( '.hsl-feature-top' );
-		if ( top && matchMedia( '(hover: hover) and (min-width: 1380px)' ).matches ) {
-			let ask = 0;
-			top.addEventListener( 'pointermove', ( e ) => {
-				ask ||= requestAnimationFrame( () => {
-					ask = 0;
-					box.style.setProperty( '--mx', ( e.clientX / innerWidth - .5 ).toFixed( 3 ) );
-					box.style.setProperty( '--my', ( e.clientY / innerHeight - .5 ).toFixed( 3 ) );
-				} );
-			}, { passive: true } );
-		}
 		const hold = ( v ) => { held = v; box.classList.toggle( 'is-held', v ); stop?.setAttribute( 'aria-label', v ? 'Play the demo' : 'Pause the demo' ); };
 		tabs.forEach( ( b, i ) => b.addEventListener( 'click', () => { hold( false ); play( i ); } ) );
 		stop?.addEventListener( 'click', () => hold( ! held ) );
@@ -215,6 +194,6 @@
 			stop.hidden = calm.matches;
 		}
 		calm.addEventListener( 'change', () => { if ( stop ) { stop.hidden = calm.matches; } play( at ); } );
-		new IntersectionObserver( ( [ e ] ) => { const first = ! run; seen = e.isIntersecting; box.classList.toggle( 'is-off', ! seen ); if ( seen ) { box.classList.add( 'is-in' ); } if ( seen && first ) { play( 0 ); } }, { threshold: .35 } ).observe( stage );
+		new IntersectionObserver( ( [ e ] ) => { const first = ! run; seen = e.isIntersecting; if ( seen ) { box.classList.add( 'is-in' ); } if ( seen && first ) { play( 0 ); } }, { threshold: .35 } ).observe( stage );
 	} );
 } )();

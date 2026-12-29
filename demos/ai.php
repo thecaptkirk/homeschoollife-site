@@ -28,7 +28,6 @@ $ask = static fn( $n, $t, $after = array() ) => array(
 );
 return array(
 	'says'  => 'A demo of asking an AI to fill in the planner. It plans five dinners, saves a recipe, sets up a budget, and updates the calendar.',
-	'around' => array( array( 'Undo anything', 'For 30 days' ), array( 'You decide', 'What it sees and changes' ), array( 'Six to pick from', 'Use the AI you like' ) ),
 	'steps' => array(
 		'Plan Dinners'        => $ask( 1, 'Plan five easy dinners for next week, and put what we need on the list.' ),
 		'Save a Recipe'       => $ask( 2, 'Save Grandma’s banana bread. 3 bananas, 2 cups flour, 1 cup sugar, 2 eggs, and a stick of butter. Bake at 350 for an hour.' ),

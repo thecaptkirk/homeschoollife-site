@@ -22,7 +22,6 @@ foreach ( range( 1, 6 ) as $n ) {
 $off = static fn( $g, $n ) => array( $tap( $g, 0 ), array( 0, 'on', $g ), array( 280, 'text', 'left', (string) $n ) );
 return array(
 	'says'  => 'A demo of the planner. Someone picks dinners for Tuesday and Thursday, the planner lists what to buy, and they check things off at the store.',
-	'around' => array( array( 'Hundreds of recipes', 'With photos and steps' ), array( 'Cooking for more?', 'The amounts change too' ), array( 'Use your pantry', 'Cook what you have' ) ),
 	'steps' => array(
 		'Pick Your Dinners' => array( array( 900, 'wait' ), $pick( 'tue', 'Tuesday', 'r1', 'Chicken Enchiladas' ), $pick( 'thu', 'Thursday', 'r3', 'Salisbury Steak' ), array( 900, 'wait' ) ),
 		'See What to Buy'   => array( array( 0, 'text', 'title', 'Lists' ), $show( 'p-need' ), $cam( 'p-need', 1.3, 900 ), $buys, $cam( '', 1, 1300 ) ),

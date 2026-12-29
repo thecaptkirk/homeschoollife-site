@@ -151,23 +151,11 @@ function tmc_demo( $atts ) {
 		return $o;
 	};
 	$d['steps'] = array_map( $flat, $d['steps'] );
-	$around = '';
-	foreach ( $d['around'] ?? array() as $x ) {
-		$around .= '<div class="d-side-card" aria-hidden="true"><b>' . esc_html( $x[0] ) . '</b>' . esc_html( $x[1] ) . '</div>';
-	}
-	$air = '';
-	if ( $around ) { // Light in the air, or snow. The places are always the same, so nothing jumps on a new visit.
-		for ( $i = 0; $i < 22; $i++ ) {
-			$n    = static fn( $k, $lo, $hi ) => $lo + ( ( $i * $k + 11 ) % 97 ) / 97 * ( $hi - $lo );
-			$air .= sprintf( '<i style="--x:%d%%;--y:%d%%;--s:%dpx;--b:%.1fpx;--t:%.1fs;--w:-%.1fs;--dr:%dpx"></i>', $n( 37, 1, 98 ), $n( 53, 22, 98 ), $n( 29, 4, 13 ), $n( 41, .4, 3 ), $n( 23, 9, 18 ), $n( 61, 0, 18 ), $n( 47, -70, 70 ) );
-		}
-		$air = '<div class="d-air" aria-hidden="true">' . $air . '</div>';
-	}
 	$tabs   = '';
 	foreach ( array_keys( $d['steps'] ) as $i => $n ) {
 		$tabs .= '<button type="button" data-go="' . $i . '"' . ( $i ? '' : ' aria-current="step"' ) . '>' . esc_html( $n ) . '<i></i></button>';
 	}
-	return '<div class="hsl-demo is-' . $name . ( 'budget' === $name ? ' is-winter' : '' ) . '" data-steps="' . esc_attr( wp_json_encode( array_values( $d['steps'] ) ) ) . '">' . $air . '<div class="hsl-demo-in">' . $around . '<div class="hsl-demo-stage" role="img" aria-label="' . esc_attr( $d['says'] ) . '"><div class="hsl-demo-screen" aria-hidden="true">' . $screen . '</div></div>'
+	return '<div class="hsl-demo is-' . $name . '" data-steps="' . esc_attr( wp_json_encode( array_values( $d['steps'] ) ) ) . '">' . '<div class="hsl-demo-in">' . '<div class="hsl-demo-stage" role="img" aria-label="' . esc_attr( $d['says'] ) . '"><div class="hsl-demo-screen" aria-hidden="true">' . $screen . '</div></div>'
 		. ( count( $d['steps'] ) > 1 ? '<div class="hsl-demo-bar" role="group" aria-label="Parts of the demo">' . $tabs . '<button type="button" class="hsl-demo-stop" data-stop aria-label="Pause the demo"></button></div>' : '' ) . '</div></div>';
 }
 
