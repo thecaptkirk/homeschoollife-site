@@ -27,6 +27,7 @@ echo $app( 'forest', 'March 2027', '+ Event', // phpcs:ignore
 );
 return array(
 	'says'  => 'A demo of the calendar. Someone adds soccer for Eli every week, looks at one person’s plans, and gets a reminder.',
+	'around' => array( array( 'It repeats by itself', 'Every week, or every year' ), array( 'A color for everyone', 'So you know whose it is' ), array( 'No signal?', 'It still opens in the app' ) ),
 	'steps' => array(
 		'Add It One Time' => array( array( 800, 'wait' ), $tap( 'pill' ), $show( 'p-new' ), $cam( 'p-new', 1.3, 800 ), array( 200, 'type', 'name', 'Soccer' ), $tap( 'n-eli', 0 ), array( 260, 'on', 'n-eli' ), $tap( 'n-week', 0 ), array( 360, 'on', 'n-week' ), $tap( 'save' ), array( 0, 'off', 'side' ), $cam( '', 1, 350 ), array( 2300, 'fill', 'grid', 'save' ) ),
 		'See One Person'  => array( array( 0, 'off', '.d-pane' ), array( 0, 'on', 'p-day0' ), array( 0, 'off', 'side' ), $cam( 'grid', 1.12, 600 ), $tap( 'w-ava', 0 ), array( 0, 'off', '.d-who .d-c' ), array( 0, 'on', 'w-ava' ), array( 0, 'add', 'grid', 'only-ava' ), array( 1500, 'wait' ), $tap( 'w-eli', 0 ), array( 0, 'off', '.d-who .d-c' ), array( 0, 'on', 'w-eli' ), array( 0, 'cut', 'grid', 'only-ava' ), array( 1700, 'add', 'grid', 'only-eli' ), $tap( 'w-all', 0 ), array( 0, 'off', '.d-who .d-c' ), array( 0, 'on', 'w-all' ), array( 900, 'cut', 'grid', 'only-eli' ) ),

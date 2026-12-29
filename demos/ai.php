@@ -24,10 +24,11 @@ $day  = static fn( $n, $d, $in ) => '<div class="d-cal"><b class="d-day">' . $n 
 $ask = static fn( $n, $t, $after = array() ) => array(
 	array( 0, 'off', '.d-turn' ), array( 0, 'on', "t$n" ), array( 0, 'off', '.d-pane' ), array( 500, 'on', "p$n" ),
 	$cam( 'ask', 1.25, 700 ), array( 250, 'type', 'ask', $t ), $tap( 'send' ), array( 0, 'text', "s$n", $t ), array( 0, 'text', 'ask', '' ), array( 350, 'on', "s$n" ),
-	$cam( '', 1, 0 ), array( 1100, 'on', "a$n" ), array( 700, 'done', "a$n" ), array( 700, 'fill', "p$n", "a$n" ), $after, $cam( "p$n", 1.22, 2100 ), $cam( '', 1, 1100 ),
+	$cam( '', 1, 0 ), array( 0, 'add', "p$n", 'd-busy' ), array( 1300, 'on', "a$n" ), array( 0, 'cut', "p$n", 'd-busy' ), array( 700, 'done', "a$n" ), array( 700, 'fill', "p$n", "a$n" ), $after, $cam( "p$n", 1.22, 2100 ), $cam( '', 1, 1100 ),
 );
 return array(
 	'says'  => 'A demo of asking an AI to fill in the planner. It plans five dinners, saves a recipe, sets up a budget, and updates the calendar.',
+	'around' => array( array( 'Undo anything', 'For 30 days' ), array( 'You decide', 'What it sees and changes' ), array( 'Six to pick from', 'Use the AI you like' ) ),
 	'steps' => array(
 		'Plan Dinners'        => $ask( 1, 'Plan five easy dinners for next week, and put what we need on the list.' ),
 		'Save a Recipe'       => $ask( 2, 'Save Grandma’s banana bread. 3 bananas, 2 cups flour, 1 cup sugar, 2 eggs, and a stick of butter. Bake at 350 for an hour.' ),
