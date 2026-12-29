@@ -24,6 +24,14 @@ function tmc_small_topic( $term ) {
 	return $term instanceof WP_Term && 'category' === $term->taxonomy && ! $term->parent && 'recipes' !== $term->slug && $term->count < TMC_ENOUGH;
 }
 
+/** Searching the site searches the recipes, which have a search page of their own. */
+add_action( 'template_redirect', function () {
+	if ( is_search() && ! is_feed() ) {
+		wp_safe_redirect( add_query_arg( 'find', rawurlencode( mb_substr( get_search_query( false ), 0, 60 ) ), home_url( '/recipes/' ) ), 302 );
+		exit;
+	}
+}, 5 );
+
 add_filter( 'term_link', function ( $url, $term ) {
 	return ! is_admin() && tmc_small_topic( $term ) && tmc_life_skills_url() ? tmc_life_skills_url() . '#how-tos' : $url;
 }, 20, 2 );
