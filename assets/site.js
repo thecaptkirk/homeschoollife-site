@@ -123,6 +123,7 @@
 		const stage = document.createElement( 'div' );
 		stage.className = 'hsl-stage';
 		set.prepend( tabs, stage );
+		let open = false; // The first age opens at full size at once, so a link to a lower section lands right.
 		const show = ( i, focus ) => {
 			const from = stage.offsetHeight;
 			days.forEach( ( day, k ) => {
@@ -133,7 +134,7 @@
 			if ( focus ) tabs.children[ i ].focus();
 			stage.style.height = '';
 			const to = stage.offsetHeight;
-			if ( from && from !== to ) {
+			if ( open && from !== to ) {
 				stage.style.height = from + 'px';
 				stage.offsetHeight;
 				stage.style.height = to + 'px';
@@ -157,7 +158,6 @@
 				if ( step ) show( ( i + step + days.length ) % days.length, true );
 			} );
 			tabs.append( tab );
-			day.hidden = true; // So the first one opens at its own height, with nothing to shrink from.
 			stage.append( day );
 		} );
 		// A link can open one age: /life-skills/#teens.
@@ -167,6 +167,7 @@
 			return i >= 0;
 		};
 		if ( ! asked() ) show( 0 );
+		open = true;
 		addEventListener( 'hashchange', asked );
 	} );
 } )();
