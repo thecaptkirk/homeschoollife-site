@@ -7,6 +7,10 @@
 		const tabs = [ ...box.querySelectorAll( '[data-go]' ) ], stop = box.querySelector( '[data-stop]' ), dot = document.createElement( 'i' );
 		dot.className = 'd-dot';
 		let run = 0, at = 0, held = false, seen = false, fast = false;
+		const pop = document.createElement( 'div' );
+		pop.className = 'd-toast';
+		pop.setAttribute( 'aria-hidden', 'true' );
+		box.querySelector( '.hsl-demo-in' ).append( pop );
 		const get = ( q ) => q[ 0 ] === '.' ? [ ...screen.querySelectorAll( q ) ] : [ screen.querySelector( `[data-d="${ q }"]` ) ].filter( Boolean );
 		const playing = () => seen && ! held && ! document.hidden;
 
@@ -27,19 +31,91 @@
 			};
 			requestAnimationFrame( go );
 		} );
-		const point = ( el ) => {
-			el = el.querySelector( '.d-ck, .d-plus, .d-add' ) || el;
-			const a = el.getBoundingClientRect(), b = screen.getBoundingClientRect();
-			dot.style.translate = `${ a.left - b.left + a.width / 2 }px ${ a.top - b.top + a.height / 2 }px`;
+		/* Where something is on the screen, whatever the camera is doing. */
+		const at_ = ( el ) => {
+			const a = el.getBoundingClientRect(), b = screen.getBoundingClientRect(), z = b.width / screen.offsetWidth || 1;
+			return { x: ( a.left - b.left + a.width / 2 ) / z, y: ( a.top - b.top + a.height / 2 ) / z, w: a.width / z, h: a.height / z };
 		};
+		const point = ( el ) => {
+			const p = at_( el.querySelector( '.d-ck, .d-plus, .d-add' ) || el );
+			dot.style.translate = `${ p.x }px ${ p.y }px`;
+		};
+		const glide = ( p ) => ( p < .5 ? 4 * p ** 3 : 1 - ( 2 - 2 * p ) ** 3 / 2 );
 		const DO = {
 			wait: () => dot.classList.remove( 'on' ),
 			on: ( l ) => l.forEach( ( e ) => e.classList.add( 'on' ) ),
 			off: ( l ) => l.forEach( ( e ) => e.classList.remove( 'on' ) ),
 			done: ( l ) => l.forEach( ( e ) => e.classList.add( 'done' ) ),
 			text: ( l, v ) => l.forEach( ( e ) => ( e.textContent = v ) ),
+			add: ( l, v ) => l.forEach( ( e ) => e.classList.add( v ) ),
+			cut: ( l, v ) => l.forEach( ( e ) => e.classList.remove( v ) ),
+			css: ( l, v ) => l.forEach( ( e ) => e.style.setProperty( ...v.split( ':' ) ) ),
+			/* The camera. With nothing to look at, it backs out to the whole screen. */
+			cam( [ e ], z = 1 ) {
+				if ( fast ) {
+					return;
+				}
+				const W = stage.clientWidth, H = stage.clientHeight, near = W < 560 ? 1 + ( z - 1 ) * .14 : z;
+				if ( ! e || near === 1 ) {
+					screen.style.transform = '';
+					return;
+				}
+				const p = at_( e ), hold_ = ( c, n ) => Math.min( 0, Math.max( n - n * near, n / 2 - c * near ) );
+				screen.style.transform = `translate(${ hold_( p.x, W ) }px, ${ hold_( p.y, H ) }px) scale(${ near })`;
+			},
+			/* A copy of one thing flies to another, in a curve. */
+			async fly( [ e ], v, me ) {
+				const to = get( v )[ 0 ];
+				if ( fast || ! e || ! to ) {
+					return;
+				}
+				const pick = ( x ) => x.querySelector( 'img, .d-star' ) || x, src = pick( e ), a = at_( src ), b = at_( pick( to ) ), c = src.cloneNode( true );
+				c.removeAttribute( 'data-d' );
+				c.classList.add( 'd-fly' );
+				c.style.width = a.w + 'px';
+				c.style.height = a.h + 'px';
+				screen.append( c );
+				const z = Math.min( 1.4, Math.max( .3, Math.min( b.w / a.w, b.h / a.h ) ) );
+				try {
+					await wait( 760, me, ( p ) => {
+						const k = glide( Math.max( 0, p ) );
+						c.style.transform = `translate(${ a.x - a.w / 2 + ( b.x - a.x ) * k }px, ${ a.y - a.h / 2 + ( b.y - a.y ) * k - Math.sin( Math.PI * k ) * 60 }px) scale(${ 1 + ( z - 1 ) * k + Math.sin( Math.PI * k ) * .25 }) rotate(${ Math.sin( Math.PI * k ) * -5 }deg)`;
+					} );
+				} finally {
+					c.remove();
+				}
+			},
+			/* A little burst of stars. */
+			burst( [ e ] ) {
+				if ( fast || ! e ) {
+					return;
+				}
+				const p = at_( e );
+				for ( let i = 0; i < 16; i++ ) {
+					const s = document.createElement( 'i' ), a = i / 16 * 2 * Math.PI + Math.random() * .3, d = 60 + Math.random() * 90;
+					s.className = 'd-bit';
+					s.style.cssText = `left:${ p.x }px;top:${ p.y }px;--x:${ Math.cos( a ) * d }px;--y:${ Math.sin( a ) * d }px;--c:${ [ '#f2b134', '#1f7683', '#b4492f', '#12415f' ][ i % 4 ] }`;
+					s.addEventListener( 'animationend', () => s.remove() );
+					screen.append( s );
+				}
+			},
+			/* A phone reminder drops in over the edge. No words puts it away. */
+			toast( l, v ) {
+				pop.classList.toggle( 'on', !! v && ! fast );
+				if ( v ) {
+					pop.innerHTML = '<i></i><span><b></b><small></small></span>';
+					pop.querySelector( 'b' ).textContent = v[ 0 ];
+					pop.querySelector( 'small' ).textContent = v[ 1 ];
+				}
+			},
 			dish( [ e ], v ) { e.querySelector( '.d-dish' ).append( v ); e.classList.remove( 'is-open' ); e.classList.add( 'is-new' ); },
-			fill: ( [ e ] ) => e.querySelectorAll( '.d-in' ).forEach( ( x, i ) => { x.style.setProperty( '--i', i ); x.classList.add( 'on' ); } ),
+			/* Everything waiting inside lands in place, one by one. Say where from, and it flies in from there. */
+			fill( [ e ], v ) {
+				const l = [ ...e.querySelectorAll( '.d-in:not(.on)' ) ].filter( ( x ) => x.checkVisibility() ), from = v && ! fast && at_( get( v )[ 0 ] );
+				from && l.map( ( x ) => [ x, at_( x ) ] ).forEach( ( [ x, p ] ) => { x.style.transition = 'none'; x.style.setProperty( '--from', `translate(${ from.x - p.x }px, ${ from.y - p.y }px) scale(.35)` ); } );
+				from && screen.offsetWidth;
+				e.querySelectorAll( '.d-in:not(.on)' ).forEach( ( x ) => { x.style.transition = ''; x.style.setProperty( '--i', Math.max( 0, l.indexOf( x ) ) ); x.classList.add( 'on' ); } );
+			},
 			async tap( [ e ], v, me ) {
 				if ( fast ) {
 					return;
@@ -56,12 +132,15 @@
 				e.textContent = v;
 			},
 			async count( [ e ], v, me ) {
-				const show = ( n ) => ( e.textContent = '$' + Math.round( n ).toLocaleString( 'en-US' ) );
-				await wait( 900, me, ( p ) => show( v * ( 1 - ( 1 - p ) ** 3 ) ) );
+				const was = parseFloat( e.textContent.replace( /[^0-9.]/g, '' ) ) || 0, sign = e.textContent.trim()[ 0 ] === '$' ? '$' : '', places = String( v ).split( '.' )[ 1 ]?.length || 0;
+				const show = ( n ) => ( e.textContent = sign + n.toLocaleString( 'en-US', { minimumFractionDigits: places, maximumFractionDigits: places } ) );
+				await wait( 700, me, ( p ) => show( was + ( v - was ) * ( 1 - ( 1 - p ) ** 3 ) ) );
 				show( +v );
 			},
 		};
 		async function part( k, me, bar ) {
+			DO.cam( [] );
+			DO.toast( [] );
 			for ( const [ i, [ ms, what, to, v ] ] of steps[ k ].entries() ) {
 				await DO[ what ]( to ? get( to ) : [], v, me );
 				bar && bar.style.setProperty( '--p', ( i + 1 ) / steps[ k ].length );
@@ -105,6 +184,6 @@
 			stop.hidden = calm.matches;
 		}
 		calm.addEventListener( 'change', () => { if ( stop ) { stop.hidden = calm.matches; } play( at ); } );
-		new IntersectionObserver( ( [ e ] ) => { const first = ! run; seen = e.isIntersecting; if ( seen && first ) { play( 0 ); } }, { threshold: .35 } ).observe( stage );
+		new IntersectionObserver( ( [ e ] ) => { const first = ! run; seen = e.isIntersecting; if ( seen ) { box.classList.add( 'is-in' ); } if ( seen && first ) { play( 0 ); } }, { threshold: .35 } ).observe( stage );
 	} );
 } )();

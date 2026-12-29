@@ -23,22 +23,70 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function tmc_features() {
 	return array(
+		'calendar' => array( 'Calendar', 'forest', 'Who Needs to Be Where', 'Everyone’s plans on one calendar, each in their own color.', 'More About the Calendar', array(
+			'Type It One Time' => 'Lessons and practices can repeat every week, every two weeks, every month, or every year.',
+			'A Color for Everyone' => 'You can tell whose event it is before you read it.',
+			'The Whole Day Together' => 'Tap a day to see its events, meals, and bills in one place.',
+			'See It on Your Phone' => 'It can show up in the calendar app you already use.',
+			'A Nudge in Time' => 'Get a reminder an hour before, or the day before.',
+			'Works With No Signal' => 'In the app, your calendar still opens when you’re out of range.',
+		), 'calendar', false ),
 		'meals' => array( 'Meals', 'flowers', 'Dinner, Figured Out', 'Pick the meals. The planner works out what to buy.', 'More About Meals', array(
 			'Hundreds of Recipes' => 'Every recipe on this site is ready to add, with photos, steps, and how long it takes.',
-			'Your Own, Too'       => 'Type in the family favorites. Only your family sees them, unless you share one.',
-			'Cooking for More?'   => 'Change the servings, and every amount changes with it.',
-			'Use What You Have'   => 'Keep a pantry, and find dinners you can make without a trip to the store.',
-			'A Nudge to Start'    => 'Get a reminder when it’s time to start cooking, so dinner is ready on time.',
-			'Works at the Store'  => 'Your list still opens on your phone when there’s no signal.',
+			'Your Own, Too' => 'Type in the family favorites. Only your family sees them, unless you share one.',
+			'Cooking for More?' => 'Change the servings, and every amount changes with it.',
+			'Use What You Have' => 'Keep a pantry, and find dinners you can make without a trip to the store.',
+			'A Nudge to Start' => 'Get a reminder when it’s time to start cooking, so dinner is ready on time.',
+			'Works at the Store' => 'Your list still opens on your phone when there’s no signal.',
 		), 'food', false ),
-		'ai'    => array( 'Your Own AI', 'ocean', 'Just Ask for It', 'Connect the AI you already use. Tell it what you need, and it fills in your planner.', 'You Stay in Charge', array(
-			'Use the One You Like'  => 'It works with Claude, ChatGPT, Gemini, Grok, Perplexity, and Mistral. You need your own account with them.',
+		'lists' => array( 'Lists', 'lake', 'One List, Everyone’s On It', 'Groceries, to-dos, packing, and goals. Change one, and the whole family sees it.', 'More About Lists', array(
+			'It Sorts Itself' => 'Type a few things with commas between them. They land under the right part of the store.',
+			'Shop Together' => 'Two people can work on the same list at once.',
+			'A List for Each Person' => 'Everyone can have their own to-dos, grouped by today and this week.',
+			'Make Any List' => 'Packing for a trip, a project, or goals for the year.',
+			'Fill the Pantry' => 'After you shop, send what you bought to your pantry in one tap.',
+			'No Signal? No Problem' => 'In the app, your lists still open at the back of the store.',
+		), 'lists', false ),
+		'school' => array( 'School', 'fall', 'Your Records, Done as You Go', 'Check off lessons. The hours, days, and grades add up on their own.', 'More About School', array(
+			'Each Child, Each Subject' => 'Pick the days and how long it usually takes. Today’s lessons show up by themselves.',
+			'Count the Extras' => 'Books, field trips, and life skills belong in the record too.',
+			'Someone Sick?' => 'Move the lessons ahead, and nothing gets lost.',
+			'Grades If You Want Them' => 'Add a grade or a note to a lesson, or skip it.',
+			'Use Last Year Again' => 'Copy an earlier year’s subjects. Grades and checkmarks stay behind.',
+			'Check Your State’s Rules' => 'Each state asks for different things, so find out what yours wants first.',
+		), 'school', true ),
+		'rewards' => array( 'Jobs and Rewards', 'woods', 'They Know What to Do', 'Children see their own jobs, earn points, and trade them for something good.', 'More About Rewards', array(
+			'Their Own Screen' => 'Each child gets a simple screen. An adult code keeps them on it.',
+			'You Say Yes' => 'Check each job before the points count, or let them count right away.',
+			'You Pick the Prizes' => 'Fill the shop with things you’re happy to give, like picking the movie.',
+			'Something to Save For' => 'They can see how close they are to the big one.',
+			'Bonus Points' => 'Give a few extra for kindness, or for help you didn’t ask for.',
+			'Turn It Off' => 'No children at home? One switch hides all of it.',
+		), 'rewards', false ),
+		'budget' => array( 'Budget', 'winter', 'Know What’s Left Before You Spend', 'Give every dollar a job, then watch what’s left.', 'More About the Budget', array(
+			'Paid Every Two Weeks?' => 'Put in each paycheck and when it comes. It’s fine if it changes.',
+			'Quick Buttons' => 'Pick up to 10 categories you use the most, so they’re always in front.',
+			'Bills on the Calendar' => 'Each one shows up on the day it’s due.',
+			'Went Over?' => 'Move money from a category that has some left.',
+			'Look Back' => 'See the whole month on one page, or print it.',
+			'It Never Touches Your Bank' => 'You type in what you spend. It only keeps track.',
+		), 'budget', true ),
+		'family-info' => array( 'Family Info and Sitters', 'dock', 'Ready for the Sitter', 'Who to call, bedtime, and tonight’s dinner, in one text you can copy.', 'More About Family Info', array(
+			'Fill It In One Time' => 'Bedtime, snacks, screen time, and house rules. Say which child each one is for.',
+			'You Pick What Goes' => 'Turn parts on or off, and check the text before you send it.',
+			'Private Notes Stay Put' => 'Allergies, medicine, and door codes stay on your device. We never get them.',
+			'Share the Calendar' => 'Send a grandparent a link. They don’t need an account, and they can’t change anything.',
+			'Links Can Stop' => 'Pick how long a link works, or turn it off any time.',
+			'One for the Fridge' => 'Print it for anyone who’d rather have paper.',
+		), 'family-info', false ),
+		'ai' => array( 'Your Own AI', 'ocean', 'Just Ask for It', 'Connect the AI you already use. Tell it what you need, and it fills in your planner.', 'You Stay in Charge', array(
+			'Use the One You Like' => 'It works with Claude, ChatGPT, Gemini, Grok, Perplexity, and Mistral. You need your own account with them.',
 			'You Pick What It Sees' => 'For each part of the planner, choose Off, See, or See and change.',
-			'Undo Anything'         => 'Each change is listed, and you can undo it for 30 days.',
-			'Check Its Work'        => 'AI makes mistakes. Look over what it added, especially dates and amounts.',
-			'It Can’t Spend Money'  => 'The budget only keeps track. Nothing here can pay a bill or reach your bank.',
-			'Don’t Want It?'        => 'Leave it off. Everything in the planner works without it.',
-		), 'ai', false ),
+			'Undo Anything' => 'Each change is listed, and you can undo it for 30 days.',
+			'Check Its Work' => 'AI makes mistakes. Look over what it added, especially dates and amounts.',
+			'It Can’t Spend Money' => 'The budget only keeps track. Nothing here can pay a bill or reach your bank.',
+			'Don’t Want It?' => 'Leave it off. Everything in the planner works without it.',
+		), 'ai', true ),
 	);
 }
 
@@ -84,9 +132,25 @@ function tmc_demo( $atts ) {
 	wp_enqueue_style( 'tmc-demo', TMC_URL . 'assets/demo.css', array( 'tmc-look' ), TMC_VERSION );
 	wp_enqueue_script( 'tmc-demo', TMC_URL . 'assets/demo.js', array(), TMC_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	$pic = static fn( $f ) => esc_url( TMC_URL . "assets/demo/$f.webp" );
+	/* Shorthand for the files in demos/. */
+	$app  = static fn( $photo, $title, $pill, $left, $right ) => '<div class="d-app is-style-hsl-' . $photo . '"><div class="d-top"><b data-d="title">' . $title . '</b><span class="d-pill" data-d="pill">' . $pill . '</span></div><div class="d-cols">' . $left . '<div class="d-side" data-d="side">' . $right . '</div></div></div>';
+	$pane = static fn( $k, $in, $on = false ) => '<div class="d-card d-pane' . ( $on ? ' on' : '' ) . '" data-d="' . $k . '">' . $in . '</div>';
+	$face = static fn( $n, $c ) => '<i class="d-face" style="--c:' . $c . ';font-style:normal">' . $n[0] . '</i>';
+	$img  = static fn( $f ) => '<img src="' . $pic( $f ) . '" alt="" width="200" height="200">';
+	$show = static fn( $p ) => array( array( 0, 'off', '.d-pane' ), array( 0, 'on', $p ), array( 620, 'on', 'side' ) );
+	$tap  = static fn( $k, $ms = 60 ) => array( $ms, 'tap', $k );
+	$cam  = static fn( $k = '', $z = 1, $ms = 500 ) => array( $ms, 'cam', $k, $z );
 	ob_start();
 	$d = include $file; // Prints the screen. Returns what it shows and the steps.
 	$screen = ob_get_clean();
+	$flat   = static function ( $l ) use ( &$flat ) {
+		$o = array();
+		foreach ( $l as $x ) {
+			$o = is_array( $x[0] ?? null ) ? array_merge( $o, $flat( $x ) ) : array_merge( $o, $x ? array( $x ) : array() );
+		}
+		return $o;
+	};
+	$d['steps'] = array_map( $flat, $d['steps'] );
 	$tabs   = '';
 	foreach ( array_keys( $d['steps'] ) as $i => $n ) {
 		$tabs .= '<button type="button" data-go="' . $i . '"' . ( $i ? '' : ' aria-current="step"' ) . '>' . esc_html( $n ) . '<i></i></button>';

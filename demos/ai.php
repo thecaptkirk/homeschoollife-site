@@ -8,10 +8,10 @@ $line = static fn( $n, $v, $w ) => '<div class="d-line"><span>' . $n . '<small>'
 $day  = static fn( $n, $d, $in ) => '<div class="d-cal"><b class="d-day">' . $n . '<small>' . $d . '</small></b><div>' . $in . '</div></div>';
 ?>
 <div class="d-app d-two is-style-hsl-ocean">
-<div class="d-card d-chat"><div class="d-chat-top"><i></i><b>Your AI</b><small>Connected to Homeschool Life</small></div>
-	<div class="d-talk"><?php
+<div class="d-card d-chat" data-d="chat"><div class="d-chat-top"><i></i><b>Your AI</b><small>Connected to Homeschool Life</small></div>
+	<div class="d-talk"><div class="d-hello">What can I help with?</div><?php
 	echo '<div class="d-turn on" data-d="t1">', $say( 's1' ), $back( 'a1', 'Done. Next week’s dinners are planned, and I put what you need on your list.', array( 'Planned 5 dinners', 'Added 14 things to Groceries' ) ), '</div><div class="d-turn" data-d="t2">', $say( 's2' ), $back( 'a2', 'Saved. It’s with your family’s recipes now.', array( 'Saved Grandma’s Banana Bread' ) ), '</div><div class="d-turn" data-d="t3">', $say( 's3' ), $back( 'a3', 'Your budget is filled in. You have $2,500 left to plan.', array( 'Set 4 amounts', 'Added 1 bill' ) ), '</div><div class="d-turn" data-d="t4">', $say( 's4' ), $back( 'a4', 'Both are on the calendar. Eli’s checkup doesn’t run into anything.', array( 'Moved Piano to Thursday', 'Added Dentist, March 16' ) ), '</div>'; // phpcs:ignore ?></div>
-	<div class="d-ask"><span data-d="ask"></span><i data-d="send"></i></div>
+	<div class="d-ask"><span data-d="ask" data-ph="Ask for anything"></span><i data-d="send"></i></div>
 </div>
 <div class="d-side on">
 	<div class="d-card d-pane on" data-d="p1"><h4>Food<span class="d-tag">March 15 to 19</span></h4><?php echo $meal( 'Mon', 'Lemon Herb Chicken', 'lemon-herb-chicken-thighs' ), $meal( 'Tue', 'Beef Lo Mein', 'beef-lo-mein' ), $meal( 'Wed', 'Chicken Enchiladas', 'chicken-enchiladas-with-green-sauce' ), $meal( 'Thu', 'Sheet Pan Kielbasa', 'sheet-pan-kielbasa-and-potatoes' ), $meal( 'Fri', 'Flatbread Pizzas', 'margherita-flatbread-pizzas' ); // phpcs:ignore ?></div>
@@ -21,9 +21,11 @@ $day  = static fn( $n, $d, $in ) => '<div class="d-cal"><b class="d-day">' . $n 
 	echo $day( 'Mon', '15', '<span class="d-ev" style="--c:#1f7683">Co-op, 9:00 AM</span>' ), $day( 'Tue', '16', '<span class="d-ev d-gone" data-d="old" style="--c:#b4492f">Piano, 4:00 PM</span><span class="d-ev d-in" style="--c:#c98a14">Eli, Dentist, 10:00 AM</span>' ), $day( 'Wed', '17', '<span class="d-ev" style="--c:#12415f">Library, 1:00 PM</span>' ), $day( 'Thu', '18', '<span class="d-ev d-in" style="--c:#b4492f">Piano, 4:00 PM</span>' ), $day( 'Fri', '19', '<span class="d-ev" style="--c:#4f8a4b">Park day, 11:00 AM</span>' ); // phpcs:ignore ?></div>
 </div></div>
 <?php
-$ask = static function ( $n, $t, $after = array() ) {
-	return array_merge( array( array( 0, 'off', '.d-turn' ), array( 0, 'on', "t$n" ), array( 0, 'off', '.d-pane' ), array( 700, 'on', "p$n" ), array( 350, 'type', 'ask', $t ), array( 120, 'tap', 'send' ), array( 0, 'text', "s$n", $t ), array( 0, 'text', 'ask', '' ), array( 450, 'on', "s$n" ), array( 1300, 'on', "a$n" ), array( 0, 'fill', "p$n" ) ), $after, array( array( 1500, 'wait' ), array( 3200, 'done', "a$n" ) ) );
-};
+$ask = static fn( $n, $t, $after = array() ) => array(
+	array( 0, 'off', '.d-turn' ), array( 0, 'on', "t$n" ), array( 0, 'off', '.d-pane' ), array( 500, 'on', "p$n" ),
+	$cam( 'ask', 1.25, 700 ), array( 250, 'type', 'ask', $t ), $tap( 'send' ), array( 0, 'text', "s$n", $t ), array( 0, 'text', 'ask', '' ), array( 350, 'on', "s$n" ),
+	$cam( '', 1, 0 ), array( 1100, 'on', "a$n" ), array( 700, 'done', "a$n" ), array( 700, 'fill', "p$n", "a$n" ), $after, $cam( "p$n", 1.22, 2100 ), $cam( '', 1, 1100 ),
+);
 return array(
 	'says'  => 'A demo of asking an AI to fill in the planner. It plans five dinners, saves a recipe, sets up a budget, and updates the calendar.',
 	'steps' => array(
