@@ -157,6 +157,7 @@
 				if ( step ) show( ( i + step + days.length ) % days.length, true );
 			} );
 			tabs.append( tab );
+			day.hidden = true; // So the first one opens at its own height, with nothing to shrink from.
 			stage.append( day );
 		} );
 		// A link can open one age: /life-skills/#teens.
