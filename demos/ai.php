@@ -23,8 +23,8 @@ $day  = static fn( $n, $d, $in ) => '<div class="d-cal"><b class="d-day">' . $n 
 <?php
 $ask = static fn( $n, $t, $after = array() ) => array(
 	array( 0, 'off', '.d-turn' ), array( 0, 'on', "t$n" ), array( 0, 'off', '.d-pane' ), array( 500, 'on', "p$n" ),
-	$cam( 'ask', 1.25, 700 ), array( 250, 'type', 'ask', $t ), $tap( 'send' ), array( 0, 'text', "s$n", $t ), array( 0, 'text', 'ask', '' ), array( 350, 'on', "s$n" ),
-	$cam( '', 1, 0 ), array( 0, 'add', "p$n", 'd-busy' ), array( 1300, 'on', "a$n" ), array( 0, 'cut', "p$n", 'd-busy' ), array( 700, 'done', "a$n" ), array( 700, 'fill', "p$n", "a$n" ), $after, $cam( "p$n", 1.22, 2100 ), $cam( '', 1, 1100 ),
+	$cam( 'ask', 150 ), array( 250, 'type', 'ask', $t ), $tap( 'send' ), array( 0, 'text', "s$n", $t ), array( 0, 'text', 'ask', '' ), array( 350, 'on', "s$n" ),
+	$cam( '', 0 ), array( 0, 'add', "p$n", 'd-busy' ), array( 1300, 'on', "a$n" ), array( 0, 'cut', "p$n", 'd-busy' ), array( 700, 'done', "a$n" ), array( 700, 'fill', "p$n", "a$n" ), $after, array( 2600, 'wait' ),
 );
 return array(
 	'says'  => 'A demo of asking an AI to fill in the planner. It plans five dinners, saves a recipe, sets up a budget, and updates the calendar.',

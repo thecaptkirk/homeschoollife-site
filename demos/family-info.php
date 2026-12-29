@@ -15,8 +15,8 @@ $on = static fn( $k ) => array( $tap( $k, 0 ), array( 160, 'on', $k ) );
 return array(
 	'says'  => 'A demo of family info. Someone fills in who to call and bedtimes, copies it into a text for the sitter, and makes a calendar link for Grandma.',
 	'steps' => array(
-		'Fill It In One Time' => array( array( 600, 'wait' ), $cam( 'info', 1.18, 800 ), array( 2300, 'fill', 'info' ), $cam( '', 1, 700 ) ),
-		'Copy It for the Sitter' => array( $tap( 'pill' ), $show( 'p-pick' ), $cam( 'p-pick', 1.28, 700 ), $on( 'k1' ), $on( 'k2' ), $on( 'k3' ), $tap( 'copy' ), $show( 'p-text' ), array( 1500, 'fill', 'p-text' ), array( 2600, 'on', 'reply' ), $cam( '', 1, 500 ) ),
-		'Share the Calendar'  => array( $show( 'p-link' ), $cam( 'p-link', 1.25, 700 ), array( 200, 'type', 'for', 'Grandma' ), $on( 'v1' ), $on( 'h2' ), $tap( 'make' ), array( 0, 'text', 'make', 'Link copied' ), array( 1300, 'add', 'make', 'is-done' ), $cam( '', 1, 1500 ) ),
+		'Fill It In One Time' => array( array( 600, 'wait' ), $cam( 'info', 200 ), array( 2300, 'fill', 'info' ), $cam( '', 700 ) ),
+		'Copy It for the Sitter' => array( $tap( 'pill' ), $show( 'p-pick' ), $cam( 'p-pick', 150 ), $on( 'k1' ), $on( 'k2' ), $on( 'k3' ), $tap( 'copy' ), $show( 'p-text' ), array( 1500, 'fill', 'p-text' ), array( 2600, 'on', 'reply' ), $cam( '', 500 ) ),
+		'Share the Calendar'  => array( $show( 'p-link' ), $cam( 'p-link', 150 ), array( 200, 'type', 'for', 'Grandma' ), $on( 'v1' ), $on( 'h2' ), $tap( 'make' ), array( 0, 'text', 'make', 'Link copied' ), array( 1300, 'add', 'make', 'is-done' ), $cam( '', 1500 ) ),
 	),
 );

@@ -139,7 +139,7 @@ function tmc_demo( $atts ) {
 	$img  = static fn( $f ) => '<img src="' . $pic( $f ) . '" alt="" width="200" height="200">';
 	$show = static fn( $p ) => array( array( 0, 'off', '.d-pane' ), array( 0, 'on', $p ), array( 620, 'on', 'side' ) );
 	$tap  = static fn( $k, $ms = 60 ) => array( $ms, 'tap', $k );
-	$cam  = static fn( $k = '', $z = 1, $ms = 500 ) => array( $ms, 'cam', $k, $z );
+	$cam  = static fn( $k = '', $ms = 200 ) => array( $ms, 'cam', $k ); // Bring its section to the middle. The pause is after it gets there.
 	ob_start();
 	$d = include $file; // Prints the screen. Returns what it shows and the steps.
 	$screen = ob_get_clean();

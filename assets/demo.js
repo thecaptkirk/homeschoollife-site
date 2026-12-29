@@ -31,20 +31,18 @@
 			};
 			requestAnimationFrame( go );
 		} );
-		/* Where something is on the screen, whatever the camera is doing. */
 		const at_ = ( el ) => {
-			const a = el.getBoundingClientRect(), b = screen.getBoundingClientRect(), z = b.width / screen.offsetWidth || 1;
-			return { x: ( a.left - b.left + a.width / 2 ) / z, y: ( a.top - b.top + a.height / 2 ) / z, w: a.width / z, h: a.height / z };
+			const a = el.getBoundingClientRect(), b = screen.getBoundingClientRect();
+			return { x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2, w: a.width, h: a.height };
 		};
-		let rest = 0;
-		const move = ( x, y ) => { dot.style.setProperty( '--dx', x + 'px' ); dot.style.setProperty( '--dy', y + 'px' ); };
-		const point = ( el, off = 0 ) => {
-			const p = at_( el.querySelector( '.d-ck, .d-plus, .d-add' ) || el );
-			move( p.x + off, p.y + off );
-		};
+		/* The finger. It heads for the middle of its target the whole way, so it lands there even if the target moves. */
+		let rest = 0, spot = null;
+		const aim = ( el ) => at_( el.querySelector( '.d-ck, .d-plus, .d-add' ) || el );
+		const move = ( x, y ) => { spot = { x, y }; dot.style.translate = `${ x }px ${ y }px`; };
+		const hide = () => { clearTimeout( rest ); dot.classList.remove( 'on', 'hit' ); };
 		const glide = ( p ) => ( p < .5 ? 4 * p ** 3 : 1 - ( 2 - 2 * p ) ** 3 / 2 );
 		const DO = {
-			wait: () => dot.classList.remove( 'on' ),
+			wait: hide,
 			on: ( l ) => l.forEach( ( e ) => e.classList.add( 'on' ) ),
 			off: ( l ) => l.forEach( ( e ) => e.classList.remove( 'on' ) ),
 			done: ( l ) => l.forEach( ( e ) => e.classList.add( 'done' ) ),
@@ -52,18 +50,20 @@
 			add: ( l, v ) => l.forEach( ( e ) => e.classList.add( v ) ),
 			cut: ( l, v ) => l.forEach( ( e ) => e.classList.remove( v ) ),
 			css: ( l, v ) => l.forEach( ( e ) => e.style.setProperty( ...v.split( ':' ) ) ),
-			/* The camera. With nothing to look at, it backs out to the whole screen. */
-			cam( [ e ], z = 1 ) {
-				if ( fast ) {
+			/* The section being used glides to the middle, and the other one steps back. With nothing named, both go home.
+			   Phones show one section at a time already. */
+			async cam( [ e ], v, me ) {
+				const all = [ ...screen.querySelectorAll( '.d-cols > *, .d-two > *' ) ], was = all.find( ( x ) => x.classList.contains( 'is-mid' ) ), now = e && stage.clientWidth > 560 ? all.find( ( x ) => x.contains( e ) ) : undefined;
+				if ( fast || was === now ) {
 					return;
 				}
-				const W = stage.clientWidth, H = stage.clientHeight, near = W < 560 ? 1 : 1 + ( z - 1 ) * .5; // A gentle lean in. None on phones.
-				if ( ! e || near === 1 ) {
-					screen.style.transform = '';
-					return;
-				}
-				const p = at_( e ), hold_ = ( c, n ) => Math.min( 0, Math.max( n - n * near, n / 2 - c * near ) );
-				screen.style.transform = `translate(${ hold_( p.x, W ) }px, ${ hold_( p.y, H ) }px) scale(${ near })`;
+				hide();
+				all.forEach( ( x ) => {
+					x.classList.toggle( 'is-mid', x === now );
+					x.classList.toggle( 'is-back', !! now && x !== now );
+					x.style.translate = x === now ? `${ screen.offsetWidth / 2 - x.offsetLeft - x.offsetWidth / 2 }px 0` : '';
+				} );
+				await wait( 680, me );
 			},
 			/* A copy of one thing flies to another, in a curve. */
 			async fly( [ e ], v, me ) {
@@ -122,21 +122,33 @@
 				if ( fast ) {
 					return;
 				}
+				const mid = screen.querySelector( '.is-mid' );
+				if ( mid && ! mid.contains( e ) ) {
+					await DO.cam( [], 0, me );
+				}
 				clearTimeout( rest );
+				const end = aim( e );
+				if ( ! dot.classList.contains( 'on' ) ) { // It comes in from just below, like a hand does.
+					const far = Math.min( 110, screen.offsetWidth * .16 );
+					move( end.x + far * .55, end.y + far );
+				}
+				const from = spot, way = Math.hypot( end.x - from.x, end.y - from.y );
 				dot.classList.add( 'on' );
-				point( e );
-				await wait( 430, me );
-				e.classList.add( 'd-hov' ); // What is under the finger lifts a little.
-				await wait( 260, me );
+				await wait( Math.min( 780, 340 + way * .9 ), me, ( p ) => {
+					const k = p < .5 ? 2 * p * p : 1 - ( 2 - 2 * p ) ** 2 / 2, to = aim( e );
+					move( from.x + ( to.x - from.x ) * k, from.y + ( to.y - from.y ) * k );
+				} );
+				e.classList.add( 'd-hov' );
+				await wait( 130, me );
 				dot.classList.add( 'hit' );
-				await wait( 170, me );
+				await wait( 150, me );
 				dot.classList.remove( 'hit' );
+				await wait( 90, me );
 				e.classList.remove( 'd-hov' );
-				point( e, screen.offsetWidth < 560 ? 26 : 38 ); // It slides aside, so you can see what it did, then fades until the next tap.
-				rest = setTimeout( () => dot.classList.remove( 'on' ), 520 );
+				rest = setTimeout( hide, 380 ); // Nothing else to tap? It fades where it is.
 			},
 			async type( [ e ], v, me ) {
-				dot.classList.remove( 'on' );
+				hide();
 				await wait( Math.min( 3600, 700 + v.length * 30 ), me, ( p ) => { e.textContent = v.slice( 0, Math.round( p * v.length ) ); e.scrollTop = 1e4; } );
 				e.textContent = v;
 			},
@@ -148,7 +160,6 @@
 			},
 		};
 		async function part( k, me, bar ) {
-			DO.cam( [] );
 			DO.toast( [] );
 			for ( const [ i, [ ms, what, to, v ] ] of steps[ k ].entries() ) {
 				await DO[ what ]( to ? get( to ) : [], v, me );
@@ -165,8 +176,7 @@
 						screen.classList.add( 'is-set' );
 						screen.innerHTML = fresh;
 						screen.append( dot );
-						dot.classList.remove( 'on', 'hit' );
-						move( screen.offsetWidth * .5, screen.offsetHeight + 60 );
+						hide();
 						for ( let j = 0; j < k; j++ ) {
 							await part( j, me );
 						}

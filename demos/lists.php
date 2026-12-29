@@ -15,8 +15,8 @@ $both = static fn( $a, $b, $n ) => array( $tap( $a, 0 ), array( 0, 'on', $a ), a
 return array(
 	'says'  => 'A demo of lists. Groceries typed in one line sort themselves, Dad checks things off on his phone and the list at home changes too, and each person has their own to-dos.',
 	'steps' => array(
-		'Add a Few at Once' => array( array( 600, 'wait' ), $cam( 'ask', 1.35, 700 ), array( 250, 'type', 'ask', 'bananas, milk, bread, eggs, apples' ), $tap( 'send', 0 ), array( 0, 'text', 'ask', '' ), $cam( '', 1, 200 ), array( 500, 'fill', 'list', 'send' ), array( 1900, 'count', 'left', '5' ) ),
-		'Shop Together'     => array( $show( 'p-dad' ), $cam( 'p-dad', 1.1, 700 ), $both( 'x1', 'l1', 4 ), $both( 'x2', 'l2', 3 ), $both( 'x3', 'l3', 2 ), $both( 'x4', 'l4', 1 ), $both( 'x5', 'l5', 0 ), array( 0, 'off', 'side' ), $cam( '', 1, 1300 ) ),
-		'Give Everyone One' => array( $show( 'p-todo' ), $cam( 'p-todo', 1.3, 1000 ), $tap( 'm1', 0 ), array( 600, 'on', 'm1' ), $tap( 't-ava', 0 ), array( 0, 'off', 't-mom' ), array( 0, 'on', 't-ava' ), array( 0, 'off', 'mom-l' ), array( 700, 'on', 'ava-l' ), $tap( 'a1', 0 ), array( 300, 'on', 'a1' ), $tap( 'a2', 0 ), array( 900, 'on', 'a2' ), $cam( '', 1, 1800 ) ),
+		'Add a Few at Once' => array( array( 600, 'wait' ), $cam( 'ask', 150 ), array( 250, 'type', 'ask', 'bananas, milk, bread, eggs, apples' ), $tap( 'send', 0 ), array( 0, 'text', 'ask', '' ), $cam( '', 200 ), array( 500, 'fill', 'list', 'send' ), array( 1900, 'count', 'left', '5' ) ),
+		'Shop Together'     => array( $show( 'p-dad' ), $both( 'x1', 'l1', 4 ), $both( 'x2', 'l2', 3 ), $both( 'x3', 'l3', 2 ), $both( 'x4', 'l4', 1 ), $both( 'x5', 'l5', 0 ), array( 0, 'off', 'side' ), $cam( '', 1300 ) ),
+		'One for Everyone' => array( $show( 'p-todo' ), $cam( 'p-todo', 400 ), $tap( 'm1', 0 ), array( 600, 'on', 'm1' ), $tap( 't-ava', 0 ), array( 0, 'off', 't-mom' ), array( 0, 'on', 't-ava' ), array( 0, 'off', 'mom-l' ), array( 700, 'on', 'ava-l' ), $tap( 'a1', 0 ), array( 300, 'on', 'a1' ), $tap( 'a2', 0 ), array( 900, 'on', 'a2' ), $cam( '', 1800 ) ),
 	),
 );

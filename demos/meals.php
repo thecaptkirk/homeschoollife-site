@@ -12,7 +12,7 @@ echo $app( 'flowers', 'Food', 'March 8 to 12', // phpcs:ignore
 	. $pane( 'p-need', '<h4>For your meals<span class="d-tag"><span data-d="sent">0</span> added</span></h4>' . $buy( 'b1', '8 tortillas' ) . $buy( 'b2', '2 cups shredded chicken' ) . $buy( 'b3', '1 pound ground beef' ) . $buy( 'b4', '1 onion' ) . $buy( 'b5', '2 cups shredded cheese' ) . $buy( 'b6', '1 pound spaghetti' ) )
 	. $pane( 'p-shop', '<h4>Groceries<span class="d-tag"><span data-d="left">6</span> left</span></h4><h5>Vegetables</h5>' . $got( 'g1', '1 onion' ) . '<h5>Meat</h5>' . $got( 'g2', '1 pound ground beef' ) . '<h5>Chicken and turkey</h5>' . $got( 'g3', '2 cups shredded chicken' ) . '<h5>Cheese</h5>' . $got( 'g4', '2 cups shredded cheese' ) )
 );
-$pick = static fn( $day, $name, $r, $dish ) => array( $tap( $day ), array( 0, 'off', '.d-rec' ), array( 0, 'text', 'pick-day', $name ), $show( 'p-pick' ), $cam( 'p-pick', 1.35, 900 ), $tap( $r ), array( 420, 'on', $r ), array( 0, 'off', 'side' ), $cam( '', 1, 0 ), array( 0, 'fly', $r, $day ), array( 800, 'dish', $day, $dish ) );
+$pick = static fn( $day, $name, $r, $dish ) => array( $tap( $day ), array( 0, 'off', '.d-rec' ), array( 0, 'text', 'pick-day', $name ), $show( 'p-pick' ), $cam( 'p-pick', 300 ), $tap( $r ), array( 420, 'on', $r ), array( 0, 'off', 'side' ), $cam( '', 0 ), array( 0, 'fly', $r, $day ), array( 800, 'dish', $day, $dish ) );
 $buys = array();
 foreach ( range( 1, 6 ) as $n ) {
 	$buys[] = $tap( "b$n", 0 );
@@ -24,7 +24,7 @@ return array(
 	'says'  => 'A demo of the planner. Someone picks dinners for Tuesday and Thursday, the planner lists what to buy, and they check things off at the store.',
 	'steps' => array(
 		'Pick Your Dinners' => array( array( 900, 'wait' ), $pick( 'tue', 'Tuesday', 'r1', 'Chicken Enchiladas' ), $pick( 'thu', 'Thursday', 'r3', 'Salisbury Steak' ), array( 900, 'wait' ) ),
-		'See What to Buy'   => array( array( 0, 'text', 'title', 'Lists' ), $show( 'p-need' ), $cam( 'p-need', 1.3, 900 ), $buys, $cam( '', 1, 1300 ) ),
-		'Check It Off'      => array( $show( 'p-shop' ), $cam( 'p-shop', 1.3, 900 ), $off( 'g1', 5 ), $off( 'g2', 4 ), $off( 'g3', 3 ), $off( 'g4', 2 ), array( 300, 'wait' ), array( 0, 'off', 'side' ), $cam( '', 1, 900 ), array( 3400, 'toast', '', array( 'Start Chicken Enchiladas', 'Dinner is at 6:00 PM' ) ) ),
+		'See What to Buy'   => array( array( 0, 'text', 'title', 'Lists' ), $show( 'p-need' ), $cam( 'p-need', 300 ), $buys, $cam( '', 1300 ) ),
+		'Check It Off'      => array( $show( 'p-shop' ), $cam( 'p-shop', 300 ), $off( 'g1', 5 ), $off( 'g2', 4 ), $off( 'g3', 3 ), $off( 'g4', 2 ), array( 300, 'wait' ), array( 0, 'off', 'side' ), $cam( '', 900 ), array( 3400, 'toast', '', array( 'Start Chicken Enchiladas', 'Dinner is at 6:00 PM' ) ) ),
 	),
 );

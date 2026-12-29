@@ -14,8 +14,8 @@ $did = static fn( $k ) => array( $tap( $k, 0 ), array( 330, 'on', $k ) );
 return array(
 	'says'  => 'A demo of school. Someone checks off lessons and the hours go up, adds a field trip to the record, and prints it.',
 	'steps' => array(
-		'Check Off the Day' => array( array( 700, 'wait' ), $cam( 'less', 1.22, 800 ), $did( 's1' ), $did( 's2' ), $did( 's3' ), $cam( '', 1, 300 ), array( 500, 'on', 'side' ), $cam( 'p-rec', 1.25, 700 ), array( 0, 'count', 'hours', '414' ), array( 1500, 'count', 'days', '118' ) ),
-		'Add the Extras'    => array( $show( 'p-add' ), $cam( 'p-add', 1.28, 700 ), $tap( 'k2', 0 ), array( 250, 'on', 'k2' ), array( 200, 'type', 'what', 'Science museum' ), array( 250, 'type', 'hrs', '3' ), $tap( 'save' ), $show( 'p-rec' ), array( 700, 'on', 'trip' ), array( 1800, 'count', 'hours', '417' ) ),
-		'Print Your Record' => array( $show( 'p-print' ), $cam( 'p-print', 1.25, 1700 ), $tap( 'print' ), array( 700, 'add', 'paper', 'is-out' ), $show( 'p-rec' ), $cam( '', 1, 1700 ) ),
+		'Check Off the Day' => array( array( 700, 'wait' ), $cam( 'less', 200 ), $did( 's1' ), $did( 's2' ), $did( 's3' ), array( 300, 'wait' ), array( 200, 'on', 'side' ), $cam( 'p-rec', 150 ), array( 0, 'count', 'hours', '414' ), array( 1500, 'count', 'days', '118' ) ),
+		'Add the Extras'    => array( $show( 'p-add' ), $cam( 'p-add', 150 ), $tap( 'k2', 0 ), array( 250, 'on', 'k2' ), array( 200, 'type', 'what', 'Science museum' ), array( 250, 'type', 'hrs', '3' ), $tap( 'save' ), $show( 'p-rec' ), array( 700, 'on', 'trip' ), array( 1800, 'count', 'hours', '417' ) ),
+		'Print Your Record' => array( $show( 'p-print' ), $cam( 'p-print', 1100 ), $tap( 'print' ), array( 700, 'add', 'paper', 'is-out' ), $show( 'p-rec' ), $cam( '', 1700 ) ),
 	),
 );
