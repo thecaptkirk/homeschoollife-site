@@ -57,3 +57,25 @@ foreach ( tmc_tips() as $slug => $t ) {
 	$id = $make( $t[0], array( 'tips-' . $slug ) );
 	wp_update_post( wp_slash( array( 'ID' => $id, 'post_name' => $slug, 'post_parent' => $tips, 'menu_order' => ++$n, 'post_excerpt' => $t[4] ) ) );
 }
+
+// A page for each part of the planner, and the coming soon page.
+$fp = get_page_by_path( 'family-planner' );
+$n  = 0;
+foreach ( tmc_features() as $slug => $f ) {
+	$id = $make( $f[0], array( 'feature-' . $slug ) );
+	wp_update_post( wp_slash( array( 'ID' => $id, 'post_name' => $slug, 'post_parent' => $fp->ID, 'menu_order' => ++$n, 'post_excerpt' => $f[3] ) ) );
+}
+$make( 'Coming Soon', array( 'coming-soon' ) );
+
+// Made-up visitor numbers, only in this practice copy.
+tmc_visits_make_table();
+update_option( 'tmc_visits_on', '1' );
+global $wpdb;
+mt_srand( 7 );
+for ( $i = 75; $i >= 0; $i-- ) {
+	$d = gmdate( 'Y-m-d', strtotime( current_time( 'Y-m-d' ) . " -$i days" ) );
+	$v = (int) ( ( 76 - $i ) * .55 + mt_rand( 4, 26 ) );
+	foreach ( array( array( 'visit', '', 1 ), array( 'on', 'Phone', .62 ), array( 'on', 'Computer', .3 ), array( 'on', 'Tablet', .08 ), array( 'from', 'Google', .4 ), array( 'from', 'Pinterest', .25 ), array( 'from', 'Facebook', .2 ), array( 'from', 'Typed it in, or an app', .15 ), array( 'page', '/', .7 ), array( 'page', '/family-planner/', .5 ), array( 'page', '/family-planner/meals/', .3 ), array( 'page', '/printables/', .25 ), array( 'page', '/tips/', .2 ) ) as $x ) {
+		$wpdb->insert( tmc_visits_table(), array( 'day' => $d, 'kind' => $x[0], 'name' => $x[1], 'n' => max( 1, round( $v * $x[2] ) ) ) );
+	}
+}

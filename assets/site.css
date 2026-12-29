@@ -586,6 +586,7 @@ body { font-family: "Albert Sans", sans-serif; font-size: 18px; line-height: 1.6
 :where(.hsl-plan-more) .hsl-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 30px !important; }
 .hsl-cards-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: s; }
 .hsl-card { margin: 0; padding: 22px 22px 24px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px #12415f1f, 0 1px 3px #12415f1a; }
+.hsl-cards > .hsl-card { margin: 0; } /* WordPress adds a gap above every card but the first. */
 .hsl-card h3 { font-size: 22px; }
 .hsl-card p { margin: 8px 0 0; }
 .hsl-cards-steps .hsl-card { counter-increment: s; }

@@ -1,0 +1,38 @@
+/* The Visitors screen in WordPress. One color, because it shows one thing. */
+.hsl-v { max-width: 1200px; color: #1c3140; }
+.hsl-v-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0 18px; }
+.hsl-v h1 { padding: 0; font-weight: 600; }
+.hsl-v nav { display: flex; gap: 4px; padding: 4px; border-radius: 9px; background: #fff; box-shadow: 0 0 0 1px #12415f1f; }
+.hsl-v nav a { padding: 8px 14px; border-radius: 7px; color: #12415f; font-weight: 600; text-decoration: none; transition: background 300ms ease, color 300ms ease; }
+.hsl-v nav a:hover { background: #e5f4f5; }
+.hsl-v nav [aria-current] { background: #12415f; color: #fff; }
+.hsl-v-card { margin-bottom: 16px; padding: 20px 22px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px #12415f1a, 0 1px 3px #12415f14; }
+.hsl-v-card h2 { margin: 0 0 14px; font-size: 17px; color: #12415f; }
+.hsl-v-card p { font-size: 14px; }
+.hsl-v-tiles, .hsl-v-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.hsl-v-tile :is(span, b, small) { display: block; }
+.hsl-v-tile span { font-size: 14px; font-weight: 600; }
+.hsl-v-tile b { margin: 6px 0; font-size: 40px; line-height: 1.1; font-weight: 600; color: #12415f; }
+.hsl-v-tile small { font-size: 13px; color: #50616c; }
+.hsl-v-plot { position: relative; padding: 0 0 28px 44px; }
+.hsl-v-max { position: absolute; left: 0; top: -9px; width: 36px; text-align: right; font-size: 12px; color: #50616c; }
+.hsl-v-bars { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); height: 200px; border-bottom: 1px solid #12415f59; background: linear-gradient(#12415f1f 1px, transparent 1px) 0 0 / 100% 50%; }
+.hsl-v-bar { position: relative; display: flex; align-items: flex-end; justify-content: center; outline: 0; }
+.hsl-v-bar i { width: calc(100% - 2px); max-width: 24px; height: var(--h); border-radius: 4px 4px 0 0; background: #1f7683; transition: background 200ms ease; }
+.hsl-v-bar:is(:hover, :focus-visible) i { background: #12415f; }
+.hsl-v-bar em { position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%); font: 12px/1 inherit; font-style: normal; white-space: nowrap; color: #50616c; }
+.hsl-v-tip { position: absolute; z-index: 2; bottom: calc(var(--at, 100%) + 6px); left: 50%; padding: 7px 11px; border-radius: 8px; background: #12415f; color: #fff; white-space: nowrap; opacity: 0; visibility: hidden; transform: translate(-50%, 4px); transition: opacity 200ms ease, transform 200ms ease, visibility 200ms; pointer-events: none; }
+.hsl-v-bar:is(:hover, :focus-visible) .hsl-v-tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.hsl-v-bar:nth-last-child(-n+3) .hsl-v-tip { left: auto; right: 0; transform: none; }
+.hsl-v-bar:nth-child(-n+3) .hsl-v-tip { left: 0; transform: none; }
+.hsl-v table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.hsl-v th { padding: 0 0 8px; text-align: left; font-weight: 600; color: #50616c; }
+.hsl-v td { padding: 9px 0; border-top: 1px solid #12415f1a; overflow-wrap: anywhere; }
+.hsl-v :is(th, td):last-child { width: 80px; text-align: right; font-variant-numeric: tabular-nums; }
+.hsl-v td a { color: #12415f; font-weight: 600; text-decoration: none; }
+.hsl-v td a:hover { text-decoration: underline; }
+.hsl-v-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.hsl-v-foot p { max-width: 640px; color: #50616c; }
+@media (max-width: 782px) { .hsl-v-two { grid-template-columns: minmax(0, 1fr); } .hsl-v-foot { flex-direction: column; align-items: flex-start; } .hsl-v-tile b { font-size: 32px; } .hsl-v nav a { padding: 8px 10px; } }
+@media (max-width: 480px) { .hsl-v-bar:nth-child(14n+8) em { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hsl-v * { transition: none !important; } }
