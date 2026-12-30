@@ -353,3 +353,33 @@ span.d-fly { padding: .1em .4em; background: #f2b134; font-size: 1.5em; font-wei
 @media (min-width: 1800px) { .hsl-demo { max-width: 1240px !important; } .is-soon.hsl-demo { max-width: 340px !important; } .tmc-section.hsl-soon { grid-template-columns: minmax(0, 660px) 340px; } }
 @media (prefers-reduced-motion: reduce) { .hsl-features li, .hsl-features li::before, .hsl-demo-screen { transition: none; } }
 @media print { .hsl-demo { display: none; } }
+
+/* The pasta plan lands in two places, and stores side by side. */
+.d-pane.d-both { padding: 0; background: none; box-shadow: none; border: 0; gap: .9em; }
+.d-both > .d-card { padding: 1em 1.3em; }
+.d-both > .d-card:first-child { flex: 1.25; }
+.d-both > .d-card { flex: 1; min-height: 0; }
+.d-two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2em; }
+.d-need { display: flex; align-items: center; gap: .55em; padding: .5em 0; border-bottom: 1px solid #12415f1f; font-weight: 600; white-space: nowrap; }
+.d-cmp { display: flex; align-items: center; justify-content: space-between; gap: 1em; flex: 1; border-bottom: 1px solid #12415f1f; }
+.d-cmp small { display: block; font-weight: 500; opacity: .75; }
+.d-cmp > div { display: grid; grid-template-columns: 1fr 1fr; gap: .5em; width: 64%; }
+.d-cmp span { padding: .45em .7em; border-radius: 8px; background: #12415f14; line-height: 1.25; }
+.d-cmp span b { display: block; }
+.d-cmp .is-low { background: #1f7683; color: #fff; }
+.d-fine { margin: .7em 0 0; font-size: .9em; opacity: .8; }
+.d-cmp { padding: .3em 0; }
+.d-cmp:last-of-type { border: 0; }
+.d-cmp span { white-space: nowrap; }
+@media (max-width: 700px) {
+	.d-two .d-both > .d-card { flex: 1 1 auto; padding: .6em 1.1em; }
+	.d-two .d-both h4 { margin-bottom: .1em; }
+	.d-both .d-row { padding-block: .1em; }
+	.d-need { padding: .16em 0; }
+	.d-need .d-ck { width: 1.3em; height: 1.3em; }
+	.d-cmp { padding: .15em 0; }
+	.d-cmp span { padding: .2em .6em; }
+	.d-cmp > div { width: 68%; }
+	.hsl-demo-bar:has([data-go="4"]) { grid-template-columns: 1fr 1fr; }
+	.hsl-demo-bar:has([data-go="4"]) .hsl-demo-stop { grid-area: auto; }
+}

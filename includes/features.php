@@ -35,7 +35,7 @@ function tmc_features() {
 			'Hundreds of Recipes' => 'Every recipe on this site is ready to add, with photos, steps, and how long it takes.',
 			'Your Own, Too' => 'Type in the family favorites. Only your family sees them, unless you share one.',
 			'Cooking for More?' => 'Change the servings, and every amount changes with it.',
-			'Use What You Have' => 'Keep a pantry, and find dinners you can make without a trip to the store.',
+			'Use What You Have' => 'List what you keep at home, and find dinners you can make without a trip to the store.',
 			'A Nudge to Start' => 'Get a reminder when it’s time to start cooking, so dinner is ready on time.',
 			'Works at the Store' => 'Your list still opens on your phone when there’s no signal.',
 		), 'food', false ),
@@ -44,7 +44,7 @@ function tmc_features() {
 			'Shop Together' => 'Two people can work on the same list at once.',
 			'A List for Each Person' => 'Everyone can have their own to-dos, grouped by today and this week.',
 			'Make Any List' => 'Packing for a trip, a project, or goals for the year.',
-			'Fill the Pantry' => 'After you shop, send what you bought to your pantry in one tap.',
+			'Put It Away' => 'After you shop, send what you bought to your essentials in one tap.',
 			'No Signal? No Problem' => 'In the app, your lists still open at the back of the store.',
 		), 'lists', false ),
 		'school' => array( 'School', 'fall', 'Your Records, Done as You Go', 'Check off lessons. The hours, days, and grades add up on their own.', 'More About School', array(
