@@ -117,6 +117,7 @@ add_action( 'init', function () {
 	foreach ( tmc_features() as $slug => $f ) {
 		register_block_pattern( 'tmc/feature-' . $slug, array( 'title' => 'Feature: ' . $f[0], 'categories' => array( 'tmc' ), 'content' => tmc_feature_page( $slug ) ) );
 	}
+	register_block_pattern( 'tmc/feature-list', array( 'title' => 'Feature pages list', 'categories' => array( 'tmc' ), 'content' => tmc_tip_code( 'hsl_features' ) ) );
 	register_block_pattern( 'tmc/coming-soon', array( 'title' => 'Coming soon', 'categories' => array( 'tmc' ), 'content' => tmc_soon_page() ) );
 	add_shortcode( 'hsl_demo', 'tmc_demo' );
 	add_shortcode( 'hsl_features', 'tmc_features_list' );
@@ -163,6 +164,7 @@ function tmc_demo( $atts ) {
 function tmc_features_list() {
 	$home = get_page_by_path( 'family-planner' );
 	$h    = '';
+	wp_enqueue_style( 'tmc-demo', TMC_URL . 'assets/demo.css', array( 'tmc-look' ), TMC_VERSION ); // Its look is in there too.
 	foreach ( $home ? get_pages( array( 'parent' => $home->ID, 'sort_column' => 'menu_order,post_title' ) ) : array() as $p ) {
 		$f = tmc_features()[ $p->post_name ] ?? null;
 		if ( $f && get_queried_object_id() !== $p->ID ) {
