@@ -383,3 +383,9 @@ span.d-fly { padding: .1em .4em; background: #f2b134; font-size: 1.5em; font-wei
 	.hsl-demo-bar:has([data-go="4"]) { grid-template-columns: 1fr 1fr; }
 	.hsl-demo-bar:has([data-go="4"]) .hsl-demo-stop { grid-area: auto; }
 }
+
+/* School: the week */
+.d-week { display: grid; gap: .5em; }
+.d-wd { display: grid; grid-template-columns: 2.8em 1fr; align-items: center; min-height: 3em; padding: .3em .4em .3em .8em; border-radius: 8px; box-shadow: inset 0 0 0 1px #12415f24; }
+.d-wd .d-c { padding: .5em .8em; background: #dcebe9; text-align: left; }
+.d-wd .d-c.on { background: #dcebe9; color: #12415f; }

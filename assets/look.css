@@ -304,3 +304,18 @@ html { overflow-x: clip; }
 body:has(.hsl-lost) .wp-site-blocks { background: var(--hsl-pale); }
 /* Until the age buttons are ready, show one age. Then the page doesn't jump, and a link lands where it should. */
 @media (scripting: enabled) { .hsl-ages .hsl-day-set > .hsl-day:not(:first-child) { display: none; } }
+
+/* Plans and prices */
+.hsl-plans { text-align: center; }
+.hsl-plan-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 860px; margin: 34px auto 0; text-align: left; }
+.hsl-plan-two .hsl-plan-card { display: flex; flex-direction: column; margin: 0; padding: 28px; border-radius: 12px; background: #fff; color: #0b2233; box-shadow: var(--hsl-card); }
+.hsl-plan-two .hsl-plan-card.is-paid { box-shadow: 0 0 0 3px #f2b134, var(--hsl-card); }
+.hsl-plan-two .hsl-plan-card :is(h2, p, ul) { margin: 0; color: inherit; text-align: left; }
+.hsl-plan-two .hsl-plan-card h2 { color: #12415f; font-size: 26px; }
+.hsl-plan-two .hsl-plan-price { margin-top: 8px; font-size: 32px; font-weight: 700; line-height: 1.2; }
+.hsl-plan-two .hsl-plan-under { color: #4c5f6b; }
+.hsl-plan-two .hsl-plan-card ul { flex: 1; display: grid; align-content: start; gap: 10px; margin: 20px 0 24px; padding: 20px 0 0; border-top: 1px solid #12415f24; list-style: none; }
+.hsl-plan-two .hsl-plan-card .wp-block-button__link { display: block; width: 100%; box-sizing: border-box; background: #12415f; color: #fff; text-align: center; }
+.hsl-plan-two .hsl-plan-card .is-style-outline .wp-block-button__link { border: 1px solid #8faab6; background: #d9e7ed; color: #12415f; }
+.hsl-plan-two .hsl-plan-card :is(.wp-block-buttons, .wp-block-button) { width: 100%; margin: 0; }
+@media (max-width: 760px) { .hsl-plan-two { grid-template-columns: minmax(0, 1fr); } }

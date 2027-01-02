@@ -66,6 +66,8 @@ foreach ( tmc_features() as $slug => $f ) {
 	wp_update_post( wp_slash( array( 'ID' => $id, 'post_name' => $slug, 'post_parent' => $fp->ID, 'menu_order' => ++$n, 'post_excerpt' => $f[3] ) ) );
 }
 $make( 'Coming Soon', array( 'coming-soon' ) );
+$make( 'Plans', array( 'plans' ) );
+$make( 'Terms', array( 'terms' ) );
 
 // Made-up visitor numbers, only in this practice copy.
 tmc_visits_make_table();

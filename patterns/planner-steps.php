@@ -14,7 +14,7 @@
 <!-- /wp:group -->
 <!-- wp:group {"className":"hsl-card","layout":{"type":"default"}} -->
 <div class="wp-block-group hsl-card"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Your Pantry</h3>
+<h3 class="wp-block-heading">Your Essentials</h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
 <p>Checked-off groceries can go straight there, so you know what you already have.</p>

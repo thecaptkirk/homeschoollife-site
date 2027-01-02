@@ -48,7 +48,7 @@ function tmc_features() {
 			'No Signal? No Problem' => 'In the app, your lists still open at the back of the store.',
 		), 'lists', false ),
 		'school' => array( 'School', 'fall', 'Your Records, Done as You Go', 'Check off lessons. The hours, days, and grades add up on their own.', 'More About School', array(
-			'Each Child, Each Subject' => 'Pick the days and how long it usually takes. Today’s lessons show up by themselves.',
+			'Drag It Onto the Week' => 'Pick from a ready list or add your own. Move things around when plans change, and give a lesson its assignments.',
 			'Count the Extras' => 'Books, field trips, and life skills belong in the record too.',
 			'Someone Sick?' => 'Move the lessons ahead, and nothing gets lost.',
 			'Grades If You Want Them' => 'Add a grade or a note to a lesson, or skip it.',
