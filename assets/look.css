@@ -319,3 +319,5 @@ body:has(.hsl-lost) .wp-site-blocks { background: var(--hsl-pale); }
 .hsl-plan-two .hsl-plan-card .is-style-outline .wp-block-button__link { border: 1px solid #8faab6; background: #d9e7ed; color: #12415f; }
 .hsl-plan-two .hsl-plan-card :is(.wp-block-buttons, .wp-block-button) { width: 100%; margin: 0; }
 @media (max-width: 760px) { .hsl-plan-two { grid-template-columns: minmax(0, 1fr); } }
+.hsl-plans > .tmc-lead { padding-top: 12px; }
+.hsl-plans > .hsl-plan-two { padding-top: 34px; }
